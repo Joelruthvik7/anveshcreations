@@ -398,6 +398,72 @@
       );
     }
 
+    /* Isometric Studio Roadmap Animations (applied strictly on inner <g> wrappers) */
+    @keyframes roadPulseFlow {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -164; }
+    }
+    @keyframes rocketBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    @keyframes thrusterFlicker {
+      0%, 100% { transform: scaleY(0.86) scaleX(0.94); opacity: 0.82; }
+      50% { transform: scaleY(1.24) scaleX(1.08); opacity: 1; }
+    }
+    @keyframes neonPulse {
+      0%, 100% { opacity: 0.72; filter: drop-shadow(0 0 4px rgba(255, 77, 45, 0.55)); }
+      50% { opacity: 1; filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.95)); }
+    }
+    @keyframes pinBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes jibSwoop {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(7deg); }
+    }
+    @keyframes vanHeadlightPulse {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 0.85; }
+    }
+
+    .road-pulse-flow {
+      stroke-dasharray: 16 66;
+      animation: roadPulseFlow 2.6s linear infinite;
+    }
+    .anim-rocket { animation: rocketBob 2.4s ease-in-out infinite; }
+    .anim-thruster { animation: thrusterFlicker 0.36s ease-in-out infinite; }
+    .anim-neon { animation: neonPulse 1.8s ease-in-out infinite; }
+    .anim-pin-bob { animation: pinBob 2.6s ease-in-out infinite; }
+    .anim-jib { animation: jibSwoop 3.6s ease-in-out infinite; }
+    .anim-headlight { animation: vanHeadlightPulse 2s ease-in-out infinite; }
+
+    .roadmap-station .station-lift {
+      transition: transform 0.36s var(--ease-studio), filter 0.36s ease;
+    }
+    .roadmap-station:hover .station-lift,
+    .roadmap-station.is-active .station-lift {
+      transform: translateY(-6px);
+    }
+    .roadmap-station .station-active-ring {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .roadmap-station:hover .station-active-ring,
+    .roadmap-station.is-active .station-active-ring {
+      opacity: 1;
+    }
+    .roadmap-card {
+      transition: transform 0.28s var(--ease-studio), border-color 0.28s ease, box-shadow 0.28s ease, background-color 0.28s ease;
+    }
+    .roadmap-card.is-active {
+      transform: translateY(-4px);
+    }
+    .roadmap-scroll-wrap::-webkit-scrollbar { height: 6px; }
+    .roadmap-scroll-wrap::-webkit-scrollbar-track { background: rgba(6, 8, 13, 0.7); }
+    .roadmap-scroll-wrap::-webkit-scrollbar-thumb { background: rgba(59, 130, 246, 0.45); border-radius: 999px; }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1229,85 +1295,895 @@
         </div>
       </div>
 
-      <!-- SCROLL-DRIVEN WINDING STUDIO ROAD TRIP (STOP 01 -> STOP 05) -->
+      <!-- SCROLL-DRIVEN & INTERACTIVE ISOMETRIC STUDIO ROADMAP (STOP 01 -> STOP 05) -->
       <div id="winding-road-section" class="border-t border-white/15 py-16 sm:py-20">
         <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal-up">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 reveal-up">
             <div>
-              <div class="font-hand text-2xl text-emerald -rotate-1 mb-1">scroll to drive our camera van across all 5 studio stops</div>
+              <div class="font-hand text-2xl text-emerald -rotate-1 mb-1">scroll or tap any isometric studio stop to drive our cinema van</div>
               <h2 class="stepped-heading">
                 <span class="stepped-top text-3xl sm:text-5xl">five stops,</span>
                 <span class="stepped-sub text-3xl sm:text-5xl text-marigold">one creative road trip.</span>
               </h2>
             </div>
-            <span class="px-4 py-2 rounded-full bg-white/10 border border-white/20 font-mono text-xs font-bold text-frost">
-              STOP 01 → STOP 05 · LIVE SCROLL VAN
+            <span id="roadmap-live-indicator" class="px-4 py-2 rounded-full bg-white/10 border border-white/20 font-mono text-xs font-bold text-frost inline-flex items-center gap-2 self-start md:self-auto">
+              <span class="w-2 h-2 rounded-full bg-emerald animate-pulse"></span>
+              <span>STOP 01 · BRAND STRATEGY</span>
             </span>
           </div>
 
-          <div class="glass-panel rounded-3xl p-6 sm:p-8">
-            <svg id="journey-road-svg" viewBox="0 0 1100 460" class="hidden lg:block w-full h-auto" fill="none">
-              <path id="road-base-path" d="M 70 85 C 330 85, 330 230, 560 230 C 780 230, 780 95, 1015 95 C 1065 95, 1065 370, 820 370 C 560 370, 410 370, 125 370" stroke="rgba(255,255,255,0.12)" stroke-width="32" stroke-linecap="round"/>
-              <path id="road-progress-path" d="M 70 85 C 330 85, 330 230, 560 230 C 780 230, 780 95, 1015 95 C 1065 95, 1065 370, 820 370 C 560 370, 410 370, 125 370" stroke="#3B82F6" stroke-width="32" stroke-linecap="round"/>
-              <path d="M 70 85 C 330 85, 330 230, 560 230 C 780 230, 780 95, 1015 95 C 1065 95, 1065 370, 820 370 C 560 370, 410 370, 125 370" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="12 12" stroke-linecap="round"/>
-              <circle cx="95" cy="85" r="13" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2.5"/>
-              <circle cx="560" cy="230" r="13" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2.5"/>
-              <circle cx="1005" cy="98" r="13" fill="#FF4D2D" stroke="#FFFFFF" stroke-width="2.5"/>
-              <circle cx="820" cy="370" r="13" fill="#8B5CF6" stroke="#FFFFFF" stroke-width="2.5"/>
-              <circle cx="145" cy="370" r="15" fill="#10B981" stroke="#FFFFFF" stroke-width="2.5"/>
-              <g id="road-traveller" transform="translate(70, 85)">
-                <rect x="-26" y="-20" width="52" height="28" rx="8" fill="#FF4D2D" stroke="#FFFFFF" stroke-width="2"/>
-                <rect x="6" y="-14" width="14" height="10" rx="3" fill="#DBEAFE"/>
-                <circle cx="-13" cy="10" r="6" fill="#06080D" stroke="#FFFFFF" stroke-width="1.5"/>
-                <circle cx="13" cy="10" r="6" fill="#06080D" stroke="#FFFFFF" stroke-width="1.5"/>
-                <rect x="-12" y="-30" width="20" height="10" rx="3" fill="#F59E0B"/>
-              </g>
-            </svg>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-2 lg:-mt-4 relative z-10">
-              <div onclick="openCapability('strategy')" class="glass-card-hover bg-black/65 rounded-2xl p-4 border border-white/15 cursor-pointer">
-                <div class="flex items-center justify-between mb-2">
-                  <span class="px-2.5 py-0.5 rounded-full bg-cobalt text-white font-mono text-xs font-bold">01</span>
-                  <span class="text-xl">💡</span>
+          <div class="glass-panel rounded-3xl overflow-hidden border border-white/15 shadow-2xl">
+            <!-- 1. GLOWING DARK-GLASS HUD BANNER -->
+            <div class="relative px-5 sm:px-8 py-5 sm:py-6 bg-gradient-to-r from-cobalt/15 via-slate-950/90 to-marigold/15 border-b border-white/15 overflow-hidden">
+              <div class="pointer-events-none absolute -top-12 -left-10 w-56 h-32 rounded-full bg-cobalt/25 blur-3xl"></div>
+              <div class="pointer-events-none absolute -bottom-12 -right-10 w-56 h-32 rounded-full bg-marigold/20 blur-3xl"></div>
+              <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div>
+                  <div class="inline-flex items-center gap-2 font-mono text-[11px] font-bold tracking-[0.22em] text-cobalt uppercase mb-1.5">
+                    <span class="w-2 h-2 rounded-full bg-marigold"></span>
+                    <span>ANVESH CREATIONS</span>
+                  </div>
+                  <h3 class="font-display text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-frost leading-tight">
+                    THE CREATIVE JOURNEY: <span class="text-transparent bg-clip-text bg-gradient-to-r from-cobalt via-marigold to-emerald">FROM SCRIPT TO SCALE</span>
+                  </h3>
                 </div>
-                <h3 class="font-display text-base font-extrabold text-frost">Brand Strategy</h3>
-                <p class="text-xs text-muted mt-1">Audience mapping, positioning &amp; sharp creative hooks.</p>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="font-mono text-[11px] sm:text-xs font-bold tracking-wider text-muted uppercase">
+                    STUDIO ROADMAP · 5 STOPS TO SCALE
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cobalt/20 border border-cobalt/50 text-frost font-mono text-[10px] sm:text-[11px] font-bold tracking-wider shadow-[0_0_20px_rgba(59,130,246,0.35)]">
+                    <span class="w-2 h-2 rounded-full bg-emerald animate-ping"></span>
+                    <span>LIVE SOUNDSTAGE TOUR</span>
+                  </span>
+                </div>
               </div>
+            </div>
 
-              <div onclick="openCapability('creator')" class="glass-card-hover bg-black/65 rounded-2xl p-4 border border-white/15 cursor-pointer">
-                <div class="flex items-center justify-between mb-2">
-                  <span class="px-2.5 py-0.5 rounded-full bg-marigold text-obsidian font-mono text-xs font-bold">02</span>
-                  <span class="text-xl">🎙️</span>
-                </div>
-                <h3 class="font-display text-base font-extrabold text-frost">Creator Growth</h3>
-                <p class="text-xs text-muted mt-1">Niche discovery, scripts &amp; channel scaling engines.</p>
+            <!-- TOP 35MM CINEMA FILMSTRIP TRACK -->
+            <div class="relative h-6 bg-[#070A12] border-b border-white/15 overflow-hidden flex items-center">
+              <div class="w-full h-3.5 film-sprockets opacity-85"></div>
+              <div class="pointer-events-none absolute inset-y-0 left-0 w-44 bg-gradient-to-r from-cobalt/35 via-cobalt/10 to-transparent"></div>
+              <div class="pointer-events-none absolute inset-y-0 right-0 w-44 bg-gradient-to-l from-marigold/35 via-marigold/10 to-transparent"></div>
+            </div>
+
+            <!-- 2. INTERACTIVE ISOMETRIC STUDIO DIORAMA MAP (Responsive scroll on mobile, panoramic on desktop) -->
+            <div class="roadmap-scroll-wrap relative w-full overflow-x-auto bg-gradient-to-b from-[#070B14] via-[#090E1B] to-[#060911]">
+              <div class="min-w-[900px] md:min-w-0 w-full relative">
+                <svg
+                  id="journey-road-svg"
+                  viewBox="0 0 1200 560"
+                  class="w-full h-auto block select-none"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <defs>
+                    <!-- Isometric Grid Pattern -->
+                    <pattern id="isoStudioGrid" width="48" height="28" patternUnits="userSpaceOnUse">
+                      <path d="M 24 0 L 48 14 L 24 28 L 0 14 Z" stroke="rgba(148,163,184,0.08)" stroke-width="0.9" fill="none"/>
+                    </pattern>
+
+                    <!-- Road Multi-Stop Spectrum Gradient -->
+                    <linearGradient id="roadSpectrumGrad" x1="110" y1="0" x2="1090" y2="0" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#3B82F6"/>
+                      <stop offset="25%" stop-color="#F59E0B"/>
+                      <stop offset="50%" stop-color="#FF4D2D"/>
+                      <stop offset="75%" stop-color="#8B5CF6"/>
+                      <stop offset="100%" stop-color="#10B981"/>
+                    </linearGradient>
+
+                    <!-- Ambient Stage Floor Glows -->
+                    <radialGradient id="glowCobalt" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.34"/>
+                      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
+                    </radialGradient>
+                    <radialGradient id="glowMarigold" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.32"/>
+                      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+                    </radialGradient>
+                    <radialGradient id="glowVermilion" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#FF4D2D" stop-opacity="0.32"/>
+                      <stop offset="100%" stop-color="#FF4D2D" stop-opacity="0"/>
+                    </radialGradient>
+                    <radialGradient id="glowViolet" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.34"/>
+                      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+                    </radialGradient>
+                    <radialGradient id="glowEmerald" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#10B981" stop-opacity="0.34"/>
+                      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+                    </radialGradient>
+
+                    <!-- Van Headlight Cone -->
+                    <linearGradient id="vanBeamGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+                      <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.85"/>
+                      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+                    </linearGradient>
+
+                    <!-- Rocket Thruster Flame -->
+                    <linearGradient id="rocketFlameGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                      <stop offset="0%" stop-color="#FFFFFF"/>
+                      <stop offset="35%" stop-color="#F59E0B"/>
+                      <stop offset="75%" stop-color="#FF4D2D"/>
+                      <stop offset="100%" stop-color="#FF4D2D" stop-opacity="0"/>
+                    </linearGradient>
+
+                    <!-- Soft Neon Filter -->
+                    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+                      <feGaussianBlur stdDeviation="4" result="blur"/>
+                      <feMerge>
+                        <feMergeNode in="blur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                      </feMerge>
+                    </filter>
+                  </defs>
+
+                  <!-- BACKGROUND STUDIO BACKLOT GRID & AMBIENT FLOOR GLOWS -->
+                  <rect width="1200" height="560" fill="url(#isoStudioGrid)"/>
+                  <ellipse cx="135" cy="330" rx="145" ry="72" fill="url(#glowCobalt)"/>
+                  <ellipse cx="375" cy="175" rx="145" ry="72" fill="url(#glowMarigold)"/>
+                  <ellipse cx="610" cy="315" rx="145" ry="72" fill="url(#glowVermilion)"/>
+                  <ellipse cx="855" cy="175" rx="145" ry="72" fill="url(#glowViolet)"/>
+                  <ellipse cx="1065" cy="340" rx="145" ry="76" fill="url(#glowEmerald)"/>
+
+                  <!-- Subtle Background Film Horizon Lines & Studio Markers -->
+                  <line x1="20" y1="538" x2="1180" y2="538" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                  <text x="32" y="530" fill="rgba(148,163,184,0.45)" font-family="Space Mono" font-size="9.5" letter-spacing="0.14em">BACKLOT SECTOR A · SCRIPTING</text>
+                  <text x="530" y="530" fill="rgba(148,163,184,0.45)" font-family="Space Mono" font-size="9.5" letter-spacing="0.14em">CENTER STAGE · PRODUCTION</text>
+                  <text x="980" y="530" fill="rgba(148,163,184,0.45)" font-family="Space Mono" font-size="9.5" letter-spacing="0.14em">LAUNCHPAD · SCALE</text>
+
+                  <!-- ============================================================= -->
+                  <!-- WINDING S-CURVE ISOMETRIC ASPHALT STUDIO ROAD                 -->
+                  <!-- ============================================================= -->
+                  <!-- Ambient Multi-Color Neon Road Underglow -->
+                  <path
+                    d="M 110 448 C 205 448, 255 268, 375 268 C 485 268, 500 418, 610 418 C 720 418, 740 262, 855 262 C 965 262, 985 452, 1090 452"
+                    stroke="url(#roadSpectrumGrad)"
+                    stroke-width="62"
+                    stroke-linecap="round"
+                    opacity="0.16"
+                  />
+                  <!-- Isometric Asphalt Extrusion Shadow -->
+                  <path
+                    d="M 110 454 C 205 454, 255 274, 375 274 C 485 274, 500 424, 610 424 C 720 424, 740 268, 855 268 C 965 268, 985 458, 1090 458"
+                    stroke="#03050B"
+                    stroke-width="48"
+                    stroke-linecap="round"
+                  />
+                  <!-- Road Outer Curb / Edge -->
+                  <path
+                    id="road-base-path"
+                    d="M 110 448 C 205 448, 255 268, 375 268 C 485 268, 500 418, 610 418 C 720 418, 740 262, 855 262 C 965 262, 985 452, 1090 452"
+                    stroke="#334155"
+                    stroke-width="44"
+                    stroke-linecap="round"
+                  />
+                  <!-- Main Dark Asphalt Surface -->
+                  <path
+                    d="M 110 448 C 205 448, 255 268, 375 268 C 485 268, 500 418, 610 418 C 720 418, 740 262, 855 262 C 965 262, 985 452, 1090 452"
+                    stroke="#0F172A"
+                    stroke-width="38"
+                    stroke-linecap="round"
+                  />
+                  <!-- Illuminated Progress Trail Behind Camera Van -->
+                  <path
+                    id="road-progress-path"
+                    d="M 110 448 C 205 448, 255 268, 375 268 C 485 268, 500 418, 610 418 C 720 418, 740 262, 855 262 C 965 262, 985 452, 1090 452"
+                    stroke="url(#roadSpectrumGrad)"
+                    stroke-width="34"
+                    stroke-linecap="round"
+                    opacity="0.34"
+                  />
+                  <!-- Crisp Dashed White Center Lane Markings -->
+                  <path
+                    d="M 110 448 C 205 448, 255 268, 375 268 C 485 268, 500 418, 610 418 C 720 418, 740 262, 855 262 C 965 262, 985 452, 1090 452"
+                    stroke="rgba(248,250,252,0.72)"
+                    stroke-width="2.4"
+                    stroke-dasharray="11 11"
+                    stroke-linecap="round"
+                  />
+                  <!-- Animated Glowing Dashed Light Pulses Flowing Forward -->
+                  <path
+                    class="road-pulse-flow"
+                    d="M 110 448 C 205 448, 255 268, 375 268 C 485 268, 500 418, 610 418 C 720 418, 740 262, 855 262 C 965 262, 985 452, 1090 452"
+                    stroke="url(#roadSpectrumGrad)"
+                    stroke-width="4.5"
+                    stroke-linecap="round"
+                    filter="url(#softGlow)"
+                  />
+
+                  <!-- Glowing Directional Road Chevrons (Cobalt, Marigold, Vermilion, Violet, Emerald) -->
+                  <g opacity="0.92">
+                    <g transform="translate(222, 375) rotate(-42)">
+                      <path d="M -8 -7 L 3 0 L -8 7 M 1 -7 L 12 0 L 1 7" stroke="#3B82F6" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </g>
+                    <g transform="translate(476, 336) rotate(42)">
+                      <path d="M -8 -7 L 3 0 L -8 7 M 1 -7 L 12 0 L 1 7" stroke="#F59E0B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </g>
+                    <g transform="translate(718, 344) rotate(-45)">
+                      <path d="M -8 -7 L 3 0 L -8 7 M 1 -7 L 12 0 L 1 7" stroke="#FF4D2D" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </g>
+                    <g transform="translate(954, 340) rotate(50)">
+                      <path d="M -8 -7 L 3 0 L -8 7 M 1 -7 L 12 0 L 1 7" stroke="#8B5CF6" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </g>
+                    <g transform="translate(1038, 444) rotate(12)">
+                      <path d="M -8 -7 L 3 0 L -8 7 M 1 -7 L 12 0 L 1 7" stroke="#10B981" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </g>
+                  </g>
+
+                  <!-- Walkway Spur Connectors (Linking Each Isometric Station Directly to the Asphalt Road) -->
+                  <g stroke-width="2.5" stroke-dasharray="4 4" opacity="0.75">
+                    <line x1="135" y1="366" x2="135" y2="432" stroke="#3B82F6"/>
+                    <line x1="375" y1="208" x2="375" y2="255" stroke="#F59E0B"/>
+                    <line x1="610" y1="354" x2="610" y2="404" stroke="#FF4D2D"/>
+                    <line x1="855" y1="208" x2="855" y2="248" stroke="#8B5CF6"/>
+                    <line x1="1065" y1="382" x2="1065" y2="438" stroke="#10B981"/>
+                  </g>
+
+                  <!-- ============================================================= -->
+                  <!-- AMBIENT MINIATURE ROADSIDE STUDIO PROPS & CREW                -->
+                  <!-- ============================================================= -->
+                  <!-- Roadside Prop 1: Crew Member with Clipboard & Camera Flight Case (Bottom-Left) -->
+                  <g transform="translate(265, 456)" opacity="0.92">
+                    <ellipse cx="14" cy="34" rx="22" ry="7" fill="rgba(0,0,0,0.55)"/>
+                    <rect x="22" y="16" width="22" height="16" rx="2.5" fill="#1E293B" stroke="#F59E0B" stroke-width="1.3"/>
+                    <line x1="25" y1="22" x2="41" y2="22" stroke="#94A3B8" stroke-width="1"/>
+                    <rect x="29" y="13" width="8" height="3" rx="1" fill="#94A3B8"/>
+                    <path d="M4 16 C4 11, 16 11, 16 16 L17 31 L3 31 Z" fill="#3B82F6" stroke="#F8FAFC" stroke-width="1"/>
+                    <circle cx="10" cy="7" r="5" fill="#FDE68A"/>
+                    <rect x="14" y="15" width="7" height="9" rx="1" fill="#F8FAFC" transform="rotate(-12 17 19)"/>
+                  </g>
+
+                  <!-- Roadside Prop 2: Direction Signpost to Stage 02 (Upper-Left) -->
+                  <g transform="translate(232, 224)" opacity="0.9">
+                    <line x1="16" y1="12" x2="16" y2="44" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
+                    <polygon points="4,8 38,8 45,15 38,22 4,22" fill="#0F172A" stroke="#F59E0B" stroke-width="1.4"/>
+                    <text x="22" y="18" text-anchor="middle" fill="#F59E0B" font-family="Space Mono" font-size="6.8" font-weight="700">STAGE 02</text>
+                  </g>
+
+                  <!-- Roadside Prop 3: Miniature Director's Chair & Camera Tripod (Bottom Center-Left) -->
+                  <g transform="translate(446, 464)" opacity="0.92">
+                    <ellipse cx="26" cy="34" rx="34" ry="8" fill="rgba(0,0,0,0.5)"/>
+                    <!-- Mini Director Chair -->
+                    <line x1="6" y1="18" x2="22" y2="33" stroke="#94A3B8" stroke-width="2"/>
+                    <line x1="22" y1="18" x2="6" y2="33" stroke="#94A3B8" stroke-width="2"/>
+                    <rect x="4" y="15" width="20" height="5" rx="1.5" fill="#FF4D2D"/>
+                    <rect x="4" y="5" width="4" height="12" rx="1" fill="#475569"/>
+                    <!-- Mini Tripod & Camera -->
+                    <line x1="46" y1="15" x2="38" y2="33" stroke="#94A3B8" stroke-width="1.8"/>
+                    <line x1="46" y1="15" x2="46" y2="34" stroke="#94A3B8" stroke-width="1.8"/>
+                    <line x1="46" y1="15" x2="54" y2="33" stroke="#94A3B8" stroke-width="1.8"/>
+                    <rect x="39" y="7" width="14" height="9" rx="2" fill="#3B82F6" stroke="#F8FAFC" stroke-width="1"/>
+                    <polygon points="53,9 59,6 59,15 53,13" fill="#0F172A" stroke="#F8FAFC" stroke-width="0.9"/>
+                  </g>
+
+                  <!-- Roadside Prop 4: Film Cases & Tripod Crew (Bottom Center-Right) -->
+                  <g transform="translate(756, 462)" opacity="0.92">
+                    <ellipse cx="22" cy="34" rx="30" ry="8" fill="rgba(0,0,0,0.5)"/>
+                    <rect x="2" y="18" width="24" height="15" rx="2.5" fill="#0F172A" stroke="#8B5CF6" stroke-width="1.4"/>
+                    <text x="14" y="28" text-anchor="middle" fill="#C4B5FD" font-family="Space Mono" font-size="6" font-weight="700">LENS</text>
+                    <path d="M34 15 C34 10, 44 10, 44 15 L45 32 L33 32 Z" fill="#10B981" stroke="#F8FAFC" stroke-width="1"/>
+                    <circle cx="39" cy="6" r="5" fill="#FED7AA"/>
+                    <rect x="34" y="1" width="10" height="3" rx="1.5" fill="#F59E0B"/>
+                  </g>
+
+                  <!-- Roadside Prop 5: Direction Signpost to Premiere (Upper Right) -->
+                  <g transform="translate(954, 214)" opacity="0.9">
+                    <line x1="20" y1="12" x2="20" y2="42" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
+                    <polygon points="4,8 40,8 47,15 40,22 4,22" fill="#0F172A" stroke="#10B981" stroke-width="1.4"/>
+                    <text x="23" y="18" text-anchor="middle" fill="#10B981" font-family="Space Mono" font-size="6.4" font-weight="700">PREMIERE</text>
+                  </g>
+
+                  <!-- ============================================================= -->
+                  <!-- STATION 01: BRAND STRATEGY (Left, Cobalt Blue #3B82F6)        -->
+                  <!-- ============================================================= -->
+                  <g
+                    id="roadmap-station-0"
+                    class="roadmap-station is-active cursor-pointer"
+                    transform="translate(135, 315)"
+                    onmouseenter="previewRoadmapStop(0)"
+                    onclick="selectRoadmapStop(0, true)"
+                    data-cursor="01 · Brand Strategy"
+                  >
+                    <g class="station-lift">
+                      <!-- Pill Badge Above Diorama -->
+                      <g transform="translate(0, -142)">
+                        <rect x="-82" y="-15" width="164" height="28" rx="14" fill="rgba(11,15,25,0.92)" stroke="#3B82F6" stroke-width="1.6"/>
+                        <circle cx="-68" cy="-1" r="4" fill="#3B82F6"/>
+                        <text x="6" y="3" text-anchor="middle" fill="#F8FAFC" font-family="Space Mono" font-size="10" font-weight="700">01 · BRAND STRATEGY</text>
+                      </g>
+
+                      <!-- Active Glow Halo Ring -->
+                      <polygon class="station-active-ring" points="0,-54 102,-2 0,52 -102,-2" fill="none" stroke="#3B82F6" stroke-width="3" filter="url(#softGlow)"/>
+
+                      <!-- Isometric Platform Base (3D Slab) -->
+                      <polygon points="0,-46 92,0 0,46 -92,0" fill="#111C35" stroke="#3B82F6" stroke-width="2"/>
+                      <polygon points="-92,0 0,46 0,58 -92,12" fill="#0B1325" stroke="#1D4ED8" stroke-width="1.2"/>
+                      <polygon points="92,0 0,46 0,58 92,12" fill="#070D1A" stroke="#1E3A8A" stroke-width="1.2"/>
+                      <!-- Subtle Deck Grid Lines -->
+                      <line x1="-46" y1="-23" x2="46" y2="23" stroke="rgba(59,130,246,0.22)" stroke-width="1"/>
+                      <line x1="46" y1="-23" x2="-46" y2="23" stroke="rgba(59,130,246,0.22)" stroke-width="1"/>
+
+                      <!-- Isometric Storyboard Easel ("IDEATION & HOOKS") -->
+                      <g transform="translate(-54, -84)">
+                        <line x1="12" y1="48" x2="4" y2="76" stroke="#94A3B8" stroke-width="2.6" stroke-linecap="round"/>
+                        <line x1="48" y1="48" x2="56" y2="76" stroke="#94A3B8" stroke-width="2.6" stroke-linecap="round"/>
+                        <line x1="30" y1="48" x2="30" y2="74" stroke="#64748B" stroke-width="2.2"/>
+                        <rect x="0" y="0" width="66" height="50" rx="5" fill="#0F172A" stroke="#60A5FA" stroke-width="1.8"/>
+                        <rect x="6" y="6" width="16" height="12" rx="2" fill="#1D4ED8" opacity="0.8"/>
+                        <rect x="25" y="6" width="16" height="12" rx="2" fill="#F59E0B" opacity="0.85"/>
+                        <rect x="44" y="6" width="16" height="12" rx="2" fill="#FF4D2D" opacity="0.8"/>
+                        <line x1="7" y1="26" x2="58" y2="26" stroke="#60A5FA" stroke-width="1.6"/>
+                        <text x="33" y="38" text-anchor="middle" fill="#F8FAFC" font-family="Space Mono" font-size="5.8" font-weight="700">IDEATION</text>
+                        <text x="33" y="46" text-anchor="middle" fill="#F59E0B" font-family="Space Mono" font-size="5.8" font-weight="700">&amp; HOOKS</text>
+                      </g>
+
+                      <!-- Isometric Writer's Desk & Open Script Notebook -->
+                      <g transform="translate(8, -26)">
+                        <!-- Desk Legs -->
+                        <line x1="-22" y1="22" x2="-22" y2="42" stroke="#64748B" stroke-width="3"/>
+                        <line x1="36" y1="22" x2="36" y2="42" stroke="#64748B" stroke-width="3"/>
+                        <line x1="8" y1="36" x2="8" y2="54" stroke="#94A3B8" stroke-width="3"/>
+                        <!-- Desk Top Diamond -->
+                        <polygon points="8,4 44,22 8,40 -28,22" fill="#1E293B" stroke="#60A5FA" stroke-width="1.6"/>
+                        <!-- Open Script Notebook -->
+                        <polygon points="6,13 24,22 8,30 -10,21" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1"/>
+                        <line x1="7" y1="14" x2="-1" y2="25" stroke="#3B82F6" stroke-width="1.2"/>
+                        <line x1="12" y1="19" x2="20" y2="23" stroke="#94A3B8" stroke-width="1"/>
+                        <!-- Writer Strategist Figure -->
+                        <path d="M22 -2 C22 -10, 36 -10, 36 -2 L38 18 L20 18 Z" fill="#3B82F6" stroke="#F8FAFC" stroke-width="1.3"/>
+                        <circle cx="29" cy="-14" r="7.5" fill="#FDE68A"/>
+                        <path d="M22 -17 C24 -24, 35 -24, 36 -17 Z" fill="#0F172A"/>
+                      </g>
+
+                      <!-- Floating Speech Bubble (Nested Animation) -->
+                      <g transform="translate(36, -98)">
+                        <g class="anim-float" style="transform-origin: 18px 12px;">
+                          <rect x="0" y="0" width="42" height="22" rx="8" fill="#1D4ED8" stroke="#93C5FD" stroke-width="1.4"/>
+                          <polygon points="8,22 14,22 6,28" fill="#1D4ED8"/>
+                          <text x="21" y="14" text-anchor="middle" fill="#FFFFFF" font-family="Space Mono" font-size="7.5" font-weight="700">HOOK!</text>
+                        </g>
+                      </g>
+
+                      <!-- Glowing Flickering Golden Lightbulb Above Desk (Nested Animation) -->
+                      <g transform="translate(-8, -112)">
+                        <g class="anim-bulb" style="transform-origin: 18px 18px;">
+                          <circle cx="18" cy="18" r="14" fill="#F59E0B" stroke="#FEF08A" stroke-width="1.8"/>
+                          <rect x="13" y="30" width="10" height="6" rx="2" fill="#E2E8F0"/>
+                          <line x1="18" y1="-2" x2="18" y2="2" stroke="#FDE68A" stroke-width="2" stroke-linecap="round"/>
+                          <line x1="2" y1="14" x2="-2" y2="12" stroke="#FDE68A" stroke-width="2" stroke-linecap="round"/>
+                          <line x1="34" y1="14" x2="38" y2="12" stroke="#FDE68A" stroke-width="2" stroke-linecap="round"/>
+                          <text x="18" y="23" text-anchor="middle" fill="#06080D" font-size="12" font-weight="800">★</text>
+                        </g>
+                      </g>
+                    </g>
+                  </g>
+
+                  <!-- ============================================================= -->
+                  <!-- STATION 02: CREATOR GROWTH (Upper Center-Left, #F59E0B)       -->
+                  <!-- ============================================================= -->
+                  <g
+                    id="roadmap-station-1"
+                    class="roadmap-station cursor-pointer"
+                    transform="translate(375, 162)"
+                    onmouseenter="previewRoadmapStop(1)"
+                    onclick="selectRoadmapStop(1, true)"
+                    data-cursor="02 · Creator Growth"
+                  >
+                    <g class="station-lift">
+                      <!-- Pill Badge Above Diorama -->
+                      <g transform="translate(0, -118)">
+                        <rect x="-82" y="-15" width="164" height="28" rx="14" fill="rgba(11,15,25,0.92)" stroke="#F59E0B" stroke-width="1.6"/>
+                        <circle cx="-68" cy="-1" r="4" fill="#F59E0B"/>
+                        <text x="6" y="3" text-anchor="middle" fill="#F8FAFC" font-family="Space Mono" font-size="10" font-weight="700">02 · CREATOR GROWTH</text>
+                      </g>
+
+                      <!-- Active Glow Halo Ring -->
+                      <polygon class="station-active-ring" points="0,-54 102,-2 0,52 -102,-2" fill="none" stroke="#F59E0B" stroke-width="3" filter="url(#softGlow)"/>
+
+                      <!-- Isometric Studio Room Floor Base -->
+                      <polygon points="0,-46 92,0 0,46 -92,0" fill="#1C1917" stroke="#F59E0B" stroke-width="2"/>
+                      <polygon points="-92,0 0,46 0,58 -92,12" fill="#14100E" stroke="#B45309" stroke-width="1.2"/>
+                      <polygon points="92,0 0,46 0,58 92,12" fill="#0D0A08" stroke="#92400E" stroke-width="1.2"/>
+
+                      <!-- Isometric Studio Back L-Walls with Acoustic Foam Panels -->
+                      <polygon points="-86,-3 0,-46 0,-98 -86,-55" fill="#111827" stroke="#475569" stroke-width="1.5"/>
+                      <polygon points="86,-3 0,-46 0,-98 86,-55" fill="#0F172A" stroke="#475569" stroke-width="1.5"/>
+                      <!-- Acoustic Foam Tiles (Left Wall) -->
+                      <g stroke="#F59E0B" stroke-width="0.9" opacity="0.55">
+                        <polygon points="-70,-34 -54,-42 -54,-26 -70,-18" fill="#1E293B"/>
+                        <polygon points="-50,-44 -34,-52 -34,-36 -50,-28" fill="#1E293B"/>
+                        <polygon points="-70,-14 -54,-22 -54,-8 -70,0" fill="#1E293B"/>
+                        <polygon points="-50,-24 -34,-32 -34,-18 -50,-10" fill="#1E293B"/>
+                      </g>
+
+                      <!-- Pulsing "ON AIR" Neon Sign on Left Wall (Nested Animation) -->
+                      <g transform="translate(-44, -84)">
+                        <g class="anim-neon">
+                          <rect x="0" y="0" width="44" height="18" rx="4" fill="#450A0A" stroke="#FF4D2D" stroke-width="1.6"/>
+                          <circle cx="8" cy="9" r="2.6" fill="#FF4D2D"/>
+                          <text x="26" y="12" text-anchor="middle" fill="#FEF08A" font-family="Space Mono" font-size="7.2" font-weight="700">ON AIR</text>
+                        </g>
+                      </g>
+
+                      <!-- Rising Growth Chart Screen on Right Wall -->
+                      <g transform="translate(14, -82)">
+                        <polygon points="0,4 58,33 58,64 0,35" fill="#0B1324" stroke="#F59E0B" stroke-width="1.5"/>
+                        <polyline points="8,30 20,30 30,27 40,32 52,24" stroke="#10B981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="52" cy="24" r="3" fill="#FDE68A"/>
+                        <rect x="10" y="34" width="6" height="8" fill="#F59E0B" opacity="0.7"/>
+                        <rect x="20" y="36" width="6" height="11" fill="#F59E0B" opacity="0.85"/>
+                        <rect x="30" y="38" width="6" height="14" fill="#10B981" opacity="0.9"/>
+                      </g>
+
+                      <!-- Studio Ring Light on Stand -->
+                      <g transform="translate(-52, -32)">
+                        <line x1="12" y1="22" x2="12" y2="48" stroke="#94A3B8" stroke-width="2.4"/>
+                        <line x1="12" y1="48" x2="3" y2="54" stroke="#94A3B8" stroke-width="2"/>
+                        <line x1="12" y1="48" x2="21" y2="54" stroke="#94A3B8" stroke-width="2"/>
+                        <circle cx="12" cy="11" r="11" fill="#0F172A" stroke="#FEF08A" stroke-width="3.5" filter="url(#softGlow)"/>
+                      </g>
+
+                      <!-- Podcast Mic Desk & Creator -->
+                      <g transform="translate(-4, -10)">
+                        <polygon points="0,0 40,20 0,40 -40,20" fill="#1E293B" stroke="#F59E0B" stroke-width="1.6"/>
+                        <line x1="-30" y1="24" x2="-30" y2="38" stroke="#64748B" stroke-width="2.8"/>
+                        <line x1="30" y1="24" x2="30" y2="38" stroke="#64748B" stroke-width="2.8"/>
+                        <!-- Podcast Mic Arm -->
+                        <path d="M-16 14 L-6 2 L4 8" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"/>
+                        <rect x="2" y="5" width="9" height="13" rx="4.5" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.2"/>
+                        <!-- Creator Figure with Headphones -->
+                        <path d="M12 -4 C12 -11, 26 -11, 26 -4 L28 14 L10 14 Z" fill="#F59E0B" stroke="#F8FAFC" stroke-width="1.2"/>
+                        <circle cx="19" cy="-16" r="7.5" fill="#FED7AA"/>
+                        <path d="M11 -16 C11 -25, 27 -25, 27 -16" stroke="#F8FAFC" stroke-width="2.2"/>
+                        <rect x="9" y="-19" width="3.5" height="7" rx="1.5" fill="#FF4D2D"/>
+                        <rect x="25.5" y="-19" width="3.5" height="7" rx="1.5" fill="#FF4D2D"/>
+                      </g>
+                    </g>
+                  </g>
+
+                  <!-- ============================================================= -->
+                  <!-- STATION 03: CONTENT & REELS (Center, Vermilion #FF4D2D)       -->
+                  <!-- ============================================================= -->
+                  <g
+                    id="roadmap-station-2"
+                    class="roadmap-station cursor-pointer"
+                    transform="translate(610, 304)"
+                    onmouseenter="previewRoadmapStop(2)"
+                    onclick="selectRoadmapStop(2, true)"
+                    data-cursor="03 · Content &amp; Reels"
+                  >
+                    <g class="station-lift">
+                      <!-- Pill Badge Above Diorama -->
+                      <g transform="translate(0, -148)">
+                        <rect x="-82" y="-15" width="164" height="28" rx="14" fill="rgba(11,15,25,0.92)" stroke="#FF4D2D" stroke-width="1.6"/>
+                        <circle cx="-68" cy="-1" r="4" fill="#FF4D2D"/>
+                        <text x="6" y="3" text-anchor="middle" fill="#F8FAFC" font-family="Space Mono" font-size="10" font-weight="700">03 · CONTENT &amp; REELS</text>
+                      </g>
+
+                      <!-- Active Glow Halo Ring -->
+                      <polygon class="station-active-ring" points="0,-54 102,-2 0,52 -102,-2" fill="none" stroke="#FF4D2D" stroke-width="3" filter="url(#softGlow)"/>
+
+                      <!-- Isometric Stage Platform Base -->
+                      <polygon points="0,-46 92,0 0,46 -92,0" fill="#231217" stroke="#FF4D2D" stroke-width="2"/>
+                      <polygon points="-92,0 0,46 0,58 -92,12" fill="#180B0F" stroke="#DC2626" stroke-width="1.2"/>
+                      <polygon points="92,0 0,46 0,58 92,12" fill="#11070A" stroke="#991B1B" stroke-width="1.2"/>
+
+                      <!-- Secondary Background 9:16 Reel Phone -->
+                      <g transform="translate(-52, -78) rotate(-7)">
+                        <rect x="0" y="0" width="38" height="68" rx="8" fill="#0F172A" stroke="#F59E0B" stroke-width="1.8"/>
+                        <rect x="4" y="6" width="30" height="54" rx="4" fill="#1E1B4B"/>
+                        <circle cx="19" cy="28" r="9" fill="#FF4D2D" opacity="0.9"/>
+                        <polygon points="16,24 24,28 16,32" fill="#FFFFFF"/>
+                        <line x1="8" y1="48" x2="28" y2="48" stroke="#F8FAFC" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="8" y1="54" x2="21" y2="54" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round"/>
+                      </g>
+
+                      <!-- Center Hero 9:16 Vertical Smartphone Stage -->
+                      <g transform="translate(-14, -96)">
+                        <rect x="0" y="0" width="48" height="86" rx="10" fill="#0B0F1A" stroke="#FF4D2D" stroke-width="2.4"/>
+                        <rect x="5" y="8" width="38" height="68" rx="5" fill="#172033"/>
+                        <rect x="17" y="3" width="14" height="2.5" rx="1.2" fill="#64748B"/>
+                        <!-- Reel Scene Graphics Inside Phone -->
+                        <rect x="9" y="14" width="30" height="36" rx="4" fill="#FF4D2D" opacity="0.24"/>
+                        <circle cx="24" cy="32" r="11" fill="#FF4D2D" stroke="#FFFFFF" stroke-width="1.5"/>
+                        <polygon points="21,27 30,32 21,37" fill="#FFFFFF"/>
+                        <rect x="9" y="56" width="22" height="3.5" rx="1.7" fill="#F8FAFC"/>
+                        <rect x="9" y="63" width="30" height="3" rx="1.5" fill="#94A3B8"/>
+                        <!-- Reel Engagement Bar -->
+                        <circle cx="38" cy="56" r="2.2" fill="#FF4D2D"/>
+                        <circle cx="38" cy="63" r="2.2" fill="#3B82F6"/>
+                      </g>
+
+                      <!-- Miniature Camera on Tripod (Right Front) -->
+                      <g transform="translate(46, -24)">
+                        <line x1="8" y1="16" x2="-2" y2="38" stroke="#94A3B8" stroke-width="2.2"/>
+                        <line x1="8" y1="16" x2="8" y2="40" stroke="#94A3B8" stroke-width="2.2"/>
+                        <line x1="8" y1="16" x2="18" y2="38" stroke="#94A3B8" stroke-width="2.2"/>
+                        <rect x="-2" y="4" width="20" height="13" rx="3" fill="#3B82F6" stroke="#F8FAFC" stroke-width="1.3"/>
+                        <polygon points="-2,7 -10,4 -10,16 -2,13" fill="#0F172A" stroke="#F8FAFC" stroke-width="1.1"/>
+                      </g>
+
+                      <!-- Miniature Snapping Clapperboard (Left Front) -->
+                      <g transform="translate(-62, -6)">
+                        <rect x="0" y="7" width="30" height="20" rx="3" fill="#0F172A" stroke="#F8FAFC" stroke-width="1.4"/>
+                        <line x1="5" y1="15" x2="25" y2="15" stroke="#FFFFFF" stroke-width="1.4"/>
+                        <line x1="5" y1="21" x2="19" y2="21" stroke="#FF4D2D" stroke-width="1.4"/>
+                        <g class="anim-clap">
+                          <rect x="0" y="0" width="30" height="6.5" rx="1.5" fill="#F59E0B"/>
+                          <path d="M6 0 L10 6.5 M15 0 L19 6.5 M23 0 L27 6.5" stroke="#06080D" stroke-width="1.6"/>
+                        </g>
+                      </g>
+
+                      <!-- Floating Bouncing Reaction Badges (Heart, Play, Comment — Nested Animations) -->
+                      <g transform="translate(42, -98)">
+                        <g class="anim-float" style="transform-origin: 12px 12px;">
+                          <circle cx="12" cy="12" r="12" fill="#FF4D2D" stroke="#FFFFFF" stroke-width="1.4"/>
+                          <text x="12" y="16.5" text-anchor="middle" fill="#FFFFFF" font-size="12">♥</text>
+                        </g>
+                      </g>
+                      <g transform="translate(56, -64)">
+                        <g class="anim-actor">
+                          <rect x="0" y="0" width="24" height="17" rx="6" fill="#3B82F6" stroke="#FFFFFF" stroke-width="1.2"/>
+                          <circle cx="7" cy="8.5" r="1.6" fill="#FFFFFF"/>
+                          <circle cx="12" cy="8.5" r="1.6" fill="#FFFFFF"/>
+                          <circle cx="17" cy="8.5" r="1.6" fill="#FFFFFF"/>
+                        </g>
+                      </g>
+                    </g>
+                  </g>
+
+                  <!-- ============================================================= -->
+                  <!-- STATION 04: FILM PRODUCTION (Upper Right, Violet #8B5CF6)     -->
+                  <!-- ============================================================= -->
+                  <g
+                    id="roadmap-station-3"
+                    class="roadmap-station cursor-pointer"
+                    transform="translate(855, 160)"
+                    onmouseenter="previewRoadmapStop(3)"
+                    onclick="selectRoadmapStop(3, true)"
+                    data-cursor="04 · Film Production"
+                  >
+                    <g class="station-lift">
+                      <!-- Pill Badge Above Diorama -->
+                      <g transform="translate(0, -118)">
+                        <rect x="-82" y="-15" width="164" height="28" rx="14" fill="rgba(11,15,25,0.92)" stroke="#8B5CF6" stroke-width="1.6"/>
+                        <circle cx="-68" cy="-1" r="4" fill="#8B5CF6"/>
+                        <text x="6" y="3" text-anchor="middle" fill="#F8FAFC" font-family="Space Mono" font-size="10" font-weight="700">04 · FILM PRODUCTION</text>
+                      </g>
+
+                      <!-- Active Glow Halo Ring -->
+                      <polygon class="station-active-ring" points="0,-54 102,-2 0,52 -102,-2" fill="none" stroke="#8B5CF6" stroke-width="3" filter="url(#softGlow)"/>
+
+                      <!-- Isometric Soundstage Platform Base -->
+                      <polygon points="0,-46 92,0 0,46 -92,0" fill="#1B1330" stroke="#8B5CF6" stroke-width="2"/>
+                      <polygon points="-92,0 0,46 0,58 -92,12" fill="#120C22" stroke="#7C3AED" stroke-width="1.2"/>
+                      <polygon points="92,0 0,46 0,58 92,12" fill="#0B0716" stroke="#5B21B6" stroke-width="1.2"/>
+
+                      <!-- Overhead Cinema Lighting Truss Arch -->
+                      <line x1="-68" y1="-8" x2="-68" y2="-86" stroke="#64748B" stroke-width="3.5"/>
+                      <line x1="68" y1="-8" x2="68" y2="-86" stroke="#64748B" stroke-width="3.5"/>
+                      <rect x="-72" y="-92" width="144" height="8" rx="3" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+
+                      <!-- Swinging Stage Spotlights (Nested Animation) -->
+                      <g transform="translate(-34, -84)">
+                        <g class="anim-swing" style="transform-origin: 0px 0px;">
+                          <polygon points="0,12 -32,96 28,96" fill="#8B5CF6" fill-opacity="0.22"/>
+                          <rect x="-9" y="0" width="18" height="12" rx="3" fill="#1E293B" stroke="#C4B5FD" stroke-width="1.2"/>
+                          <ellipse cx="0" cy="12" rx="9" ry="2.8" fill="#C4B5FD"/>
+                        </g>
+                      </g>
+                      <g transform="translate(34, -84)">
+                        <g class="anim-swing-slow" style="transform-origin: 0px 0px;">
+                          <polygon points="0,12 -28,96 32,96" fill="#F59E0B" fill-opacity="0.18"/>
+                          <rect x="-9" y="0" width="18" height="12" rx="3" fill="#1E293B" stroke="#FDE68A" stroke-width="1.2"/>
+                          <ellipse cx="0" cy="12" rx="9" ry="2.8" fill="#F59E0B"/>
+                        </g>
+                      </g>
+
+                      <!-- Swooping Camera Jib Crane (Nested Animation) -->
+                      <g transform="translate(-34, 6)">
+                        <!-- Crane Base Pedestal -->
+                        <rect x="-12" y="2" width="24" height="14" rx="4" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+                        <line x1="0" y1="2" x2="0" y2="-28" stroke="#94A3B8" stroke-width="4"/>
+                        <g transform="translate(0, -28)">
+                          <g class="anim-jib" style="transform-origin: 0px 0px;">
+                            <line x1="-22" y1="8" x2="54" y2="-24" stroke="#E2E8F0" stroke-width="3.4" stroke-linecap="round"/>
+                            <rect x="-28" y="4" width="12" height="9" rx="2" fill="#8B5CF6"/>
+                            <!-- Cinema Camera at Jib Tip -->
+                            <rect x="46" y="-32" width="22" height="14" rx="3" fill="#3B82F6" stroke="#FFFFFF" stroke-width="1.3"/>
+                            <polygon points="68,-29 77,-33 77,-19 68,-22" fill="#0F172A" stroke="#FFFFFF" stroke-width="1"/>
+                          </g>
+                        </g>
+                      </g>
+
+                      <!-- Boom Mic Stand (Right Back) -->
+                      <g transform="translate(46, -24)">
+                        <line x1="0" y1="0" x2="0" y2="34" stroke="#94A3B8" stroke-width="2.4"/>
+                        <line x1="0" y1="34" x2="-9" y2="40" stroke="#94A3B8" stroke-width="2"/>
+                        <line x1="0" y1="34" x2="9" y2="40" stroke="#94A3B8" stroke-width="2"/>
+                        <line x1="8" y1="4" x2="-22" y2="-16" stroke="#CBD5E1" stroke-width="2.2" stroke-linecap="round"/>
+                        <rect x="-32" y="-21" width="15" height="8" rx="4" transform="rotate(28 -24 -17)" fill="#475569" stroke="#F8FAFC" stroke-width="1.2"/>
+                      </g>
+
+                      <!-- Director's Chair & Golden Megaphone (Front Center-Right) -->
+                      <g transform="translate(10, 4)">
+                        <line x1="4" y1="8" x2="22" y2="26" stroke="#94A3B8" stroke-width="2.4"/>
+                        <line x1="22" y1="8" x2="4" y2="26" stroke="#94A3B8" stroke-width="2.4"/>
+                        <rect x="2" y="5" width="22" height="6" rx="2" fill="#8B5CF6" stroke="#F8FAFC" stroke-width="1"/>
+                        <rect x="2" y="-8" width="5" height="14" rx="1.5" fill="#475569"/>
+                        <!-- Megaphone -->
+                        <polygon points="28,14 44,7 44,21 28,17" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round"/>
+                      </g>
+                    </g>
+                  </g>
+
+                  <!-- ============================================================= -->
+                  <!-- STATION 05: LAUNCH & SCALE (Bottom Right, Emerald #10B981)    -->
+                  <!-- ============================================================= -->
+                  <g
+                    id="roadmap-station-4"
+                    class="roadmap-station cursor-pointer"
+                    transform="translate(1065, 328)"
+                    onmouseenter="previewRoadmapStop(4)"
+                    onclick="selectRoadmapStop(4, true)"
+                    data-cursor="05 · Launch &amp; Scale"
+                  >
+                    <g class="station-lift">
+                      <!-- Pill Badge Above Diorama -->
+                      <g transform="translate(0, -158)">
+                        <rect x="-82" y="-15" width="164" height="28" rx="14" fill="rgba(11,15,25,0.92)" stroke="#10B981" stroke-width="1.6"/>
+                        <circle cx="-68" cy="-1" r="4" fill="#10B981"/>
+                        <text x="6" y="3" text-anchor="middle" fill="#F8FAFC" font-family="Space Mono" font-size="10" font-weight="700">05 · LAUNCH &amp; SCALE</text>
+                      </g>
+
+                      <!-- Active Glow Halo Ring -->
+                      <polygon class="station-active-ring" points="0,-54 102,-2 0,52 -102,-2" fill="none" stroke="#10B981" stroke-width="3" filter="url(#softGlow)"/>
+
+                      <!-- Isometric Launchpad Base Platform -->
+                      <polygon points="0,-46 92,0 0,46 -92,0" fill="#0B221D" stroke="#10B981" stroke-width="2"/>
+                      <polygon points="-92,0 0,46 0,58 -92,12" fill="#071814" stroke="#059669" stroke-width="1.2"/>
+                      <polygon points="92,0 0,46 0,58 92,12" fill="#04100D" stroke="#047857" stroke-width="1.2"/>
+
+                      <!-- Octagonal Rocket Blast Ring -->
+                      <ellipse cx="0" cy="4" rx="34" ry="17" fill="#06120F" stroke="#10B981" stroke-width="1.8" stroke-dasharray="6 4"/>
+                      <ellipse cx="0" cy="4" rx="18" ry="9" fill="#10B981" opacity="0.24"/>
+
+                      <!-- Left Holographic Analytics Dashboard Screen -->
+                      <g transform="translate(-82, -66)">
+                        <rect x="0" y="0" width="46" height="36" rx="5" fill="rgba(6,24,20,0.88)" stroke="#10B981" stroke-width="1.5"/>
+                        <rect x="6" y="20" width="6" height="10" rx="1" fill="#3B82F6"/>
+                        <rect x="15" y="15" width="6" height="15" rx="1" fill="#F59E0B"/>
+                        <rect x="24" y="10" width="6" height="20" rx="1" fill="#10B981"/>
+                        <rect x="33" y="6" width="6" height="24" rx="1" fill="#34D399"/>
+                        <polyline points="8,16 18,12 27,8 36,5" stroke="#FEF08A" stroke-width="1.6" stroke-linecap="round"/>
+                      </g>
+
+                      <!-- Right Cinema Premiere Marquee Board -->
+                      <g transform="translate(34, -56)">
+                        <line x1="8" y1="30" x2="8" y2="54" stroke="#64748B" stroke-width="2.4"/>
+                        <line x1="46" y1="30" x2="46" y2="54" stroke="#64748B" stroke-width="2.4"/>
+                        <rect x="0" y="0" width="54" height="32" rx="5" fill="#0F172A" stroke="#F59E0B" stroke-width="1.8"/>
+                        <rect x="4" y="4" width="46" height="24" rx="3" fill="#1E293B"/>
+                        <text x="27" y="15" text-anchor="middle" fill="#FEF08A" font-family="Space Mono" font-size="6.4" font-weight="700">PREMIERE</text>
+                        <text x="27" y="24" text-anchor="middle" fill="#10B981" font-family="Space Mono" font-size="6" font-weight="700">10X ROI</text>
+                        <!-- Marquee Bulbs -->
+                        <circle cx="7" cy="2" r="1.5" fill="#FDE68A"/>
+                        <circle cx="17" cy="2" r="1.5" fill="#FDE68A"/>
+                        <circle cx="27" cy="2" r="1.5" fill="#FDE68A"/>
+                        <circle cx="37" cy="2" r="1.5" fill="#FDE68A"/>
+                        <circle cx="47" cy="2" r="1.5" fill="#FDE68A"/>
+                      </g>
+
+                      <!-- Animated Blasting Rocket with Thruster Flame (Nested Animations) -->
+                      <g transform="translate(0, -68)">
+                        <g class="anim-rocket">
+                          <!-- Flickering Thruster Flame -->
+                          <g transform="translate(0, 44)">
+                            <g class="anim-thruster" style="transform-origin: 0px 0px;">
+                              <path d="M -9 0 Q 0 36 9 0 Z" fill="url(#rocketFlameGrad)" filter="url(#softGlow)"/>
+                              <path d="M -4.5 0 Q 0 20 4.5 0 Z" fill="#FFFFFF" opacity="0.9"/>
+                            </g>
+                          </g>
+                          <!-- Rocket Fins -->
+                          <path d="M -13 28 L -24 44 L -11 40 Z" fill="#FF4D2D" stroke="#F8FAFC" stroke-width="1.2"/>
+                          <path d="M 13 28 L 24 44 L 11 40 Z" fill="#FF4D2D" stroke="#F8FAFC" stroke-width="1.2"/>
+                          <!-- Rocket Fuselage -->
+                          <path d="M 0 -30 C 14 -12, 15 16, 13 42 L -13 42 C -15 16, -14 -12, 0 -30 Z" fill="#F8FAFC" stroke="#10B981" stroke-width="1.8"/>
+                          <!-- Nose Cone Accent -->
+                          <path d="M 0 -30 C 6 -22, 9 -14, 10 -8 L -10 -8 C -9 -14, -6 -22, 0 -30 Z" fill="#10B981"/>
+                          <!-- Cockpit Window -->
+                          <circle cx="0" cy="8" r="6.5" fill="#0F172A" stroke="#3B82F6" stroke-width="2"/>
+                          <circle cx="-2" cy="6" r="2" fill="#93C5FD"/>
+                          <!-- Thruster Nozzle -->
+                          <rect x="-8" y="40" width="16" height="5" rx="1.5" fill="#334155"/>
+                        </g>
+                      </g>
+                    </g>
+                  </g>
+
+                  <!-- ============================================================= -->
+                  <!-- 5 GLOWING NUMBERED TEARDROP PINS (01 to 05) ALONG THE ROAD    -->
+                  <!-- ============================================================= -->
+                  <g transform="translate(135, 424)" onclick="selectRoadmapStop(0, true)" onmouseenter="previewRoadmapStop(0)" class="cursor-pointer" data-cursor="Drive Van → Stop 01">
+                    <g class="anim-pin-bob">
+                      <path d="M 0 18 C -12 4, -18 -5, -18 -14 A 18 18 0 1 1 18 -14 C 18 -5, 12 4, 0 18 Z" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2.2" filter="url(#softGlow)"/>
+                      <text x="0" y="-9" text-anchor="middle" fill="#FFFFFF" font-family="Space Mono" font-size="11" font-weight="700">01</text>
+                    </g>
+                  </g>
+
+                  <g transform="translate(375, 252)" onclick="selectRoadmapStop(1, true)" onmouseenter="previewRoadmapStop(1)" class="cursor-pointer" data-cursor="Drive Van → Stop 02">
+                    <g class="anim-pin-bob">
+                      <path d="M 0 18 C -12 4, -18 -5, -18 -14 A 18 18 0 1 1 18 -14 C 18 -5, 12 4, 0 18 Z" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2.2" filter="url(#softGlow)"/>
+                      <text x="0" y="-9" text-anchor="middle" fill="#06080D" font-family="Space Mono" font-size="11" font-weight="700">02</text>
+                    </g>
+                  </g>
+
+                  <g transform="translate(610, 400)" onclick="selectRoadmapStop(2, true)" onmouseenter="previewRoadmapStop(2)" class="cursor-pointer" data-cursor="Drive Van → Stop 03">
+                    <g class="anim-pin-bob">
+                      <path d="M 0 18 C -12 4, -18 -5, -18 -14 A 18 18 0 1 1 18 -14 C 18 -5, 12 4, 0 18 Z" fill="#FF4D2D" stroke="#FFFFFF" stroke-width="2.2" filter="url(#softGlow)"/>
+                      <text x="0" y="-9" text-anchor="middle" fill="#FFFFFF" font-family="Space Mono" font-size="11" font-weight="700">03</text>
+                    </g>
+                  </g>
+
+                  <g transform="translate(855, 246)" onclick="selectRoadmapStop(3, true)" onmouseenter="previewRoadmapStop(3)" class="cursor-pointer" data-cursor="Drive Van → Stop 04">
+                    <g class="anim-pin-bob">
+                      <path d="M 0 18 C -12 4, -18 -5, -18 -14 A 18 18 0 1 1 18 -14 C 18 -5, 12 4, 0 18 Z" fill="#8B5CF6" stroke="#FFFFFF" stroke-width="2.2" filter="url(#softGlow)"/>
+                      <text x="0" y="-9" text-anchor="middle" fill="#FFFFFF" font-family="Space Mono" font-size="11" font-weight="700">04</text>
+                    </g>
+                  </g>
+
+                  <g transform="translate(1065, 434)" onclick="selectRoadmapStop(4, true)" onmouseenter="previewRoadmapStop(4)" class="cursor-pointer" data-cursor="Drive Van → Stop 05">
+                    <g class="anim-pin-bob">
+                      <path d="M 0 18 C -12 4, -18 -5, -18 -14 A 18 18 0 1 1 18 -14 C 18 -5, 12 4, 0 18 Z" fill="#10B981" stroke="#FFFFFF" stroke-width="2.2" filter="url(#softGlow)"/>
+                      <text x="0" y="-9" text-anchor="middle" fill="#06080D" font-family="Space Mono" font-size="11" font-weight="700">05</text>
+                    </g>
+                  </g>
+
+                  <!-- ============================================================= -->
+                  <!-- ANVESH CREATIONS ORANGE & BLUE CINEMA PRODUCTION VAN          -->
+                  <!-- ============================================================= -->
+                  <g id="road-traveller" transform="translate(110, 448)">
+                    <g id="road-van-angle">
+                      <!-- Ground Drop Shadow -->
+                      <ellipse cx="0" cy="14" rx="34" ry="8" fill="rgba(0,0,0,0.65)"/>
+                      <!-- Glowing Headlight Beam -->
+                      <g class="anim-headlight">
+                        <polygon points="30,-3 78,-18 78,13 30,5" fill="url(#vanBeamGrad)"/>
+                      </g>
+                      <!-- Van Lower Blue Body -->
+                      <rect x="-30" y="-16" width="60" height="24" rx="7" fill="#2563EB" stroke="#F8FAFC" stroke-width="2"/>
+                      <!-- Van Upper Orange Racing Stripe & Roof -->
+                      <path d="M -29 -6 L 29 -6 L 29 -10 C 29 -14, 26 -16, 22 -16 L -22 -16 C -26 -16, -29 -14, -29 -10 Z" fill="#FF4D2D"/>
+                      <rect x="-28" y="-3" width="38" height="4" rx="1.5" fill="#F59E0B"/>
+                      <!-- Side Brand Badge -->
+                      <text x="-10" y="5" text-anchor="middle" fill="#FFFFFF" font-family="Space Mono" font-size="7" font-weight="700">AC FILM</text>
+                      <!-- Windshield & Headlight -->
+                      <path d="M 10 -13 L 23 -13 L 26 -4 L 10 -4 Z" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1"/>
+                      <circle cx="29" cy="1" r="3.4" fill="#FEF08A" filter="url(#softGlow)"/>
+                      <!-- Roof Rack -->
+                      <rect x="-22" y="-20" width="34" height="4" rx="1.5" fill="#94A3B8"/>
+                      <!-- Twin Spinning 35mm Cinema Reels on Roof (Nested Animation Wrappers) -->
+                      <g transform="translate(-14, -29)">
+                        <g class="anim-spin" style="transform-origin: 0px 0px;">
+                          <circle cx="0" cy="0" r="8.5" fill="#0F172A" stroke="#F8FAFC" stroke-width="1.8"/>
+                          <circle cx="0" cy="0" r="2.2" fill="#FF4D2D"/>
+                          <line x1="0" y1="-8" x2="0" y2="8" stroke="#F59E0B" stroke-width="1.3"/>
+                          <line x1="-8" y1="0" x2="8" y2="0" stroke="#F59E0B" stroke-width="1.3"/>
+                        </g>
+                      </g>
+                      <g transform="translate(4, -29)">
+                        <g class="anim-spin" style="transform-origin: 0px 0px;">
+                          <circle cx="0" cy="0" r="8.5" fill="#0F172A" stroke="#F8FAFC" stroke-width="1.8"/>
+                          <circle cx="0" cy="0" r="2.2" fill="#3B82F6"/>
+                          <line x1="0" y1="-8" x2="0" y2="8" stroke="#F8FAFC" stroke-width="1.3"/>
+                          <line x1="-8" y1="0" x2="8" y2="0" stroke="#F8FAFC" stroke-width="1.3"/>
+                        </g>
+                      </g>
+                      <!-- Wheels -->
+                      <circle cx="-15" cy="9" r="6.8" fill="#06080D" stroke="#F8FAFC" stroke-width="1.8"/>
+                      <circle cx="-15" cy="9" r="2.4" fill="#F59E0B"/>
+                      <circle cx="16" cy="9" r="6.8" fill="#06080D" stroke="#F8FAFC" stroke-width="1.8"/>
+                      <circle cx="16" cy="9" r="2.4" fill="#F59E0B"/>
+                    </g>
+                  </g>
+                </svg>
               </div>
+            </div>
 
-              <div onclick="openCapability('branding')" class="glass-card-hover bg-black/65 rounded-2xl p-4 border border-white/15 cursor-pointer">
-                <div class="flex items-center justify-between mb-2">
-                  <span class="px-2.5 py-0.5 rounded-full bg-vermilion text-white font-mono text-xs font-bold">03</span>
-                  <span class="text-xl">📱</span>
-                </div>
-                <h3 class="font-display text-base font-extrabold text-frost">Content &amp; Reels</h3>
-                <p class="text-xs text-muted mt-1">UGC campaigns, vertical reels &amp; high-retention edits.</p>
-              </div>
+            <!-- Mobile Swipe Hint -->
+            <div class="md:hidden px-4 py-1.5 bg-black/70 border-t border-white/10 text-center font-mono text-[10px] text-muted">
+              ← Swipe map horizontally to explore all 5 isometric soundstage stops →
+            </div>
 
-              <div onclick="openCapability('media')" class="glass-card-hover bg-black/65 rounded-2xl p-4 border border-white/15 cursor-pointer">
-                <div class="flex items-center justify-between mb-2">
-                  <span class="px-2.5 py-0.5 rounded-full bg-violet text-white font-mono text-xs font-bold">04</span>
-                  <span class="text-xl">🎬</span>
-                </div>
-                <h3 class="font-display text-base font-extrabold text-frost">Film Production</h3>
-                <p class="text-xs text-muted mt-1">Direction, lighting, cinema sets, DI &amp; sound design.</p>
-              </div>
+            <!-- BOTTOM 35MM CINEMA FILMSTRIP TRACK -->
+            <div class="relative h-6 bg-[#070A12] border-y border-white/15 overflow-hidden flex items-center">
+              <div class="w-full h-3.5 film-sprockets opacity-85"></div>
+              <div class="pointer-events-none absolute inset-y-0 left-0 w-44 bg-gradient-to-r from-marigold/30 via-marigold/10 to-transparent"></div>
+              <div class="pointer-events-none absolute inset-y-0 right-0 w-44 bg-gradient-to-l from-cobalt/35 via-cobalt/10 to-transparent"></div>
+            </div>
 
-              <div onclick="jumpToStage('sec-contact', '05 · Call Sheet')" class="glass-card-hover bg-emerald/90 text-white rounded-2xl p-4 border border-white/25 cursor-pointer">
-                <div class="flex items-center justify-between mb-2">
-                  <span class="px-2.5 py-0.5 rounded-full bg-black text-white font-mono text-xs font-bold">05</span>
-                  <span class="text-xl">🚀</span>
+            <!-- 4. INTERACTIVE BOTTOM 5-CARD DOCK -->
+            <div class="p-4 sm:p-6 bg-black/45">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 relative z-10">
+                <div
+                  id="roadmap-card-0"
+                  onmouseenter="previewRoadmapStop(0)"
+                  onclick="selectRoadmapStop(0, true)"
+                  data-cursor="Open Brand Strategy Lab"
+                  class="roadmap-card is-active glass-card-hover bg-black/70 rounded-2xl p-4 border border-cobalt/60 shadow-[0_0_24px_rgba(59,130,246,0.2)] cursor-pointer"
+                >
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-cobalt text-white font-mono text-xs font-bold">01</span>
+                    <span class="text-xl">💡</span>
+                  </div>
+                  <h3 class="font-display text-base font-extrabold text-frost">Brand Strategy</h3>
+                  <p class="text-xs text-muted mt-1">Audience mapping, positioning &amp; sharp creative hooks.</p>
+                  <div class="mt-2.5 font-mono text-[10px] font-bold text-cobalt uppercase tracking-wider">Open Lab →</div>
                 </div>
-                <h3 class="font-display text-base font-extrabold">Launch &amp; Scale</h3>
-                <p class="text-xs text-emerald-50 mt-1">Performance distribution, websites &amp; measurable growth.</p>
+
+                <div
+                  id="roadmap-card-1"
+                  onmouseenter="previewRoadmapStop(1)"
+                  onclick="selectRoadmapStop(1, true)"
+                  data-cursor="Open Creator Growth Lab"
+                  class="roadmap-card glass-card-hover bg-black/70 rounded-2xl p-4 border border-white/15 cursor-pointer"
+                >
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-marigold text-obsidian font-mono text-xs font-bold">02</span>
+                    <span class="text-xl">🎙️</span>
+                  </div>
+                  <h3 class="font-display text-base font-extrabold text-frost">Creator Growth</h3>
+                  <p class="text-xs text-muted mt-1">Niche discovery, scripts &amp; channel scaling engines.</p>
+                  <div class="mt-2.5 font-mono text-[10px] font-bold text-marigold uppercase tracking-wider">Open Lab →</div>
+                </div>
+
+                <div
+                  id="roadmap-card-2"
+                  onmouseenter="previewRoadmapStop(2)"
+                  onclick="selectRoadmapStop(2, true)"
+                  data-cursor="Open Content &amp; Reels Lab"
+                  class="roadmap-card glass-card-hover bg-black/70 rounded-2xl p-4 border border-white/15 cursor-pointer"
+                >
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-vermilion text-white font-mono text-xs font-bold">03</span>
+                    <span class="text-xl">📱</span>
+                  </div>
+                  <h3 class="font-display text-base font-extrabold text-frost">Content &amp; Reels</h3>
+                  <p class="text-xs text-muted mt-1">UGC campaigns, vertical reels &amp; high-retention edits.</p>
+                  <div class="mt-2.5 font-mono text-[10px] font-bold text-vermilion uppercase tracking-wider">Open Lab →</div>
+                </div>
+
+                <div
+                  id="roadmap-card-3"
+                  onmouseenter="previewRoadmapStop(3)"
+                  onclick="selectRoadmapStop(3, true)"
+                  data-cursor="Open Film Production Lab"
+                  class="roadmap-card glass-card-hover bg-black/70 rounded-2xl p-4 border border-white/15 cursor-pointer"
+                >
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-violet text-white font-mono text-xs font-bold">04</span>
+                    <span class="text-xl">🎬</span>
+                  </div>
+                  <h3 class="font-display text-base font-extrabold text-frost">Film Production</h3>
+                  <p class="text-xs text-muted mt-1">Direction, lighting, cinema sets, DI &amp; sound design.</p>
+                  <div class="mt-2.5 font-mono text-[10px] font-bold text-violet uppercase tracking-wider">Open Lab →</div>
+                </div>
+
+                <div
+                  id="roadmap-card-4"
+                  onmouseenter="previewRoadmapStop(4)"
+                  onclick="selectRoadmapStop(4, true)"
+                  data-cursor="Open Launch &amp; Scale Lab"
+                  class="roadmap-card glass-card-hover bg-black/70 rounded-2xl p-4 border border-white/15 cursor-pointer"
+                >
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald text-obsidian font-mono text-xs font-bold">05</span>
+                    <span class="text-xl">🚀</span>
+                  </div>
+                  <h3 class="font-display text-base font-extrabold text-frost">Launch &amp; Scale</h3>
+                  <p class="text-xs text-muted mt-1">Performance distribution, websites &amp; measurable growth.</p>
+                  <div class="mt-2.5 font-mono text-[10px] font-bold text-emerald uppercase tracking-wider">Open Lab →</div>
+                </div>
               </div>
             </div>
           </div>
@@ -3444,23 +4320,175 @@
       }
       requestAnimationFrame(animateFx);
 
-      // Scroll-Driven Winding Road Van
+      // Scroll-Driven & Click/Hover Interactive Isometric Studio Roadmap Controller
+      const ROADMAP_STOPS = [
+        {
+          id: '01',
+          label: 'STOP 01 · BRAND STRATEGY',
+          progress: 0.02,
+          capKey: 'strategy',
+          borderClass: 'border-cobalt/70',
+          shadowStyle: '0 0 26px rgba(59,130,246,0.28)',
+          tip: 'Stop 01 · Brand Strategy: Every viral film starts at the writer’s desk — sharp audience hooks, positioning, and storyboards!',
+        },
+        {
+          id: '02',
+          label: 'STOP 02 · CREATOR GROWTH',
+          progress: 0.26,
+          capKey: 'creator',
+          borderClass: 'border-marigold/70',
+          shadowStyle: '0 0 26px rgba(245,158,11,0.28)',
+          tip: 'Stop 02 · Creator Growth: Step into the ON AIR studio — niche discovery, repeatable scripts, and consistent channel scaling!',
+        },
+        {
+          id: '03',
+          label: 'STOP 03 · CONTENT & REELS',
+          progress: 0.5,
+          capKey: 'branding',
+          borderClass: 'border-vermilion/70',
+          shadowStyle: '0 0 26px rgba(255,77,45,0.28)',
+          tip: 'Stop 03 · Content & Reels: Vertical 9:16 storytelling engineered for 3-second retention, UGC trust, and thumb-stopping edits!',
+        },
+        {
+          id: '04',
+          label: 'STOP 04 · FILM PRODUCTION',
+          progress: 0.75,
+          capKey: 'media',
+          borderClass: 'border-violet/70',
+          shadowStyle: '0 0 26px rgba(139,92,246,0.28)',
+          tip: 'Stop 04 · Film Production: Lights, jib crane, boom mic, and full cinema sets — from pre-production to final DI grade!',
+        },
+        {
+          id: '05',
+          label: 'STOP 05 · LAUNCH & SCALE',
+          progress: 0.98,
+          capKey: 'marketing',
+          borderClass: 'border-emerald/70',
+          shadowStyle: '0 0 26px rgba(16,185,129,0.28)',
+          tip: 'Stop 05 · Launch & Scale: Ignition sequence! Premiere distribution, high-converting websites, and performance campaigns that multiply ROI!',
+        },
+      ];
+
       const roadPath = document.getElementById('road-progress-path');
       const roadVan = document.getElementById('road-traveller');
+      const roadVanAngle = document.getElementById('road-van-angle');
       const roadSec = document.getElementById('winding-road-section');
+      const liveIndicator = document.getElementById('roadmap-live-indicator');
+
+      let roadCurrentProgress = 0.02;
+      let roadTargetProgress = 0.02;
+      let roadActiveStop = 0;
+      let roadManualLockUntil = 0;
+      let roadTotalLen = 0;
+      let lastPreviewSoundAt = 0;
+
+      function highlightRoadmapStop(idx) {
+        roadActiveStop = idx;
+        const stop = ROADMAP_STOPS[idx];
+        if (!stop) return;
+
+        if (liveIndicator) {
+          const span = liveIndicator.querySelector('span:last-child');
+          if (span) span.textContent = stop.label;
+        }
+
+        ROADMAP_STOPS.forEach((s, i) => {
+          const stationEl = document.getElementById(`roadmap-station-${i}`);
+          const cardEl = document.getElementById(`roadmap-card-${i}`);
+          const active = i === idx;
+          if (stationEl) stationEl.classList.toggle('is-active', active);
+          if (cardEl) {
+            cardEl.classList.toggle('is-active', active);
+            cardEl.classList.toggle(s.borderClass, active);
+            cardEl.classList.toggle('border-white/15', !active);
+            cardEl.style.boxShadow = active ? s.shadowStyle : '';
+          }
+        });
+      }
+
+      function renderVanAtProgress(p) {
+        if (!roadPath || !roadVan || !roadTotalLen) return;
+        const clamped = Math.min(1, Math.max(0, p));
+        roadPath.style.strokeDashoffset = roadTotalLen * (1 - clamped);
+        const len = roadTotalLen * clamped;
+        const pt = roadPath.getPointAtLength(len);
+        const ahead = roadPath.getPointAtLength(Math.min(roadTotalLen, len + 10));
+        const behind = roadPath.getPointAtLength(Math.max(0, len - 10));
+        const angleDeg = (Math.atan2(ahead.y - behind.y, ahead.x - behind.x) * 180) / Math.PI;
+        const clampedTilt = Math.max(-28, Math.min(28, angleDeg * 0.55));
+        roadVan.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+        if (roadVanAngle) {
+          roadVanAngle.setAttribute('transform', `rotate(${clampedTilt.toFixed(1)})`);
+        }
+      }
+
+      window.previewRoadmapStop = function (idx) {
+        const stop = ROADMAP_STOPS[idx];
+        if (!stop) return;
+        roadTargetProgress = stop.progress;
+        roadManualLockUntil = performance.now() + 2600;
+        if (roadActiveStop !== idx) {
+          highlightRoadmapStop(idx);
+          const now = performance.now();
+          if (now - lastPreviewSoundAt > 260) {
+            lastPreviewSoundAt = now;
+            if (typeof playDollyHum === 'function') playDollyHum();
+          }
+          if (typeof updateAnveshSpeech === 'function') updateAnveshSpeech(stop.tip);
+        }
+      };
+
+      window.selectRoadmapStop = function (idx, shouldOpenLab = false) {
+        const stop = ROADMAP_STOPS[idx];
+        if (!stop) return;
+        roadTargetProgress = stop.progress;
+        roadManualLockUntil = performance.now() + 3200;
+        highlightRoadmapStop(idx);
+        if (typeof playShutter === 'function') playShutter();
+        if (typeof updateAnveshSpeech === 'function') updateAnveshSpeech(stop.tip);
+        if (shouldOpenLab && typeof openCapability === 'function') {
+          setTimeout(() => {
+            openCapability(stop.capKey);
+          }, 260);
+        }
+      };
+
       if (roadPath && roadVan && roadSec) {
-        const totalLen = roadPath.getTotalLength();
-        roadPath.style.strokeDasharray = totalLen;
-        roadPath.style.strokeDashoffset = totalLen;
+        roadTotalLen = roadPath.getTotalLength();
+        roadPath.style.strokeDasharray = roadTotalLen;
+        renderVanAtProgress(roadCurrentProgress);
+        highlightRoadmapStop(0);
+
+        function animateRoadVan() {
+          const diff = roadTargetProgress - roadCurrentProgress;
+          if (Math.abs(diff) > 0.0006) {
+            roadCurrentProgress += diff * 0.11;
+            renderVanAtProgress(roadCurrentProgress);
+          }
+          requestAnimationFrame(animateRoadVan);
+        }
+        requestAnimationFrame(animateRoadVan);
 
         window.addEventListener(
           'scroll',
           () => {
+            if (performance.now() < roadManualLockUntil) return;
             const rect = roadSec.getBoundingClientRect();
-            const progress = Math.min(1, Math.max(0, (window.innerHeight * 0.78 - rect.top) / (rect.height * 0.85)));
-            roadPath.style.strokeDashoffset = totalLen * (1 - progress);
-            const pt = roadPath.getPointAtLength(totalLen * progress);
-            roadVan.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+            const progress = Math.min(1, Math.max(0, (window.innerHeight * 0.74 - rect.top) / (rect.height * 0.78)));
+            roadTargetProgress = progress;
+
+            let closestIdx = 0;
+            let closestDist = Infinity;
+            ROADMAP_STOPS.forEach((s, i) => {
+              const d = Math.abs(s.progress - progress);
+              if (d < closestDist) {
+                closestDist = d;
+                closestIdx = i;
+              }
+            });
+            if (closestIdx !== roadActiveStop) {
+              highlightRoadmapStop(closestIdx);
+            }
           },
           { passive: true }
         );
