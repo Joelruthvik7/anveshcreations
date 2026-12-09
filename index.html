@@ -3443,32 +3443,49 @@
     }
 
     /* 4. CORE TEAM (7) & ASSOCIATES (14) */
+    const GITHUB_IMAGES_BASE = 'https://raw.githubusercontent.com/Joelruthvik7/anveshcreations/main/images/';
+
     const coreTeamData = [
-      { name: 'Pogakula Anvesh', role: 'Managing Director', accent: 'bg-cobalt text-white', tag: 'FOUNDER · VISION', bio: 'Leads creative vision, brand partnerships, and end-to-end production direction across every vertical.' },
-      { name: 'Ma Vijay Kumar', role: 'Senior Editor / Director', accent: 'bg-vermilion text-white', tag: 'CUT & DIRECTION', bio: 'Shapes pacing, narrative rhythm, and directorial craft from rough assembly to final master cut.' },
-      { name: 'Rohith Kesharaju', role: 'Writer / Strategist', accent: 'bg-marigold text-obsidian', tag: 'SCRIPTS & HOOKS', bio: 'Architects brand positioning, screenplays, viral reel hooks, and structured content pillars.' },
-      { name: 'Kusuma', role: 'Creator', accent: 'bg-emerald text-white', tag: 'ON-CAMERA TALENT', bio: 'Brings authentic energy, relatable storytelling, and audience-first creator performance on screen.' },
-      { name: 'Chaitanya', role: 'Creator / Director', accent: 'bg-violet text-white', tag: 'CREATOR · DIRECTOR', bio: 'Blends on-screen charisma with sharp directorial execution for sketches, reels, and campaigns.' },
-      { name: 'Shivaram', role: 'Creator / Director', accent: 'bg-cobalt text-white', tag: 'CREATOR · DIRECTOR', bio: 'Crafts high-retention visual concepts and directs expressive creator-led digital stories.' },
-      { name: 'Surendra', role: 'Creator / Editor', accent: 'bg-vermilion text-white', tag: 'CREATOR · EDITING', bio: 'Pairs creator instincts with kinetic post-production cuts, sound effects, and punchy vertical edits.' },
+      { name: 'Pogakula Anvesh', role: 'Managing Director', accent: 'bg-cobalt text-white', tag: 'FOUNDER · VISION', photo: 'Pogakula Anvesh.jpg', bio: 'Leads creative vision, brand partnerships, and end-to-end production direction across every vertical.' },
+      { name: 'Ma Vijay Kumar', role: 'Senior Editor / Director', accent: 'bg-vermilion text-white', tag: 'CUT & DIRECTION', photo: 'Ma Vijay Kumar.jpg', bio: 'Shapes pacing, narrative rhythm, and directorial craft from rough assembly to final master cut.' },
+      { name: 'Rohith Kesharaju', role: 'Writer / Strategist', accent: 'bg-marigold text-obsidian', tag: 'SCRIPTS & HOOKS', photo: 'Rohith Kesharaju.jpg', bio: 'Architects brand positioning, screenplays, viral reel hooks, and structured content pillars.' },
+      { name: 'Kusuma', role: 'Creator', accent: 'bg-emerald text-white', tag: 'ON-CAMERA TALENT', photo: null, bio: 'Brings authentic energy, relatable storytelling, and audience-first creator performance on screen.' },
+      { name: 'Chaitanya', role: 'Creator / Director', accent: 'bg-violet text-white', tag: 'CREATOR · DIRECTOR', photo: 'Chaitanya.jpg', bio: 'Blends on-screen charisma with sharp directorial execution for sketches, reels, and campaigns.' },
+      { name: 'Shivaram', role: 'Creator / Director', accent: 'bg-cobalt text-white', tag: 'CREATOR · DIRECTOR', photo: 'Shivaram.jpg', bio: 'Crafts high-retention visual concepts and directs expressive creator-led digital stories.' },
+      { name: 'Surendra', role: 'Creator / Editor', accent: 'bg-vermilion text-white', tag: 'CREATOR · EDITING', photo: null, bio: 'Pairs creator instincts with kinetic post-production cuts, sound effects, and punchy vertical edits.' },
     ];
 
     const associatesData = [
-      { name: 'Inficonnect', role: 'Influencer Marketing Company', badge: 'PARTNER' },
-      { name: 'TJR', role: 'Website Design and Management', badge: 'WEB TECH' },
-      { name: 'Sathwik', role: 'Performance Marketer', badge: 'GROWTH' },
-      { name: 'Shoban', role: 'Writer / Director', badge: 'DIRECTION' },
-      { name: 'Sai Somayajulu', role: 'Writer / Director', badge: 'DIRECTION' },
-      { name: 'RajKrish', role: 'Creator / DI', badge: 'COLOR & DI' },
-      { name: 'Dileep', role: 'Creator', badge: 'CREATOR' },
-      { name: 'Hema', role: 'Creator', badge: 'CREATOR' },
-      { name: 'Seshi Kiran', role: 'Cinematographer / Photographer', badge: 'DOP / STILLS' },
-      { name: 'David', role: 'Cinematographer', badge: 'DOP' },
-      { name: 'Mohan', role: 'Production Manager', badge: 'LINE PROD' },
-      { name: 'Lokesh', role: 'Static Graphic Designer', badge: 'DESIGN' },
-      { name: 'Nikhil', role: 'Static Graphic Designer', badge: 'DESIGN' },
-      { name: 'Koushik', role: 'Static and Motion Graphic Designer', badge: 'MOTION GFX' },
+      { name: 'Inficonnect', role: 'Influencer Marketing Company', badge: 'PARTNER', photo: null, icon: '🤝' },
+      { name: 'TJR', role: 'Website Design and Management', badge: 'WEB TECH', photo: null, icon: '💻' },
+      { name: 'Sathwik', role: 'Performance Marketer', badge: 'GROWTH', photo: null, icon: '📈' },
+      { name: 'Shoban', role: 'Writer / Director', badge: 'DIRECTION', photo: 'Shoban Chittuprolu.jpg', icon: '🎬' },
+      { name: 'Sai Somayajulu', role: 'Writer / Director', badge: 'DIRECTION', photo: 'Sai Somayajulu.jpg', icon: '✍️' },
+      { name: 'RajKrish', role: 'Creator / DI', badge: 'COLOR & DI', photo: 'Raj Krish.jpg', icon: '🎨' },
+      { name: 'Dileep', role: 'Creator', badge: 'CREATOR', photo: null, icon: '🎭' },
+      { name: 'Hema', role: 'Creator', badge: 'CREATOR', photo: 'Hemanth Budi.jpg', icon: '🌟' },
+      { name: 'Seshi Kiran', role: 'Cinematographer / Photographer', badge: 'DOP / STILLS', photo: 'Seshi Kiran.jpg', icon: '📷' },
+      { name: 'David', role: 'Cinematographer', badge: 'DOP', photo: null, icon: '🎥' },
+      { name: 'Mohan', role: 'Production Manager', badge: 'LINE PROD', photo: null, icon: '📋' },
+      { name: 'Lokesh', role: 'Static Graphic Designer', badge: 'DESIGN', photo: null, icon: '🖌️' },
+      { name: 'Nikhil', role: 'Static Graphic Designer', badge: 'DESIGN', photo: null, icon: '✏️' },
+      { name: 'Koushik', role: 'Static and Motion Graphic Designer', badge: 'MOTION GFX', photo: null, icon: '✨' },
     ];
+
+    function handleMemberPhotoError(img, fileName) {
+      if (!img) return;
+      if (!img.dataset.githubTried && fileName) {
+        img.dataset.githubTried = '1';
+        img.src = GITHUB_IMAGES_BASE + encodeURIComponent(fileName);
+      } else {
+        img.classList.add('hidden');
+        const fallback = img.nextElementSibling;
+        if (fallback) {
+          fallback.classList.remove('hidden');
+          fallback.classList.add('flex');
+        }
+      }
+    }
 
     function renderWhoWeAre() {
       const teamGrid = document.getElementById('core-team-grid');
@@ -3476,6 +3493,25 @@
         teamGrid.innerHTML = coreTeamData
           .map((m, idx) => {
             const initials = m.name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+            const safeFile = m.photo ? m.photo.replace(/'/g, "\\'") : '';
+            const avatarHtml = m.photo
+              ? `<div class="w-24 h-24 rounded-2xl overflow-hidden border-2 border-white/25 shadow-lg mb-4 bg-black/50 relative">
+                   <img
+                     src="./images/${m.photo}"
+                     alt="${m.name} — ${m.role}"
+                     loading="lazy"
+                     referrerpolicy="no-referrer"
+                     onerror="handleMemberPhotoError(this, '${safeFile}')"
+                     class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                   />
+                   <div class="hidden w-full h-full ${m.accent} items-center justify-center font-display text-2xl font-bold">
+                     ${initials}
+                   </div>
+                 </div>`
+              : `<div class="w-24 h-24 rounded-2xl ${m.accent} border-2 border-white/25 shadow-lg flex items-center justify-center font-display text-2xl font-bold mb-4 group-hover:scale-105 transition-transform duration-300">
+                   ${initials}
+                 </div>`;
+
             return `
             <div
               onclick="studioProgress.crewTapped.add('team-${idx}'); checkSoundQuest(); playShutter(); updateAnveshSpeech('${m.name} — ${m.role}: ${m.bio.replace(/'/g, "\\'")}');"
@@ -3487,9 +3523,7 @@
                   <span class="px-2.5 py-1 rounded-full ${m.accent} font-mono text-[10px] font-bold">${m.tag}</span>
                   <span class="font-mono text-xs text-muted font-bold">0${idx + 1}</span>
                 </div>
-                <div class="w-16 h-16 rounded-2xl ${m.accent} border border-white/25 shadow-lg flex items-center justify-center font-display text-xl font-bold mb-4 group-hover:rotate-[-4deg] transition-transform">
-                  ${initials}
-                </div>
+                ${avatarHtml}
                 <h3 class="font-display text-xl font-bold text-frost leading-tight">${m.name}</h3>
                 <div class="font-serif italic text-base text-marigold font-normal tracking-[0.01em] mt-0.5 mb-3">${m.role}</div>
                 <p class="text-xs text-muted leading-relaxed">${m.bio}</p>
@@ -3506,20 +3540,45 @@
       const assocGrid = document.getElementById('associates-grid');
       if (assocGrid) {
         assocGrid.innerHTML = associatesData
-          .map(
-            (a, i) => `
+          .map((a, i) => {
+            const initials = a.name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+            const safeFile = a.photo ? a.photo.replace(/'/g, "\\'") : '';
+            const assocAvatarHtml = a.photo
+              ? `<div class="w-20 h-20 rounded-2xl overflow-hidden border-2 border-white/25 shadow-lg bg-black/50 mb-3 relative">
+                   <img
+                     src="./images/${a.photo}"
+                     alt="${a.name} — ${a.role}"
+                     loading="lazy"
+                     referrerpolicy="no-referrer"
+                     onerror="handleMemberPhotoError(this, '${safeFile}')"
+                     class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                   />
+                   <div class="hidden w-full h-full bg-gradient-to-br from-cobalt/30 to-white/5 flex-col items-center justify-center gap-0.5">
+                     <span class="text-lg leading-none">${a.icon}</span>
+                     <span class="font-display text-xs font-bold text-frost">${initials}</span>
+                   </div>
+                 </div>`
+              : `<div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-white/10 to-black/50 border-2 border-white/15 shadow-lg mb-3 flex flex-col items-center justify-center gap-1 group-hover:border-marigold/40 group-hover:scale-105 transition-all duration-300">
+                   <span class="text-xl leading-none">${a.icon}</span>
+                   <span class="font-mono text-[10px] font-bold text-frost/90 tracking-wider">${initials}</span>
+                 </div>`;
+
+            return `
           <div
             onclick="playShutter(); updateAnveshSpeech('Studio Associate: ${a.name} — ${a.role}!');"
-            class="bg-white/5 rounded-2xl border border-white/15 p-4 hover:-translate-y-1 hover:border-marigold/50 transition-all cursor-pointer flex flex-col justify-between"
+            class="bg-white/5 rounded-2xl border border-white/15 p-4 hover:-translate-y-1 hover:border-marigold/50 transition-all cursor-pointer flex flex-col justify-between group"
           >
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="px-2 py-0.5 rounded bg-cobalt/20 border border-cobalt/40 font-mono text-[10px] font-bold text-cobalt">${a.badge}</span>
-              <span class="font-mono text-[10px] text-muted">#${String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2 py-0.5 rounded bg-cobalt/20 border border-cobalt/40 font-mono text-[10px] font-bold text-cobalt">${a.badge}</span>
+                <span class="font-mono text-[10px] text-muted">#${String(i + 1).padStart(2, '0')}</span>
+              </div>
+              ${assocAvatarHtml}
+              <div class="font-display text-base font-bold text-frost">${a.name}</div>
+              <div class="text-xs text-muted mt-0.5">${a.role}</div>
             </div>
-            <div class="font-display text-base font-bold text-frost">${a.name}</div>
-            <div class="text-xs text-muted mt-0.5">${a.role}</div>
-          </div>`
-          )
+          </div>`;
+          })
           .join('');
       }
     }
