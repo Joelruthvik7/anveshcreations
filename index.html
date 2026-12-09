@@ -263,6 +263,82 @@
       animation: igSkeletonShimmer 1.8s ease-in-out infinite;
     }
 
+    /* Six Superpowers Interactive Dark-Glass Stage Animations */
+    @keyframes capVuMeter {
+      0%, 100% { transform: scaleY(0.28); }
+      35% { transform: scaleY(0.92); }
+      65% { transform: scaleY(0.54); }
+      85% { transform: scaleY(0.78); }
+    }
+    @keyframes capDashFlow {
+      from { stroke-dashoffset: 36; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes capJibSweep {
+      0%, 100% { transform: rotate(-3.5deg); }
+      50% { transform: rotate(3.5deg); }
+    }
+    @keyframes capClapNod {
+      0%, 72%, 100% { transform: rotate(0deg); }
+      82% { transform: rotate(-28deg); }
+      92% { transform: rotate(0deg); }
+    }
+    @keyframes capRingPulse {
+      0%, 100% { opacity: 0.55; transform: scale(0.98); }
+      50% { opacity: 1; transform: scale(1.03); }
+    }
+    @keyframes capSoundArc {
+      0%, 100% { opacity: 0.25; transform: translateX(0px); }
+      50% { opacity: 0.95; transform: translateX(3px); }
+    }
+    @keyframes capBeaconPing {
+      0%, 100% { transform: scale(0.9); opacity: 0.85; }
+      50% { transform: scale(1.35); opacity: 0.25; }
+    }
+    @keyframes capHeroShimmer {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(220%); }
+    }
+    .cap-vu-bar {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: capVuMeter 1.15s ease-in-out infinite;
+    }
+    .cap-dash-flow {
+      animation: capDashFlow 1.4s linear infinite;
+    }
+    .cap-jib-anim {
+      transform-box: fill-box;
+      transform-origin: 18px 86px;
+      animation: capJibSweep 4.6s ease-in-out infinite;
+    }
+    .cap-clap-anim {
+      transform-box: fill-box;
+      transform-origin: 6px 14px;
+      animation: capClapNod 3.8s ease-in-out infinite;
+    }
+    .cap-ring-anim {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: capRingPulse 2.8s ease-in-out infinite;
+    }
+    .cap-wave-anim {
+      animation: capSoundArc 1.6s ease-in-out infinite;
+    }
+    .cap-beacon-anim {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: capBeaconPing 1.9s ease-in-out infinite;
+    }
+    .cap-shimmer-sweep {
+      animation: capHeroShimmer 2.6s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cap-vu-bar, .cap-dash-flow, .cap-jib-anim, .cap-clap-anim, .cap-ring-anim, .cap-wave-anim, .cap-beacon-anim, .cap-shimmer-sweep {
+        animation: none !important;
+      }
+    }
+
     /* ===================================================================== */
     /* CARTOON SOUNDSTAGE & CHARACTER ANIMATIONS                             */
     /* ===================================================================== */
@@ -2403,7 +2479,7 @@
               <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-marigold font-semibold">Live Dark-Stage Lab Preview</span>
             </div>
 
-            <div id="cap-svg-stage" class="my-6 min-h-[210px] flex items-center justify-center bg-black/50 rounded-2xl border border-white/15 p-4"></div>
+            <div id="cap-svg-stage" class="my-6 min-h-[340px] w-full bg-[#070B14]/90 rounded-2xl border border-white/15 p-4 sm:p-5 overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"></div>
 
             <div class="space-y-4">
               <div>
@@ -3468,111 +3544,1084 @@
       jumpToStage('sec-who', '02 · Who We Are');
     }
 
-    /* 5. WHAT WE DO — 6 CAPABILITIES + LABS */
+    /* 5. WHAT WE DO — 6 INTERACTIVE DARK-GLASS CAPABILITY SIMULATIONS + LABS */
+    const capSimState = {
+      activeCap: 'branding',
+      brandTone: 'bold',
+      mediaLut: 'teal',
+      strategyAct: 'hook',
+      strategyDay: 0,
+      marketingScale: 1,
+      webViewport: 'desktop',
+      creatorPlatform: 'instagram',
+    };
+
     const capabilitiesData = {
       branding: {
         badge: 'CAPABILITY 01 · BRANDING & PERSONAL BRANDING',
         title: 'Branding & Personal Branding',
         desc: 'We craft unmistakable visual identities, founder positioning, and relatable brand voices that turn casual scrollers into loyal believers.',
         bullets: ['Brand Positioning', 'Visual & Verbal Identity', 'Founder Thought Leadership', 'UGC & Relatable Campaigns'],
-        svg: `<svg viewBox="0 0 360 175" class="w-full max-w-md h-auto" fill="none">
-          <rect x="26" y="24" width="118" height="126" rx="16" fill="#0F172A" stroke="#3B82F6" stroke-width="2.2"/>
-          <circle cx="85" cy="68" r="24" fill="#1E3A8A" stroke="#60A5FA" stroke-width="2"/>
-          <text x="85" y="73" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk" font-weight="700" font-size="13">VOICE</text>
-          <line x1="48" y1="108" x2="122" y2="108" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round"/>
-          <line x1="48" y1="124" x2="104" y2="124" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
-          <path d="M162 88 L212 88" stroke="#FF4D2D" stroke-width="4" stroke-linecap="round"/>
-          <polygon points="208,80 226,88 208,96" fill="#FF4D2D"/>
-          <g class="anim-bulb" transform="translate(242, 42)">
-            <circle cx="44" cy="44" r="38" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2"/>
-            <text x="44" y="49" text-anchor="middle" fill="#06080D" font-family="Space Grotesk" font-weight="700" font-size="13">ICONIC</text>
-          </g>
-        </svg>`,
       },
       media: {
         badge: 'CAPABILITY 02 · MEDIA PRODUCTION',
         title: 'Media Production & Cinema House',
         desc: 'End-to-end production for commercial ad films, YouTube originals, short films, web series, podcasts, and high-craft promotional cinema.',
         bullets: ['Commercial Ad Films', 'YouTube Shows & Podcasts', 'Cinematography & Lighting', 'Editing, DI & Motion Graphics'],
-        svg: `<svg viewBox="0 0 360 175" class="w-full max-w-md h-auto" fill="none">
-          <g class="anim-crane">
-            <line x1="38" y1="142" x2="195" y2="54" stroke="#94A3B8" stroke-width="5" stroke-linecap="round"/>
-            <rect x="180" y="36" width="52" height="34" rx="7" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2"/>
-            <polygon points="232,44 256,34 256,72 232,62" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.5"/>
-          </g>
-          <g class="anim-spin" style="transform-origin: 295px 112px;">
-            <circle cx="295" cy="112" r="30" fill="#1E293B" stroke="#F8FAFC" stroke-width="3"/>
-            <circle cx="295" cy="112" r="8" fill="#FF4D2D"/>
-          </g>
-        </svg>`,
       },
       strategy: {
         badge: 'CAPABILITY 03 · CONTENT STRATEGY & MANAGEMENT',
         title: 'Content Strategy & Management',
         desc: 'Structured content calendars, retention-engineered scripts, consistent publishing workflows, and active Instagram & YouTube channel management.',
         bullets: ['Monthly Content Calendars', '3-Second Hook Scripting', 'Instagram & YouTube Ops', 'Retention & Analytics'],
-        svg: `<svg viewBox="0 0 360 175" class="w-full max-w-md h-auto" fill="none">
-          <rect x="44" y="24" width="272" height="128" rx="18" fill="#0F172A" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>
-          <rect x="64" y="48" width="68" height="36" rx="8" fill="#3B82F6"/><text x="98" y="70" text-anchor="middle" fill="#FFF" font-family="JetBrains Mono" font-size="10" font-weight="700">HOOK</text>
-          <rect x="146" y="48" width="68" height="36" rx="8" fill="#F59E0B"/><text x="180" y="70" text-anchor="middle" fill="#06080D" font-family="JetBrains Mono" font-size="10" font-weight="700">STORY</text>
-          <rect x="228" y="48" width="68" height="36" rx="8" fill="#10B981"/><text x="262" y="70" text-anchor="middle" fill="#FFF" font-family="JetBrains Mono" font-size="10" font-weight="700">SCALE</text>
-          <path d="M68 124 Q145 92 288 108" stroke="#FF4D2D" stroke-width="4" stroke-linecap="round"/>
-        </svg>`,
       },
       marketing: {
         badge: 'CAPABILITY 04 · DIGITAL & PERFORMANCE MARKETING',
         title: 'Digital & Performance Marketing',
         desc: 'Creative-led paid campaigns paired with influencer amplification through our specialist partners to turn attention into measurable revenue.',
         bullets: ['Meta & YouTube Ad Creatives', 'Influencer Campaigns (Inficonnect)', 'Conversion Funnels', 'ROAS Optimization'],
-        svg: `<svg viewBox="0 0 360 175" class="w-full max-w-md h-auto" fill="none">
-          <rect x="52" y="102" width="44" height="46" rx="8" fill="#3B82F6" stroke="#FFFFFF" stroke-width="1.5"/>
-          <rect x="116" y="78" width="44" height="70" rx="8" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.5"/>
-          <rect x="180" y="52" width="44" height="96" rx="8" fill="#FF4D2D" stroke="#FFFFFF" stroke-width="1.5"/>
-          <rect x="244" y="24" width="44" height="124" rx="8" fill="#10B981" stroke="#FFFFFF" stroke-width="1.5"/>
-          <text x="266" y="18" text-anchor="middle" fill="#10B981" font-family="JetBrains Mono" font-size="11" font-weight="700">ROAS ↑</text>
-        </svg>`,
       },
       website: {
         badge: 'CAPABILITY 05 · WEBSITE DESIGN & DEVELOPMENT',
         title: 'Website Design & Development',
         desc: 'Modern, responsive, high-speed websites built in collaboration with our web engineering partners so your digital storefront converts effortlessly.',
         bullets: ['Interactive Brand Websites', 'Landing Pages & Funnels', 'Ongoing Management (TJR)', 'Mobile-First Speed & SEO'],
-        svg: `<svg viewBox="0 0 360 175" class="w-full max-w-md h-auto" fill="none">
-          <rect x="44" y="22" width="272" height="132" rx="16" fill="#0F172A" stroke="#8B5CF6" stroke-width="2.2"/>
-          <rect x="44" y="22" width="272" height="28" rx="12" fill="#1E293B"/>
-          <circle cx="64" cy="36" r="4.5" fill="#FF4D2D"/><circle cx="78" cy="36" r="4.5" fill="#F59E0B"/><circle cx="92" cy="36" r="4.5" fill="#10B981"/>
-          <rect x="64" y="66" width="110" height="68" rx="10" fill="#1E3A8A"/>
-          <rect x="188" y="66" width="108" height="28" rx="8" fill="#8B5CF6"/>
-          <rect x="188" y="106" width="108" height="28" rx="8" fill="#1E293B" stroke="#F59E0B" stroke-width="1.5"/>
-        </svg>`,
       },
       creator: {
         badge: 'CAPABILITY 06 · CREATOR GROWTH',
         title: 'Creator Growth & Management',
         desc: 'You bring the spark—we build the entire production, scripting, thumbnail, editing, and monetization engine around your unique personality.',
         bullets: ['Niche Architecture', 'Shoot Direction & Scripts', 'Thumbnails & High-Retention Edits', 'Brand Deal Packaging'],
-        svg: `<svg viewBox="0 0 360 175" class="w-full max-w-md h-auto" fill="none">
-          <circle cx="102" cy="84" r="30" stroke="#F59E0B" stroke-width="7" fill="#0F172A"/>
-          <g class="anim-actor" transform="translate(152, 34)">
-            <rect x="8" y="56" width="52" height="56" rx="12" fill="#3B82F6" stroke="#FFFFFF" stroke-width="1.8"/>
-            <circle cx="34" cy="30" r="19" fill="#FDE68A"/>
-            <path d="M26 35 Q34 42 42 35" stroke="#06080D" stroke-width="2.2" stroke-linecap="round"/>
-          </g>
-          <g class="anim-float" transform="translate(236, 42)">
-            <rect x="0" y="0" width="82" height="34" rx="17" fill="#10B981"/>
-            <text x="41" y="21" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono" font-weight="700" font-size="10">GROWTH ↑</text>
-          </g>
-        </svg>`,
       },
     };
 
+    function renderBrandingSim() {
+      const tones = {
+        bold: {
+          label: 'Bold & Disruptive',
+          monogram: 'AC',
+          monogramBg: 'bg-gradient-to-br from-cobalt to-vermilion',
+          borderAccent: 'border-cobalt/50',
+          tagline: 'Unignorable Visual Authority',
+          swatches: [
+            { name: 'Cobalt', hex: '#3B82F6' },
+            { name: 'Vermilion', hex: '#FF4D2D' },
+            { name: 'Marigold', hex: '#F59E0B' },
+            { name: 'Obsidian', hex: '#0F172A' },
+          ],
+          typeName: 'Space Grotesk 700 · Plus Jakarta Sans',
+          sampleClass: 'font-display font-bold tracking-tight text-frost text-lg sm:text-xl',
+          sampleText: 'Stop scrolling. Own the entire category.',
+          founderName: 'Anvesh Pogakula',
+          founderRole: 'Founder & Creative Director',
+          founderBio: 'Direct, high-contrast voice built for breakout founders & D2C challengers.',
+          metrics: [
+            { label: 'Save Rate', value: '14.8%' },
+            { label: 'Profile Visits', value: '+310%' },
+          ],
+          sparkColor: '#3B82F6',
+          sparkPath: 'M4 34 L34 26 L64 28 L94 14 L124 18 L156 6',
+        },
+        luxury: {
+          label: 'Luxury Editorial',
+          monogram: 'A·C',
+          monogramBg: 'bg-gradient-to-br from-[#C8A97E] to-[#6E5636]',
+          borderAccent: 'border-[#C8A97E]/45',
+          tagline: 'Quiet Cinema & Prestige Craft',
+          swatches: [
+            { name: 'Champagne', hex: '#E5C99B' },
+            { name: 'Bronze', hex: '#8C6D46' },
+            { name: 'Ivory', hex: '#F8FAFC' },
+            { name: 'Noir', hex: '#141210' },
+          ],
+          typeName: 'Instrument Serif Italic · Plus Jakarta Sans',
+          sampleClass: 'font-serif italic text-[#F5DFBA] text-2xl sm:text-[26px] leading-tight',
+          sampleText: 'Crafted in shadow, remembered in light.',
+          founderName: 'Anvesh Pogakula',
+          founderRole: 'Executive Creative Lead',
+          founderBio: 'Measured editorial cadence designed for flagship luxury, hospitality & bespoke labels.',
+          metrics: [
+            { label: 'Avg Watch', value: '88.4%' },
+            { label: 'Inbound DMs', value: '+4.1×' },
+          ],
+          sparkColor: '#E5C99B',
+          sparkPath: 'M4 32 L34 29 L64 22 L94 19 L124 11 L156 7',
+        },
+        playful: {
+          label: 'Playful Creator',
+          monogram: 'AC!',
+          monogramBg: 'bg-gradient-to-br from-violet to-emerald',
+          borderAccent: 'border-emerald/50',
+          tagline: 'Relatable Story & Culture Hooks',
+          swatches: [
+            { name: 'Violet', hex: '#8B5CF6' },
+            { name: 'Emerald', hex: '#10B981' },
+            { name: 'Marigold', hex: '#F59E0B' },
+            { name: 'Coral', hex: '#FF4D2D' },
+          ],
+          typeName: 'Space Grotesk 700 · JetBrains Mono',
+          sampleClass: 'font-display font-bold text-emerald text-lg sm:text-xl',
+          sampleText: 'POV: Your brand just became everyone’s favorite follow.',
+          founderName: 'Anvesh Pogakula',
+          founderRole: 'Creator-in-Chief',
+          founderBio: 'Witty, human-first personality engineered for shares, comments & loyal communities.',
+          metrics: [
+            { label: 'Share Rate', value: '19.2%' },
+            { label: 'Community', value: '+240%' },
+          ],
+          sparkColor: '#10B981',
+          sparkPath: 'M4 35 L34 22 L64 24 L94 12 L124 9 L156 4',
+        },
+      };
+
+      const active = tones[capSimState.brandTone] || tones.bold;
+
+      return `
+        <div class="w-full space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-white/10">
+            <div class="text-xs text-muted font-medium">
+              Brand Identity Switcher <span class="text-white/25 mx-1">·</span> <span class="text-frost">${active.tagline}</span>
+            </div>
+            <div class="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-white/[0.05] border border-white/10">
+              ${Object.entries(tones)
+                .map(
+                  ([k, v]) => `
+                <button
+                  type="button"
+                  onclick="setCapBrandTone('${k}')"
+                  class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold whitespace-nowrap shrink-0 transition-all duration-200 ${
+                    capSimState.brandTone === k
+                      ? 'bg-cobalt text-white shadow-sm'
+                      : 'text-muted hover:text-frost hover:bg-white/5'
+                  }"
+                >${v.label}</button>`
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+            <!-- Brand Styleguide Kit -->
+            <div class="md:col-span-7 rounded-xl bg-white/[0.03] border ${active.borderAccent} p-4 flex flex-col justify-between gap-4 transition-colors duration-300">
+              <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-xl ${active.monogramBg} text-white font-display font-bold text-lg flex items-center justify-center shadow-lg shrink-0 transition-all duration-300">
+                  ${active.monogram}
+                </div>
+                <div class="min-w-0">
+                  <div class="font-display font-bold text-sm sm:text-base text-frost truncate">Anvesh Creations Kit</div>
+                  <div class="font-mono text-[10px] text-muted truncate">${active.typeName}</div>
+                </div>
+              </div>
+
+              <!-- Color Swatches -->
+              <div class="grid grid-cols-4 gap-2">
+                ${active.swatches
+                  .map(
+                    (s) => `
+                  <div class="rounded-lg bg-black/50 border border-white/10 p-1.5">
+                    <div class="h-6 w-full rounded-md border border-white/15 mb-1.5 transition-colors duration-300" style="background:${s.hex}"></div>
+                    <div class="text-[10px] font-semibold text-frost truncate">${s.name}</div>
+                    <div class="font-mono text-[9px] text-muted tabular-nums">${s.hex}</div>
+                  </div>`
+                  )
+                  .join('')}
+              </div>
+
+              <!-- Typography Specimen -->
+              <div class="rounded-lg bg-black/45 border border-white/10 p-3">
+                <div class="text-[10px] font-mono text-muted mb-1">Typography Specimen</div>
+                <div class="${active.sampleClass} transition-all duration-300">${active.sampleText}</div>
+              </div>
+            </div>
+
+            <!-- Founder Authority Profile Card -->
+            <div class="md:col-span-5 rounded-xl bg-white/[0.03] border border-white/12 p-4 flex flex-col justify-between gap-3">
+              <div class="flex items-start gap-3">
+                <div class="w-11 h-11 rounded-full ${active.monogramBg} p-0.5 shrink-0">
+                  <div class="w-full h-full rounded-full bg-[#090D16] flex items-center justify-center font-display font-bold text-xs text-frost">AP</div>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-display font-bold text-sm text-frost truncate">${active.founderName}</span>
+                    <svg viewBox="0 0 20 20" class="w-4 h-4 shrink-0" fill="none" aria-label="Verified">
+                      <circle cx="10" cy="10" r="9" fill="#3B82F6"/>
+                      <path d="M6.2 10.2L8.8 12.8L14 7.4" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                  <div class="text-[11px] text-muted truncate">${active.founderRole}</div>
+                </div>
+              </div>
+
+              <p class="text-xs text-frost/85 leading-relaxed">${active.founderBio}</p>
+
+              <!-- Engagement Pulse Sparkline -->
+              <div class="rounded-lg bg-black/50 border border-white/10 p-2.5 space-y-2">
+                <div class="flex items-center justify-between text-[10px] font-mono text-muted">
+                  <span>Authority Pulse</span>
+                  <span style="color:${active.sparkColor}" class="font-semibold">Live Trend ↑</span>
+                </div>
+                <svg viewBox="0 0 160 40" class="w-full h-9 block overflow-visible" fill="none">
+                  <path d="${active.sparkPath}" stroke="${active.sparkColor}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <g transform="translate(156, ${capSimState.brandTone === 'playful' ? 4 : capSimState.brandTone === 'luxury' ? 7 : 6})">
+                    <g class="cap-beacon-anim">
+                      <circle cx="0" cy="0" r="6" fill="${active.sparkColor}" opacity="0.35"/>
+                    </g>
+                    <circle cx="0" cy="0" r="3" fill="#FFFFFF"/>
+                  </g>
+                </svg>
+                <div class="grid grid-cols-2 gap-2 pt-1 border-t border-white/10">
+                  ${active.metrics
+                    .map(
+                      (m) => `
+                    <div>
+                      <div class="text-[10px] text-muted">${m.label}</div>
+                      <div class="font-mono text-xs font-bold text-frost tabular-nums">${m.value}</div>
+                    </div>`
+                    )
+                    .join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMediaSim() {
+      const luts = {
+        raw: {
+          label: 'Raw Log',
+          lutCode: 'S-Log3 · Flat Profile',
+          filter: 'saturate(0.35) contrast(0.84) brightness(1.06)',
+          keyLight: '#CBD5E1',
+          rimLight: '#94A3B8',
+          cycBg: '#161B26',
+          accent: '#94A3B8',
+        },
+        teal: {
+          label: 'Cinema Teal & Orange',
+          lutCode: 'Kodak 2383 · Teal/Orange',
+          filter: 'saturate(1.22) contrast(1.12)',
+          keyLight: '#F59E0B',
+          rimLight: '#38BDF8',
+          cycBg: '#0B1D2E',
+          accent: '#F59E0B',
+        },
+        noir: {
+          label: 'High-Contrast Noir',
+          lutCode: 'Silver 35mm · Noir Grade',
+          filter: 'grayscale(1) contrast(1.38) brightness(0.96)',
+          keyLight: '#F8FAFC',
+          rimLight: '#CBD5E1',
+          cycBg: '#090A0F',
+          accent: '#F8FAFC',
+        },
+      };
+
+      const active = luts[capSimState.mediaLut] || luts.teal;
+
+      return `
+        <div class="w-full space-y-3.5">
+          <!-- Monitor Top Telemetry & Look/LUT Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-white/10">
+            <div class="flex items-center flex-wrap gap-x-2 gap-y-1 font-mono text-[10px] sm:text-[11px] tabular-nums text-frost">
+              <span class="text-vermilion font-bold">REC ●</span>
+              <span>24 FPS</span>
+              <span class="text-white/25">·</span>
+              <span>1/50 SHUTTER</span>
+              <span class="text-white/25">·</span>
+              <span>ISO 800</span>
+              <span class="text-white/25">·</span>
+              <span class="text-marigold">ANAMORPHIC</span>
+            </div>
+            <div class="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-white/[0.05] border border-white/10">
+              ${Object.entries(luts)
+                .map(
+                  ([k, v]) => `
+                <button
+                  type="button"
+                  onclick="setCapMediaLut('${k}')"
+                  class="px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap shrink-0 transition-all duration-200 ${
+                    capSimState.mediaLut === k
+                      ? 'bg-vermilion text-white shadow-sm'
+                      : 'text-muted hover:text-frost hover:bg-white/5'
+                  }"
+                >${v.label}</button>`
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <!-- 4K Cinema Monitor Viewfinder -->
+          <div class="relative rounded-xl overflow-hidden border border-white/20 bg-[#05070D]">
+            <!-- Viewfinder Frame Guides -->
+            <div class="pointer-events-none absolute inset-3 z-10">
+              <div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-white/55"></div>
+              <div class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-white/55"></div>
+              <div class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-white/55"></div>
+              <div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-white/55"></div>
+              <!-- Center Reticle -->
+              <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5">
+                <div class="absolute top-1/2 left-0 w-full h-px bg-white/30"></div>
+                <div class="absolute left-1/2 top-0 h-full w-px bg-white/30"></div>
+              </div>
+            </div>
+
+            <!-- Live Graded Film Set SVG (Strict Outer Translate / Inner Animate) -->
+            <div class="transition-all duration-500" style="filter:${active.filter}">
+              <svg viewBox="0 0 560 198" class="w-full h-auto block" fill="none">
+                <defs>
+                  <linearGradient id="cap-set-bg" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="${active.cycBg}"/>
+                    <stop offset="100%" stop-color="#05070D"/>
+                  </linearGradient>
+                  <linearGradient id="cap-key-cone" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="${active.keyLight}" stop-opacity="0.34"/>
+                    <stop offset="100%" stop-color="${active.keyLight}" stop-opacity="0"/>
+                  </linearGradient>
+                  <linearGradient id="cap-rim-cone" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="${active.rimLight}" stop-opacity="0.28"/>
+                    <stop offset="100%" stop-color="${active.rimLight}" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- Soundstage Backdrop & Floor -->
+                <rect x="0" y="0" width="560" height="198" fill="url(#cap-set-bg)"/>
+                <line x1="0" y1="162" x2="560" y2="162" stroke="rgba(255,255,255,0.16)" stroke-width="1.2"/>
+
+                <!-- Overhead Truss & Dual Lighting Rig -->
+                <g transform="translate(80, 12)">
+                  <rect x="0" y="0" width="400" height="7" rx="3" fill="#1E293B" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+                  <!-- Key Light (Left-Center) -->
+                  <g transform="translate(115, 7)">
+                    <rect x="-14" y="0" width="28" height="11" rx="3" fill="#334155" stroke="${active.keyLight}" stroke-width="1.2"/>
+                    <polygon points="-12,11 12,11 66,144 -66,144" fill="url(#cap-key-cone)"/>
+                  </g>
+                  <!-- Rim Light (Right-Center) -->
+                  <g transform="translate(275, 7)">
+                    <rect x="-14" y="0" width="28" height="11" rx="3" fill="#334155" stroke="${active.rimLight}" stroke-width="1.2"/>
+                    <polygon points="-12,11 12,11 62,144 -62,144" fill="url(#cap-rim-cone)"/>
+                  </g>
+                </g>
+
+                <!-- Camera Jib / Crane Station (Left) -->
+                <g transform="translate(36, 56)">
+                  <!-- Static Tripod & Counterweight Pedestal -->
+                  <line x1="18" y1="86" x2="4" y2="106" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
+                  <line x1="18" y1="86" x2="32" y2="106" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
+                  <rect x="12" y="76" width="12" height="14" rx="3" fill="#334155"/>
+                  <!-- Inner Animated Jib Boom + Cinema Camera -->
+                  <g class="cap-jib-anim">
+                    <line x1="0" y1="90" x2="114" y2="34" stroke="#94A3B8" stroke-width="4.5" stroke-linecap="round"/>
+                    <rect x="-4" y="84" width="14" height="12" rx="3" fill="#475569"/>
+                    <rect x="104" y="18" width="40" height="24" rx="5" fill="#1E293B" stroke="#F8FAFC" stroke-width="1.6"/>
+                    <polygon points="144,23 160,16 160,44 144,37" fill="#0F172A" stroke="${active.accent}" stroke-width="1.4"/>
+                    <circle cx="116" cy="14" r="5" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.5"/>
+                    <circle cx="130" cy="14" r="5" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.5"/>
+                  </g>
+                </g>
+
+                <!-- Center Studio Subject & Director Monitor -->
+                <g transform="translate(242, 74)">
+                  <rect x="0" y="28" width="76" height="48" rx="8" fill="#0F172A" stroke="${active.keyLight}" stroke-width="1.6"/>
+                  <rect x="6" y="34" width="64" height="36" rx="4" fill="#1E293B"/>
+                  <polygon points="32,45 48,52 32,59" fill="${active.keyLight}"/>
+                  <line x1="38" y1="76" x2="38" y2="88" stroke="#64748B" stroke-width="3"/>
+                  <line x1="20" y1="88" x2="56" y2="88" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+                </g>
+
+                <!-- Clapperboard Station (Right) -->
+                <g transform="translate(396, 86)">
+                  <rect x="6" y="16" width="74" height="52" rx="6" fill="#0F172A" stroke="#F8FAFC" stroke-width="1.6"/>
+                  <line x1="14" y1="36" x2="72" y2="36" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+                  <line x1="14" y1="50" x2="54" y2="50" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+                  <text x="14" y="31" fill="${active.accent}" font-family="JetBrains Mono" font-size="8" font-weight="600">SC 02 · T04</text>
+                  <text x="14" y="61" fill="#94A3B8" font-family="JetBrains Mono" font-size="7">ANVESH CINEMA</text>
+                  <!-- Inner Animated Slate Hinge Arm -->
+                  <g class="cap-clap-anim">
+                    <rect x="6" y="4" width="74" height="12" rx="3" fill="#F8FAFC"/>
+                    <polygon points="16,4 26,4 20,16 10,16" fill="#06080D"/>
+                    <polygon points="36,4 46,4 40,16 30,16" fill="#06080D"/>
+                    <polygon points="56,4 66,4 60,16 50,16" fill="#06080D"/>
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Monitor Bottom HUD + Live Audio VU Meter -->
+            <div class="flex flex-wrap items-center justify-between gap-3 px-3.5 py-2.5 bg-black/80 border-t border-white/10">
+              <div class="font-mono text-[10px] text-muted tabular-nums">
+                LUT: <span class="text-frost font-semibold">${active.lutCode}</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="font-mono text-[10px] text-muted">CH 1/2 VU</span>
+                <svg viewBox="0 0 88 18" class="w-20 h-4 block" fill="none" aria-label="Audio VU Meter">
+                  <rect class="cap-vu-bar" x="2" y="2" width="6" height="14" rx="1.5" fill="#10B981" style="animation-delay:0s"/>
+                  <rect class="cap-vu-bar" x="12" y="2" width="6" height="14" rx="1.5" fill="#10B981" style="animation-delay:0.15s"/>
+                  <rect class="cap-vu-bar" x="22" y="2" width="6" height="14" rx="1.5" fill="#10B981" style="animation-delay:0.3s"/>
+                  <rect class="cap-vu-bar" x="32" y="2" width="6" height="14" rx="1.5" fill="#34D399" style="animation-delay:0.08s"/>
+                  <rect class="cap-vu-bar" x="42" y="2" width="6" height="14" rx="1.5" fill="#F59E0B" style="animation-delay:0.22s"/>
+                  <rect class="cap-vu-bar" x="52" y="2" width="6" height="14" rx="1.5" fill="#F59E0B" style="animation-delay:0.42s"/>
+                  <rect class="cap-vu-bar" x="62" y="2" width="6" height="14" rx="1.5" fill="#FF4D2D" style="animation-delay:0.18s"/>
+                  <rect class="cap-vu-bar" x="72" y="2" width="6" height="14" rx="1.5" fill="#10B981" style="animation-delay:0.34s"/>
+                </svg>
+                <span class="font-mono text-[10px] text-emerald tabular-nums">-9 dB</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStrategySim() {
+      const acts = {
+        hook: {
+          label: '0:00–0:03 · Hook',
+          retention: '94% 3s Hold',
+          bandX: 46,
+          bandW: 112,
+          bx: 102,
+          by: 34,
+          color: '#3B82F6',
+          script: 'Pattern-interrupt opening frame + visual contrast in first 1.5s to stop thumb scroll.',
+        },
+        story: {
+          label: '0:03–0:25 · Story Beat',
+          retention: '79% Mid-Watch',
+          bandX: 158,
+          bandW: 236,
+          bx: 276,
+          by: 58,
+          color: '#F59E0B',
+          script: 'Micro-tension pacing every 4 seconds with clean B-roll cuts, captions, and relatable payoff.',
+        },
+        cta: {
+          label: '0:25–0:35 · Payoff & CTA',
+          retention: '66% Completion',
+          bandX: 394,
+          bandW: 136,
+          bx: 462,
+          by: 70,
+          color: '#10B981',
+          script: 'Memorable punchline + loop transition back to frame 1 driving saves, shares & profile clicks.',
+        },
+      };
+
+      const calendar = [
+        { day: 'Mon', fmt: 'Reels', act: 'hook', dot: '#3B82F6', note: 'Pattern-interrupt founder hook' },
+        { day: 'Tue', fmt: 'Carousel', act: 'story', dot: '#8B5CF6', note: 'Save-worthy visual framework' },
+        { day: 'Wed', fmt: 'UGC', act: 'hook', dot: '#F59E0B', note: 'Relatable problem/solution reel' },
+        { day: 'Thu', fmt: 'YouTube', act: 'story', dot: '#FF4D2D', note: 'Deep-dive 16:9 story episode' },
+        { day: 'Fri', fmt: 'Reels', act: 'cta', dot: '#3B82F6', note: 'High-share comedy/culture skit' },
+        { day: 'Sat', fmt: 'UGC', act: 'story', dot: '#10B981', note: 'Behind-the-scenes proof story' },
+        { day: 'Sun', fmt: 'Carousel', act: 'cta', dot: '#8B5CF6', note: 'Weekly recap & conversion CTA' },
+      ];
+
+      const activeAct = acts[capSimState.strategyAct] || acts.hook;
+      const activeDayObj = calendar[capSimState.strategyDay] || calendar[0];
+
+      return `
+        <div class="w-full space-y-3.5">
+          <!-- 3-Act Stage Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
+            <div class="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-white/[0.05] border border-white/10">
+              ${Object.entries(acts)
+                .map(
+                  ([k, v]) => `
+                <button
+                  type="button"
+                  onclick="setCapStrategyAct('${k}')"
+                  onmouseenter="setCapStrategyAct('${k}', true)"
+                  class="px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap shrink-0 transition-all duration-200 ${
+                    capSimState.strategyAct === k
+                      ? 'bg-cobalt text-white shadow-sm'
+                      : 'text-muted hover:text-frost hover:bg-white/5'
+                  }"
+                >${v.label}</button>`
+                )
+                .join('')}
+            </div>
+            <div class="font-mono text-[11px] font-semibold tabular-nums" style="color:${activeAct.color}">
+              ${activeAct.retention}
+            </div>
+          </div>
+
+          <!-- Retention Curve SVG -->
+          <div class="rounded-xl bg-black/50 border border-white/10 p-3">
+            <svg viewBox="0 0 560 132" class="w-full h-auto block" fill="none">
+              <defs>
+                <linearGradient id="cap-ret-fill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="${activeAct.color}" stop-opacity="0.3"/>
+                  <stop offset="100%" stop-color="${activeAct.color}" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Gridlines & Y Labels -->
+              <line x1="46" y1="22" x2="532" y2="22" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 4"/>
+              <line x1="46" y1="54" x2="532" y2="54" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 4"/>
+              <line x1="46" y1="86" x2="532" y2="86" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 4"/>
+              <line x1="46" y1="112" x2="532" y2="112" stroke="rgba(255,255,255,0.16)"/>
+              <text x="38" y="25" text-anchor="end" fill="#64748B" font-family="JetBrains Mono" font-size="8.5">100%</text>
+              <text x="38" y="57" text-anchor="end" fill="#64748B" font-family="JetBrains Mono" font-size="8.5">75%</text>
+              <text x="38" y="89" text-anchor="end" fill="#64748B" font-family="JetBrains Mono" font-size="8.5">50%</text>
+
+              <!-- Active Act Highlight Zone -->
+              <rect x="${activeAct.bandX}" y="14" width="${activeAct.bandW}" height="98" rx="6" fill="${activeAct.color}" opacity="0.13"/>
+
+              <!-- Area & Glowing Retention Curve -->
+              <path d="M46 24 C86 24, 118 35, 158 46 C224 60, 296 54, 394 65 C446 70, 486 68, 530 74 L530 112 L46 112 Z" fill="url(#cap-ret-fill)"/>
+              <path d="M46 24 C86 24, 118 35, 158 46 C224 60, 296 54, 394 65 C446 70, 486 68, 530 74" stroke="${activeAct.color}" stroke-width="3" stroke-linecap="round"/>
+              <path class="cap-dash-flow" d="M46 24 C86 24, 118 35, 158 46 C224 60, 296 54, 394 65 C446 70, 486 68, 530 74" stroke="#FFFFFF" stroke-width="1.4" stroke-dasharray="6 12" opacity="0.65"/>
+
+              <!-- Active Beacon Marker (Outer Translate, Inner Animate) -->
+              <g transform="translate(${activeAct.bx}, ${activeAct.by})">
+                <g class="cap-beacon-anim">
+                  <circle cx="0" cy="0" r="10" fill="${activeAct.color}" opacity="0.35"/>
+                </g>
+                <circle cx="0" cy="0" r="4.5" fill="#FFFFFF" stroke="${activeAct.color}" stroke-width="2"/>
+              </g>
+
+              <!-- X-Axis Timecode Labels -->
+              <text x="46" y="126" fill="#94A3B8" font-family="JetBrains Mono" font-size="8.5">0:00</text>
+              <text x="158" y="126" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="8.5">0:03</text>
+              <text x="276" y="126" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="8.5">0:15</text>
+              <text x="394" y="126" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="8.5">0:25</text>
+              <text x="530" y="126" text-anchor="end" fill="#94A3B8" font-family="JetBrains Mono" font-size="8.5">0:35</text>
+            </svg>
+            <div class="mt-2 pt-2 border-t border-white/10 text-xs text-frost/90">
+              <span class="font-mono text-[10px] font-semibold mr-1.5" style="color:${activeAct.color}">SCRIPT BEAT:</span>${activeAct.script}
+            </div>
+          </div>
+
+          <!-- 7-Day Content Calendar Matrix -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-[11px] text-muted">
+              <span>7-Day Content Calendar Matrix</span>
+              <span class="text-frost font-medium">${activeDayObj.day} · ${activeDayObj.fmt} — ${activeDayObj.note}</span>
+            </div>
+            <div class="grid grid-cols-7 gap-1.5">
+              ${calendar
+                .map(
+                  (d, idx) => `
+                <button
+                  type="button"
+                  onclick="setCapStrategyDay(${idx}, '${d.act}')"
+                  onmouseenter="setCapStrategyDay(${idx}, '${d.act}', true)"
+                  class="rounded-lg p-2 text-center border transition-all duration-200 ${
+                    capSimState.strategyDay === idx
+                      ? 'bg-white/10 border-marigold/70 text-frost'
+                      : 'bg-black/40 border-white/10 text-muted hover:border-white/25 hover:text-frost'
+                  }"
+                >
+                  <div class="font-mono text-[10px] font-bold">${d.day}</div>
+                  <div class="mt-1 text-[9px] sm:text-[10px] font-semibold truncate" style="color:${d.dot}">${d.fmt}</div>
+                </button>`
+                )
+                .join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMarketingSim() {
+      const stages = [
+        {
+          name: 'Test Phase',
+          budget: '₹50K / mo',
+          ctr: '2.4%',
+          roas: '2.9×',
+          conversions: '140',
+          funnel: ['120K', '44K', '2.9K', '140'],
+          bars: [34, 46, 54, 64],
+          accent: '#3B82F6',
+        },
+        {
+          name: 'Scale Phase',
+          budget: '₹2.5L / mo',
+          ctr: '3.8%',
+          roas: '4.6×',
+          conversions: '890',
+          funnel: ['640K', '280K', '24.3K', '890'],
+          bars: [48, 66, 78, 88],
+          accent: '#F59E0B',
+        },
+        {
+          name: 'Viral Surge',
+          budget: '₹8.0L / mo',
+          ctr: '5.2%',
+          roas: '6.4×',
+          conversions: '3,420',
+          funnel: ['2.4M', '1.15M', '124K', '3.4K'],
+          bars: [62, 78, 90, 100],
+          accent: '#10B981',
+        },
+      ];
+
+      const idx = Math.max(0, Math.min(2, Number(capSimState.marketingScale) || 0));
+      const active = stages[idx];
+
+      return `
+        <div class="w-full space-y-4">
+          <!-- Ad Budget / Scale Switcher + Range Slider -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/10">
+            <div class="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-white/[0.05] border border-white/10">
+              ${stages
+                .map(
+                  (s, i) => `
+                <button
+                  type="button"
+                  onclick="setCapMarketingScale(${i})"
+                  class="px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap shrink-0 transition-all duration-200 ${
+                    idx === i ? 'bg-emerald text-obsidian font-bold shadow-sm' : 'text-muted hover:text-frost hover:bg-white/5'
+                  }"
+                >${s.name}</button>`
+                )
+                .join('')}
+            </div>
+            <div class="flex items-center gap-2.5">
+              <input
+                type="range"
+                min="0"
+                max="2"
+                step="1"
+                value="${idx}"
+                aria-label="Ad Budget Scale"
+                oninput="setCapMarketingScale(Number(this.value))"
+                class="w-24 sm:w-28 accent-emerald cursor-pointer"
+              />
+              <span class="font-mono text-xs font-bold text-frost tabular-nums">${active.budget}</span>
+            </div>
+          </div>
+
+          <!-- Live Metric Readouts -->
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="rounded-xl bg-black/45 border border-white/10 px-3 py-2.5">
+              <div class="text-[10px] text-muted">Click-Through Rate</div>
+              <div class="font-mono text-base sm:text-lg font-bold text-cobalt tabular-nums mt-0.5">${active.ctr}</div>
+            </div>
+            <div class="rounded-xl bg-black/45 border border-white/10 px-3 py-2.5">
+              <div class="text-[10px] text-muted">Blended ROAS</div>
+              <div class="font-mono text-base sm:text-lg font-bold text-emerald tabular-nums mt-0.5">${active.roas}</div>
+            </div>
+            <div class="rounded-xl bg-black/45 border border-white/10 px-3 py-2.5">
+              <div class="text-[10px] text-muted">Monthly Orders</div>
+              <div class="font-mono text-base sm:text-lg font-bold text-marigold tabular-nums mt-0.5">${active.conversions}</div>
+            </div>
+          </div>
+
+          <!-- 2-Col Funnel Flow + Rising Conversion Bars -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+            <!-- Glowing Funnel Flow SVG -->
+            <div class="md:col-span-7 rounded-xl bg-black/45 border border-white/10 p-3">
+              <div class="text-[10px] font-mono text-muted mb-2">Live Conversion Funnel Flow</div>
+              <svg viewBox="0 0 320 142" class="w-full h-auto block" fill="none">
+                <!-- Animated Connecting Pulse Line -->
+                <path class="cap-dash-flow" d="M160 20 L160 124" stroke="${active.accent}" stroke-width="2" stroke-dasharray="5 7" opacity="0.8"/>
+
+                <!-- Stage 1: Impressions -->
+                <g transform="translate(18, 6)">
+                  <rect x="0" y="0" width="284" height="24" rx="6" fill="rgba(59,130,246,0.16)" stroke="#3B82F6" stroke-width="1.2"/>
+                  <text x="12" y="15" fill="#F8FAFC" font-family="Plus Jakarta Sans" font-size="10" font-weight="600">Impressions</text>
+                  <text x="272" y="15" text-anchor="end" fill="#60A5FA" font-family="JetBrains Mono" font-size="10" font-weight="700">${active.funnel[0]}</text>
+                </g>
+
+                <!-- Stage 2: Hook Views -->
+                <g transform="translate(40, 41)">
+                  <rect x="0" y="0" width="240" height="24" rx="6" fill="rgba(245,158,11,0.16)" stroke="#F59E0B" stroke-width="1.2"/>
+                  <text x="12" y="15" fill="#F8FAFC" font-family="Plus Jakarta Sans" font-size="10" font-weight="600">3s Hook Views</text>
+                  <text x="228" y="15" text-anchor="end" fill="#F59E0B" font-family="JetBrains Mono" font-size="10" font-weight="700">${active.funnel[1]}</text>
+                </g>
+
+                <!-- Stage 3: Clicks -->
+                <g transform="translate(64, 76)">
+                  <rect x="0" y="0" width="192" height="24" rx="6" fill="rgba(255,77,45,0.16)" stroke="#FF4D2D" stroke-width="1.2"/>
+                  <text x="12" y="15" fill="#F8FAFC" font-family="Plus Jakarta Sans" font-size="10" font-weight="600">Qualified Clicks</text>
+                  <text x="180" y="15" text-anchor="end" fill="#FF4D2D" font-family="JetBrains Mono" font-size="10" font-weight="700">${active.funnel[2]}</text>
+                </g>
+
+                <!-- Stage 4: Customers -->
+                <g transform="translate(88, 111)">
+                  <rect x="0" y="0" width="144" height="24" rx="6" fill="rgba(16,185,129,0.2)" stroke="#10B981" stroke-width="1.4"/>
+                  <text x="12" y="15" fill="#F8FAFC" font-family="Plus Jakarta Sans" font-size="10" font-weight="700">Customers</text>
+                  <text x="132" y="15" text-anchor="end" fill="#34D399" font-family="JetBrains Mono" font-size="10" font-weight="700">${active.funnel[3]}</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Rising Weekly ROAS Bars -->
+            <div class="md:col-span-5 rounded-xl bg-black/45 border border-white/10 p-3 flex flex-col justify-between">
+              <div class="text-[10px] font-mono text-muted mb-2">Weekly Conversion Lift</div>
+              <div class="grid grid-cols-4 gap-2 items-end h-[116px] pt-3">
+                ${active.bars
+                  .map((h, bi) => {
+                    const barColors = ['bg-cobalt', 'bg-marigold', 'bg-vermilion', 'bg-emerald'];
+                    return `
+                    <div class="flex flex-col items-center justify-end h-full gap-1.5">
+                      <span class="font-mono text-[9px] text-frost tabular-nums">${h}%</span>
+                      <div class="w-full rounded-t-md ${barColors[bi]} transition-all duration-500" style="height:${Math.round(h * 0.78)}px"></div>
+                      <span class="font-mono text-[9px] text-muted">W${bi + 1}</span>
+                    </div>`;
+                  })
+                  .join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderWebsiteSim() {
+      const isMobile = capSimState.webViewport === 'mobile';
+      return `
+        <div class="w-full space-y-4">
+          <!-- Responsive Viewport Switcher -->
+          <div class="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-white/10">
+            <div class="text-xs text-muted">
+              Responsive Device Preview <span class="text-white/25 mx-1">·</span>
+              <span class="font-mono text-[11px] text-frost tabular-nums">${isMobile ? '390 × 844 px' : '1440 × 900 px'}</span>
+            </div>
+            <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-white/[0.05] border border-white/10">
+              <button
+                type="button"
+                onclick="setCapWebViewport('desktop')"
+                class="px-3 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap shrink-0 transition-all duration-200 ${
+                  !isMobile ? 'bg-violet text-white shadow-sm' : 'text-muted hover:text-frost hover:bg-white/5'
+                }"
+              >Desktop 16:9</button>
+              <button
+                type="button"
+                onclick="setCapWebViewport('mobile')"
+                class="px-3 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap shrink-0 transition-all duration-200 ${
+                  isMobile ? 'bg-violet text-white shadow-sm' : 'text-muted hover:text-frost hover:bg-white/5'
+                }"
+              >Mobile 9:16</button>
+            </div>
+          </div>
+
+          <!-- Morphing Device Frame + Lighthouse Performance Gauge -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+            <!-- Morphing Wireframe Container -->
+            <div class="md:col-span-8 flex items-center justify-center min-h-[218px]">
+              ${
+                isMobile
+                  ? `<div class="w-[156px] rounded-[22px] border-2 border-violet/60 bg-[#0A0F1C] p-2.5 shadow-[0_14px_34px_rgba(139,92,246,0.22)] transition-all duration-300">
+                       <div class="w-12 h-1.5 rounded-full bg-white/20 mx-auto mb-2.5"></div>
+                       <div class="relative overflow-hidden rounded-xl bg-gradient-to-br from-violet/30 to-cobalt/25 border border-white/15 p-2.5 mb-2">
+                         <div class="pointer-events-none absolute inset-y-0 w-10 bg-white/15 skew-x-[-20deg] cap-shimmer-sweep"></div>
+                         <div class="h-2 w-12 rounded bg-marigold/80 mb-1.5"></div>
+                         <div class="h-2.5 w-full rounded bg-frost/85 mb-1"></div>
+                         <div class="h-2 w-3/4 rounded bg-frost/45 mb-2.5"></div>
+                         <div class="h-5 w-full rounded-md bg-violet text-[8px] font-mono font-bold text-white flex items-center justify-center">Book Demo →</div>
+                       </div>
+                       <div class="grid grid-cols-2 gap-1.5 mb-2">
+                         <div class="h-11 rounded-lg bg-white/[0.06] border border-white/10 p-1.5">
+                           <div class="w-3.5 h-3.5 rounded bg-cobalt/50 mb-1"></div>
+                           <div class="h-1.5 w-10 rounded bg-white/30"></div>
+                         </div>
+                         <div class="h-11 rounded-lg bg-white/[0.06] border border-white/10 p-1.5">
+                           <div class="w-3.5 h-3.5 rounded bg-emerald/50 mb-1"></div>
+                           <div class="h-1.5 w-10 rounded bg-white/30"></div>
+                         </div>
+                       </div>
+                       <div class="h-5 rounded-lg bg-white/[0.05] border border-white/10 flex items-center justify-around px-2">
+                         <span class="w-3 h-1 rounded-full bg-violet"></span>
+                         <span class="w-3 h-1 rounded-full bg-white/25"></span>
+                         <span class="w-3 h-1 rounded-full bg-white/25"></span>
+                       </div>
+                     </div>`
+                  : `<div class="w-full rounded-xl border border-violet/55 bg-[#0A0F1C] overflow-hidden shadow-[0_14px_34px_rgba(139,92,246,0.18)] transition-all duration-300">
+                       <div class="flex items-center justify-between px-3 py-2 bg-white/[0.05] border-b border-white/10">
+                         <div class="flex items-center gap-1.5">
+                           <span class="w-2.5 h-2.5 rounded-full bg-vermilion/85"></span>
+                           <span class="w-2.5 h-2.5 rounded-full bg-marigold/85"></span>
+                           <span class="w-2.5 h-2.5 rounded-full bg-emerald/85"></span>
+                         </div>
+                         <div class="px-3 py-0.5 rounded-md bg-black/50 border border-white/10 font-mono text-[9px] text-muted">anveshcreations.com</div>
+                         <div class="w-8"></div>
+                       </div>
+                       <div class="p-3.5 space-y-3">
+                         <div class="grid grid-cols-12 gap-3 items-center">
+                           <div class="col-span-7 relative overflow-hidden rounded-lg bg-gradient-to-br from-violet/25 to-cobalt/20 border border-white/12 p-3">
+                             <div class="pointer-events-none absolute inset-y-0 w-12 bg-white/15 skew-x-[-20deg] cap-shimmer-sweep"></div>
+                             <div class="h-2 w-16 rounded bg-marigold/80 mb-2"></div>
+                             <div class="h-3 w-11/12 rounded bg-frost/85 mb-1.5"></div>
+                             <div class="h-2.5 w-3/4 rounded bg-frost/45 mb-3"></div>
+                             <div class="inline-flex items-center px-2.5 py-1 rounded-md bg-violet text-[9px] font-mono font-bold text-white">Launch Storefront →</div>
+                           </div>
+                           <div class="col-span-5 space-y-2">
+                             <div class="rounded-lg bg-white/[0.05] border border-white/10 p-2.5">
+                               <div class="h-2 w-10 rounded bg-cobalt mb-1.5"></div>
+                               <div class="h-2 w-full rounded bg-white/25"></div>
+                             </div>
+                             <div class="rounded-lg bg-white/[0.05] border border-white/10 p-2.5">
+                               <div class="h-2 w-12 rounded bg-emerald mb-1.5"></div>
+                               <div class="h-2 w-5/6 rounded bg-white/25"></div>
+                             </div>
+                           </div>
+                         </div>
+                         <div class="grid grid-cols-3 gap-2">
+                           <div class="h-8 rounded-lg bg-white/[0.04] border border-white/10"></div>
+                           <div class="h-8 rounded-lg bg-white/[0.04] border border-white/10"></div>
+                           <div class="h-8 rounded-lg bg-white/[0.04] border border-white/10"></div>
+                         </div>
+                       </div>
+                     </div>`
+              }
+            </div>
+
+            <!-- 99/100 Performance & Speed Gauge -->
+            <div class="md:col-span-4 rounded-xl bg-black/45 border border-white/10 p-4 flex flex-col items-center text-center gap-3">
+              <div class="relative w-24 h-24">
+                <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90" fill="none">
+                  <circle cx="50" cy="50" r="40" stroke="rgba(255,255,255,0.1)" stroke-width="7"/>
+                  <circle cx="50" cy="50" r="40" stroke="#10B981" stroke-width="7" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="3.5"/>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span class="font-mono text-2xl font-bold text-emerald tabular-nums">99</span>
+                  <span class="font-mono text-[9px] text-muted">/ 100</span>
+                </div>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-frost">Performance &amp; Speed</div>
+                <div class="font-mono text-[10px] text-muted mt-0.5 tabular-nums">LCP 0.7s · CLS 0.00 · SEO 100</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCreatorSim() {
+      const platforms = {
+        instagram: {
+          label: 'Instagram Reels',
+          accent: '#FF4D2D',
+          ringColor: '#F59E0B',
+          statLabel: '90-Day Follower Lift',
+          statVal: '+142K',
+          curve: 'M8 74 C52 70, 96 58, 140 44 C184 30, 224 18, 268 10',
+          endY: 10,
+          cardType: '9:16 Reel Hook Card',
+          cardMetricA: 'Hook Hold 89%',
+          cardMetricB: 'Shares 11.4%',
+          readiness: 94,
+          readinessText: '94% Brand-Deal Ready',
+        },
+        youtube: {
+          label: 'YouTube Studio',
+          accent: '#3B82F6',
+          ringColor: '#3B82F6',
+          statLabel: '90-Day Subscriber Lift',
+          statVal: '+68K',
+          curve: 'M8 76 C56 72, 102 62, 148 42 C192 28, 228 20, 268 8',
+          endY: 8,
+          cardType: '16:9 Viral Thumbnail CTR',
+          cardMetricA: 'CTR 12.8%',
+          cardMetricB: 'AVD 8:42',
+          readiness: 96,
+          readinessText: '96% Sponsor-Ready',
+        },
+      };
+
+      const active = platforms[capSimState.creatorPlatform] || platforms.instagram;
+
+      return `
+        <div class="w-full space-y-4">
+          <!-- Platform Switcher -->
+          <div class="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-white/10">
+            <div class="text-xs text-muted">
+              Creator Studio Command <span class="text-white/25 mx-1">·</span>
+              <span class="text-frost font-medium">${active.label}</span>
+            </div>
+            <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-white/[0.05] border border-white/10">
+              ${Object.entries(platforms)
+                .map(
+                  ([k, v]) => `
+                <button
+                  type="button"
+                  onclick="setCapCreatorPlatform('${k}')"
+                  class="px-3 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap shrink-0 transition-all duration-200 ${
+                    capSimState.creatorPlatform === k
+                      ? 'bg-marigold text-obsidian font-bold shadow-sm'
+                      : 'text-muted hover:text-frost hover:bg-white/5'
+                  }"
+                >${v.label}</button>`
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <!-- Studio Rig SVG + Channel Trajectory Dashboard -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+            <!-- Left: Animated Ring-Light & Podcast Mic Rig (Zero Overlaps) -->
+            <div class="md:col-span-5 rounded-xl bg-black/45 border border-white/10 p-3 flex items-center justify-center">
+              <svg viewBox="0 0 240 190" class="w-full max-w-[235px] h-auto block" fill="none">
+                <!-- Acoustic Studio Back Panels -->
+                <rect x="14" y="14" width="212" height="122" rx="10" fill="#0B101D" stroke="rgba(255,255,255,0.1)"/>
+                <line x1="68" y1="22" x2="68" y2="128" stroke="rgba(255,255,255,0.06)"/>
+                <line x1="120" y1="22" x2="120" y2="128" stroke="rgba(255,255,255,0.06)"/>
+                <line x1="172" y1="22" x2="172" y2="128" stroke="rgba(255,255,255,0.06)"/>
+
+                <!-- ON AIR Neon Sign (Top Center) -->
+                <g transform="translate(88, 22)">
+                  <rect x="0" y="0" width="64" height="18" rx="4" fill="rgba(255,77,45,0.16)" stroke="#FF4D2D" stroke-width="1.2"/>
+                  <text x="32" y="12" text-anchor="middle" fill="#FF4D2D" font-family="JetBrains Mono" font-size="8" font-weight="700">ON AIR</text>
+                </g>
+
+                <!-- LED Ring Light on Tripod (Left) -->
+                <g transform="translate(64, 86)">
+                  <line x1="0" y1="30" x2="0" y2="66" stroke="#64748B" stroke-width="3"/>
+                  <line x1="0" y1="66" x2="-16" y2="82" stroke="#64748B" stroke-width="2.5" stroke-linecap="round"/>
+                  <line x1="0" y1="66" x2="16" y2="82" stroke="#64748B" stroke-width="2.5" stroke-linecap="round"/>
+                  <g class="cap-ring-anim">
+                    <circle cx="0" cy="0" r="30" stroke="${active.ringColor}" stroke-width="6" opacity="0.26"/>
+                    <circle cx="0" cy="0" r="24" stroke="${active.ringColor}" stroke-width="4.5" fill="#070B14"/>
+                  </g>
+                  <!-- Center Smartphone Mount -->
+                  <rect x="-7" y="-11" width="14" height="22" rx="3" fill="#1E293B" stroke="#F8FAFC" stroke-width="1.2"/>
+                  <circle cx="0" cy="-6" r="1.8" fill="${active.accent}"/>
+                </g>
+
+                <!-- Broadcast Podcast Mic & Soundwaves (Right) -->
+                <g transform="translate(168, 92)">
+                  <!-- Boom Arm -->
+                  <path d="M40 60 L20 26 L4 14" stroke="#94A3B8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Condenser Mic Capsule -->
+                  <rect x="-12" y="-12" width="18" height="28" rx="9" fill="#1E293B" stroke="#F8FAFC" stroke-width="1.6"/>
+                  <line x1="-10" y1="0" x2="4" y2="0" stroke="${active.accent}" stroke-width="1.6"/>
+                  <!-- Inner Animated Soundwaves -->
+                  <g class="cap-wave-anim">
+                    <path d="M-20 -6 Q-26 2 -20 10" stroke="${active.accent}" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M-27 -11 Q-35 2 -27 15" stroke="${active.accent}" stroke-width="1.4" stroke-linecap="round" opacity="0.65"/>
+                  </g>
+                </g>
+
+                <!-- Studio Desk Surface -->
+                <rect x="14" y="152" width="212" height="10" rx="4" fill="#1E293B" stroke="rgba(255,255,255,0.16)"/>
+              </svg>
+            </div>
+
+            <!-- Right: Momentum Curve + Thumbnail CTR Card + Brand-Deal Readiness -->
+            <div class="md:col-span-7 flex flex-col justify-between gap-3">
+              <!-- Momentum Curve -->
+              <div class="rounded-xl bg-black/45 border border-white/10 p-3">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-[11px] text-muted">${active.statLabel}</span>
+                  <span class="font-mono text-sm font-bold tabular-nums" style="color:${active.accent}">${active.statVal}</span>
+                </div>
+                <svg viewBox="0 0 280 86" class="w-full h-16 block" fill="none">
+                  <defs>
+                    <linearGradient id="cap-creator-grad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="${active.accent}" stop-opacity="0.32"/>
+                      <stop offset="100%" stop-color="${active.accent}" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="${active.curve} L268 82 L8 82 Z" fill="url(#cap-creator-grad)"/>
+                  <path d="${active.curve}" stroke="${active.accent}" stroke-width="2.6" stroke-linecap="round"/>
+                  <g transform="translate(268, ${active.endY})">
+                    <g class="cap-beacon-anim">
+                      <circle cx="0" cy="0" r="8" fill="${active.accent}" opacity="0.35"/>
+                    </g>
+                    <circle cx="0" cy="0" r="3.5" fill="#FFFFFF"/>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Thumbnail / Hook CTR Preview + Readiness Meter -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="rounded-xl bg-black/45 border border-white/10 p-3">
+                  <div class="text-[10px] font-mono text-muted mb-1">${active.cardType}</div>
+                  <div class="flex items-center gap-2 font-mono text-xs font-bold text-frost tabular-nums">
+                    <span style="color:${active.accent}">${active.cardMetricA}</span>
+                    <span class="text-white/25">·</span>
+                    <span>${active.cardMetricB}</span>
+                  </div>
+                </div>
+                <div class="rounded-xl bg-black/45 border border-white/10 p-3">
+                  <div class="flex items-center justify-between text-[10px] font-mono mb-1.5">
+                    <span class="text-muted">Brand-Deal Readiness</span>
+                    <span class="text-emerald font-bold tabular-nums">${active.readiness}%</span>
+                  </div>
+                  <div class="h-2 w-full rounded-full bg-white/10 overflow-hidden">
+                    <div class="h-full rounded-full bg-emerald transition-all duration-500" style="width:${active.readiness}%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCapabilityStage(key) {
+      const stage = document.getElementById('cap-svg-stage');
+      if (!stage) return;
+      const renderers = {
+        branding: renderBrandingSim,
+        media: renderMediaSim,
+        strategy: renderStrategySim,
+        marketing: renderMarketingSim,
+        website: renderWebsiteSim,
+        creator: renderCreatorSim,
+      };
+      const fn = renderers[key] || renderBrandingSim;
+      stage.innerHTML = fn();
+    }
+
+    function setCapBrandTone(tone) {
+      capSimState.brandTone = tone;
+      playShutter();
+      renderCapabilityStage('branding');
+    }
+
+    function setCapMediaLut(lut) {
+      capSimState.mediaLut = lut;
+      playShutter();
+      renderCapabilityStage('media');
+    }
+
+    function setCapStrategyAct(act, silent = false) {
+      if (capSimState.strategyAct === act) return;
+      capSimState.strategyAct = act;
+      if (!silent) playShutter();
+      renderCapabilityStage('strategy');
+    }
+
+    function setCapStrategyDay(dayIdx, act, silent = false) {
+      if (capSimState.strategyDay === dayIdx && capSimState.strategyAct === act) return;
+      capSimState.strategyDay = dayIdx;
+      capSimState.strategyAct = act;
+      if (!silent) playShutter();
+      renderCapabilityStage('strategy');
+    }
+
+    function setCapMarketingScale(level) {
+      capSimState.marketingScale = level;
+      playShutter();
+      renderCapabilityStage('marketing');
+    }
+
+    function setCapWebViewport(vp) {
+      capSimState.webViewport = vp;
+      playShutter();
+      renderCapabilityStage('website');
+    }
+
+    function setCapCreatorPlatform(platform) {
+      capSimState.creatorPlatform = platform;
+      playShutter();
+      renderCapabilityStage('creator');
+    }
+
     function setCapability(key) {
       const c = capabilitiesData[key] || capabilitiesData.branding;
+      capSimState.activeCap = key;
       playShutter();
       document.getElementById('cap-badge').textContent = c.badge;
       document.getElementById('cap-title').textContent = c.title;
       document.getElementById('cap-desc').textContent = c.desc;
-      document.getElementById('cap-svg-stage').innerHTML = c.svg;
+      renderCapabilityStage(key);
       document.getElementById('cap-bullets').innerHTML = c.bullets
         .map((b) => `<span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-bold text-frost">✦ ${b}</span>`)
         .join('');
