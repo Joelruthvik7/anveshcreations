@@ -1,0 +1,3344 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anvesh Creations — Content. Strategy. Production.</title>
+
+  <!-- Google Fonts: Syne, Fraunces (Italic Editorial Serif), Plus Jakarta Sans, Caveat, Space Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#06080D',
+            frost: '#F8FAFC',
+            muted: '#94A3B8',
+            cobalt: '#3B82F6',
+            vermilion: '#FF4D2D',
+            marigold: '#F59E0B',
+            emerald: '#10B981',
+            violet: '#8B5CF6',
+          },
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            hand: ['Caveat', 'cursive'],
+            mono: ['Space Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lenis Smooth Scrolling -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <style>
+    :root {
+      --ease-studio: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html {
+      background-color: #06080d;
+      color: #f8fafc;
+      scroll-behavior: auto;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #06080d;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(59, 130, 246, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(255, 77, 45, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 65%, rgba(245, 158, 11, 0.08), transparent 46%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background-color: #ff4d2d;
+      color: #ffffff;
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #06080d; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.22); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
+
+    /* Dark Transparent Glassmorphic Containers & Buttons */
+    .glass-panel {
+      background: rgba(11, 15, 25, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-card-hover {
+      transition: transform 0.32s var(--ease-studio), border-color 0.3s ease, box-shadow 0.32s var(--ease-studio);
+    }
+    .glass-card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 158, 11, 0.52);
+      box-shadow: 0 26px 56px -18px rgba(59, 130, 246, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .glass-btn {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.18s var(--ease-studio), box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .glass-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.38);
+      box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.75);
+    }
+    .glass-btn:active {
+      transform: translateY(0px);
+    }
+
+    /* Stepped Editorial Headlines */
+    .stepped-heading {
+      display: flex;
+      flex-direction: column;
+      gap: 0.14rem;
+    }
+    .stepped-top {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+      color: #f8fafc;
+    }
+    .stepped-sub {
+      font-family: 'Fraunces', Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+      padding-left: clamp(0.65rem, 4vw, 4rem);
+    }
+
+    /* Desktop Dropdown Menus */
+    .nav-dropdown-wrap {
+      position: relative;
+    }
+    .nav-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      min-width: 255px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity 0.22s var(--ease-studio), transform 0.22s var(--ease-studio), visibility 0.22s;
+      z-index: 60;
+    }
+    .nav-dropdown-wrap:hover .nav-dropdown-menu,
+    .nav-dropdown-wrap:focus-within .nav-dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* Multi-Blade Cinema Shutter Transition */
+    #page-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .wipe-layer {
+      position: absolute;
+      inset: 0;
+      transform: translateY(104%);
+      transition: transform 0.44s var(--ease-studio);
+    }
+    .wipe-layer.layer-1 { background-color: #1d4ed8; transition-delay: 0s; }
+    .wipe-layer.layer-2 { background-color: #ff4d2d; transition-delay: 0.04s; }
+    .wipe-layer.layer-3 { background-color: #f59e0b; transition-delay: 0.08s; }
+    .wipe-layer.layer-4 {
+      background-color: rgba(6, 8, 13, 0.96);
+      backdrop-filter: blur(20px);
+      border-top: 2px solid rgba(255, 255, 255, 0.2);
+      transition-delay: 0.11s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    #page-curtain.is-active .wipe-layer {
+      transform: translateY(0%);
+    }
+
+    /* Custom Studio Cursor & Particle Canvas */
+    #studio-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 88;
+      transform: translate3d(-180px, -180px, 0);
+      transition: opacity 0.2s ease;
+    }
+    #mouse-fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 82;
+    }
+    #camera-flash {
+      position: fixed;
+      inset: 0;
+      background: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 92;
+      transition: opacity 0.36s ease-out;
+    }
+    #camera-flash.flash-now {
+      opacity: 0.55;
+      transition: none;
+    }
+
+    .reveal-up {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0);
+      transition: opacity 0.7s var(--ease-studio), transform 0.75s var(--ease-studio);
+    }
+    .reveal-up.is-in {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* ===================================================================== */
+    /* CARTOON SOUNDSTAGE & CHARACTER ANIMATIONS                             */
+    /* ===================================================================== */
+    @keyframes swingLight {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(6deg); }
+    }
+    @keyframes dollyRoll {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(28px); }
+    }
+    @keyframes actorPose {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      35% { transform: translateY(-9px) rotate(-3deg); }
+      70% { transform: translateY(-3px) rotate(3deg); }
+    }
+    @keyframes propFloat {
+      0%, 100% { transform: translateY(0px) rotate(-4deg); }
+      50% { transform: translateY(-11px) rotate(6deg); }
+    }
+    @keyframes clapMotion {
+      0%, 68%, 100% { transform: rotate(0deg); }
+      80% { transform: rotate(-38deg); }
+      91% { transform: rotate(0deg); }
+    }
+    @keyframes boomSway {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(5deg); }
+    }
+    @keyframes reelSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes characterBounce {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes characterJump {
+      0% { transform: translateY(0) scale(1, 1); }
+      30% { transform: translateY(-24px) scale(0.94, 1.07); }
+      65% { transform: translateY(3px) scale(1.07, 0.93); }
+      100% { transform: translateY(0) scale(1, 1); }
+    }
+    @keyframes anveshSlidePush {
+      0% { transform: translateX(0) rotate(0deg); }
+      35% { transform: translateX(18px) rotate(5deg); }
+      70% { transform: translateX(-6px) rotate(-3deg); }
+      100% { transform: translateX(0) rotate(0deg); }
+    }
+    @keyframes speechPop {
+      0% { opacity: 0; transform: scale(0.82) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0px); }
+    }
+    @keyframes windBlow {
+      0%, 100% { transform: skewX(0deg) translateX(0px); }
+      50% { transform: skewX(-18deg) translateX(12px); }
+    }
+    @keyframes bulbPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(245,158,11,0.3)); }
+      50% { transform: scale(1.12); filter: drop-shadow(0 0 14px rgba(245,158,11,0.9)); }
+    }
+    @keyframes heartPop {
+      0% { transform: translateY(10px) scale(0.6); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-22px) scale(1.15); opacity: 0; }
+    }
+    @keyframes craneSwoop {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-7deg); }
+    }
+    @keyframes stageZoomIn {
+      0% { transform: scale(1); }
+      42% { transform: scale(1.06) translateX(-10px); }
+      100% { transform: scale(1); }
+    }
+    @keyframes eyeBlink {
+      0%, 94%, 100% { transform: scaleY(1); }
+      97% { transform: scaleY(0.1); }
+    }
+    @keyframes cardSlideIn {
+      0% { opacity: 0; transform: translateX(42px) scale(0.97); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    .anim-swing { transform-origin: top center; animation: swingLight 3.8s ease-in-out infinite; }
+    .anim-swing-slow { transform-origin: top center; animation: swingLight 5s ease-in-out infinite reverse; }
+    .anim-dolly { animation: dollyRoll 4.8s ease-in-out infinite; }
+    .anim-actor { transform-origin: bottom center; animation: actorPose 3.1s ease-in-out infinite; }
+    .anim-float { animation: propFloat 4.2s ease-in-out infinite; }
+    .anim-clap { transform-origin: 0px 6px; animation: clapMotion 2.8s ease-in-out infinite; }
+    .anim-boom { transform-origin: 42px 74px; animation: boomSway 3.4s ease-in-out infinite; }
+    .anim-spin { transform-origin: center; animation: reelSpin 7s linear infinite; }
+    .anim-bulb { transform-origin: center; animation: bulbPulse 2.2s ease-in-out infinite; }
+    .anim-heart { animation: heartPop 2.4s ease-out infinite; }
+    .anim-crane { transform-origin: 54px 150px; animation: craneSwoop 4s ease-in-out infinite; }
+    .anim-blink { transform-box: fill-box; transform-origin: center; animation: eyeBlink 4.5s infinite; }
+    .anim-card-in { animation: cardSlideIn 0.4s var(--ease-studio) forwards; }
+
+    .cartoon-actor {
+      animation: characterBounce 3.3s ease-in-out infinite;
+      transform-origin: bottom center;
+      cursor: pointer;
+    }
+    .cartoon-actor.is-jumping {
+      animation: characterJump 0.56s var(--ease-studio) !important;
+    }
+    .anvesh-pushing {
+      animation: anveshSlidePush 0.48s var(--ease-studio) !important;
+    }
+    .speech-bubble {
+      animation: speechPop 0.32s var(--ease-studio) forwards;
+    }
+
+    #hero-stage-svg {
+      transition: transform 0.6s var(--ease-studio);
+    }
+    #hero-stage-svg.mode-zoom { animation: stageZoomIn 1.35s var(--ease-studio); }
+    #hero-stage-svg.mode-lights .light-cone { fill-opacity: 0.34 !important; transition: fill-opacity 0.3s ease; }
+    #hero-stage-svg.mode-boom #stage-boom-arm { transform: rotate(11deg); transition: transform 0.45s var(--ease-studio); }
+    #hero-stage-svg.mode-wind #stage-actor-cape { animation: windBlow 0.55s ease-in-out infinite !important; }
+
+    .studio-door-card {
+      transition: transform 0.4s var(--ease-studio);
+    }
+    .studio-door-card:hover {
+      transform: translateY(-5px);
+    }
+    .door-leaf {
+      transform-origin: left center;
+      transition: transform 0.65s var(--ease-studio);
+    }
+    .studio-door-card:hover .door-leaf,
+    .studio-door-card:focus-within .door-leaf {
+      transform: perspective(780px) rotateY(-56deg);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+
+    .film-sprockets {
+      background-image: repeating-linear-gradient(
+        to right,
+        transparent 0px,
+        transparent 12px,
+        rgba(255, 255, 255, 0.25) 12px,
+        rgba(255, 255, 255, 0.25) 22px,
+        transparent 22px,
+        transparent 34px
+      );
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal-up { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-frost antialiased">
+
+  <!-- Interactive Sparkle & Confetti Canvas -->
+  <canvas id="mouse-fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Camera Strobe Flash Overlay -->
+  <div id="camera-flash" aria-hidden="true"></div>
+
+  <!-- Magnetic Studio Cursor (Desktop) -->
+  <div id="studio-cursor" class="hidden lg:flex items-center justify-center opacity-0">
+    <div id="cursor-pill" class="px-3.5 py-1.5 rounded-full bg-black/85 backdrop-blur-md text-frost border border-white/25 shadow-xl font-mono text-[11px] tracking-wider">
+      Anvesh Studio
+    </div>
+  </div>
+
+  <!-- Multi-Blade Cinema Shutter Transition -->
+  <div id="page-curtain" aria-hidden="true">
+    <div class="wipe-layer layer-1"></div>
+    <div class="wipe-layer layer-2"></div>
+    <div class="wipe-layer layer-3"></div>
+    <div class="wipe-layer layer-4">
+      <span class="font-hand text-3xl text-vermilion -rotate-2">rolling the next soundstage...</span>
+      <span id="curtain-destination" class="font-display text-2xl sm:text-4xl font-extrabold text-frost tracking-tight">
+        Anvesh Creations
+      </span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ACHIEVEMENT TOAST BANNER                                             -->
+  <!-- ===================================================================== -->
+  <div
+    id="badge-toast"
+    class="fixed top-24 left-1/2 -translate-x-1/2 z-[89] pointer-events-none opacity-0 translate-y-[-14px] transition-all duration-300"
+  >
+    <div class="bg-marigold text-obsidian border border-white/40 shadow-2xl rounded-full px-5 py-2.5 flex items-center gap-3">
+      <span id="toast-icon" class="text-xl">🏆</span>
+      <div class="leading-tight">
+        <div class="font-mono text-[10px] font-bold uppercase tracking-wider">Studio Badge Unlocked!</div>
+        <div id="toast-title" class="font-display text-sm font-extrabold">Clapperboard Rookie</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- GAMIFIED DIRECTOR'S STUDIO PASS & QUEST TRACKER HUD (BOTTOM-LEFT)     -->
+  <!-- ===================================================================== -->
+  <div id="studio-pass-hud" class="fixed bottom-3 left-3 sm:bottom-5 sm:left-6 z-40 select-none">
+    <div
+      id="pass-panel"
+      class="hidden mb-2.5 w-[285px] sm:w-[320px] glass-panel rounded-2xl p-4 text-frost"
+    >
+      <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-white/15">
+        <div>
+          <span class="font-mono text-[10px] font-bold text-marigold uppercase tracking-wider">Director's Studio Pass</span>
+          <h4 class="font-display text-base font-extrabold text-frost">Quest Tracker</h4>
+        </div>
+        <button onclick="toggleStudioPass(false)" class="w-7 h-7 rounded-full bg-white/10 border border-white/20 text-xs font-bold">✕</button>
+      </div>
+
+      <div class="space-y-2 text-xs">
+        <div id="q-clapper" class="flex items-center justify-between p-2 rounded-xl bg-white/5 border border-white/10">
+          <div class="flex items-center gap-2">
+            <span class="text-base">🎬</span>
+            <div>
+              <div class="font-bold text-frost">Clapperboard Rookie</div>
+              <div class="text-[11px] text-muted">Trigger ACTION! or set controls</div>
+            </div>
+          </div>
+          <span class="q-status font-mono text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-muted font-bold">LOCKED</span>
+        </div>
+
+        <div id="q-sound" class="flex items-center justify-between p-2 rounded-xl bg-white/5 border border-white/10">
+          <div class="flex items-center gap-2">
+            <span class="text-base">🔊</span>
+            <div>
+              <div class="font-bold text-frost">Sound Mixer</div>
+              <div class="text-[11px] text-muted">Audio ON + tap 2 crew members</div>
+            </div>
+          </div>
+          <span class="q-status font-mono text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-muted font-bold">LOCKED</span>
+        </div>
+
+        <div id="q-reel" class="flex items-center justify-between p-2 rounded-xl bg-white/5 border border-white/10">
+          <div class="flex items-center gap-2">
+            <span class="text-base">🎞️</span>
+            <div>
+              <div class="font-bold text-frost">Reel Critic</div>
+              <div class="text-[11px] text-muted">Slide through 3+ reels with Anvesh</div>
+            </div>
+          </div>
+          <span class="q-status font-mono text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-muted font-bold">LOCKED</span>
+        </div>
+
+        <div id="q-exec" class="flex items-center justify-between p-2 rounded-xl bg-white/5 border border-white/10">
+          <div class="flex items-center gap-2">
+            <span class="text-base">🏆</span>
+            <div>
+              <div class="font-bold text-frost">Executive Producer</div>
+              <div class="text-[11px] text-muted">Try Reel Phone &amp; Pipeline tools</div>
+            </div>
+          </div>
+          <span class="q-status font-mono text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-muted font-bold">LOCKED</span>
+        </div>
+      </div>
+
+      <div class="mt-3 pt-2.5 border-t border-white/15 flex items-center justify-between text-[11px]">
+        <span class="font-mono font-bold text-vermilion">Hidden Set Props: <span id="prop-count">0</span>/3</span>
+        <button onclick="triggerWrapParty()" class="font-bold text-marigold underline">Trigger Wrap Party</button>
+      </div>
+    </div>
+
+    <button
+      onclick="toggleStudioPass()"
+      data-cursor="Open Studio Pass"
+      class="glass-btn bg-black/75 text-frost rounded-full px-3.5 py-2 flex items-center gap-2 text-xs font-bold shadow-xl"
+    >
+      <span class="w-6 h-6 rounded-full bg-marigold text-obsidian flex items-center justify-center text-xs">🎟️</span>
+      <span class="hidden sm:inline">Studio Pass</span>
+      <span id="badge-counter" class="px-2 py-0.5 rounded-full bg-cobalt text-white font-mono text-[10px]">0/4</span>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PERSISTENT FLOATING STAR HOST: ANIMATED "ANVESH" (BOTTOM-RIGHT)       -->
+  <!-- ===================================================================== -->
+  <div id="anvesh-companion-dock" class="fixed bottom-3 right-3 sm:bottom-5 sm:right-6 z-40 flex flex-col items-end select-none">
+    <div
+      id="anvesh-bubble"
+      class="speech-bubble mb-1.5 max-w-[235px] sm:max-w-[270px] glass-panel text-frost rounded-2xl rounded-br-sm px-3.5 py-2.5 text-xs font-medium leading-snug"
+    >
+      <div class="flex items-center justify-between gap-2 mb-0.5">
+        <span class="font-hand text-lg text-marigold font-bold leading-none">Anvesh · Managing Director</span>
+        <button onclick="toggleAnveshBubble()" class="text-[10px] text-muted hover:text-frost font-mono" title="Hide tip">✕</button>
+      </div>
+      <span id="anvesh-line">Welcome to our dark-stage cinema studio! Click ACTION or tap me for real film foley!</span>
+    </div>
+
+    <div class="flex items-end gap-2">
+      <button
+        onclick="triggerActionSlate()"
+        data-cursor="Snap Clapperboard!"
+        class="glass-btn mb-2 px-3.5 sm:px-4 py-2 rounded-full bg-vermilion text-white text-[11px] font-bold flex items-center gap-1.5 shadow-xl"
+      >
+        <span class="w-2 h-2 rounded-full bg-marigold animate-ping"></span>
+        <span id="action-take-label">ACTION! · T1</span>
+      </button>
+
+      <!-- Animated Cartoon Anvesh -->
+      <div
+        id="actor-anvesh-dock"
+        onclick="interactWithAnvesh('dock')"
+        data-cursor="Tap Anvesh!"
+        class="cartoon-actor w-20 h-20 sm:w-24 sm:h-24 drop-shadow-[0_10px_18px_rgba(0,0,0,0.85)]"
+        title="Click Anvesh for a director callout!"
+      >
+        <svg viewBox="0 0 150 155" class="w-full h-full overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M44 96 C44 80, 106 80, 106 96 L112 140 L38 140 Z" fill="#1D4ED8" stroke="#F8FAFC" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M64 88 L75 112 L86 88 Z" fill="#FFFFFF"/>
+          <path d="M53 84 C58 96, 92 96, 97 84" stroke="#F8FAFC" stroke-width="3.5" stroke-linecap="round"/>
+          <rect x="48" y="79" width="11" height="15" rx="5" fill="#FF4D2D" stroke="#F8FAFC" stroke-width="1.6"/>
+          <rect x="91" y="79" width="11" height="15" rx="5" fill="#FF4D2D" stroke="#F8FAFC" stroke-width="1.6"/>
+          <rect x="68" y="72" width="14" height="12" rx="4" fill="#F5C496"/>
+          <circle cx="75" cy="52" r="24" fill="#F5C496" stroke="#F8FAFC" stroke-width="2"/>
+          <path d="M50 48 C48 26, 68 18, 84 22 C96 25, 102 36, 99 48 C93 38, 78 34, 62 38 C56 40, 52 43, 50 48 Z" fill="#0F172A"/>
+          <g class="anim-blink">
+            <rect x="55" y="44" width="17" height="13" rx="4" fill="#FFFFFF" stroke="#06080D" stroke-width="2.2"/>
+            <rect x="78" y="44" width="17" height="13" rx="4" fill="#FFFFFF" stroke="#06080D" stroke-width="2.2"/>
+            <line x1="72" y1="50" x2="78" y2="50" stroke="#06080D" stroke-width="2.2"/>
+            <circle class="tracking-pupil" data-cx="63.5" data-cy="50.5" data-r="2.4" cx="63.5" cy="50.5" r="2.6" fill="#06080D"/>
+            <circle class="tracking-pupil" data-cx="86.5" data-cy="50.5" data-r="2.4" cx="86.5" cy="50.5" r="2.6" fill="#06080D"/>
+          </g>
+          <path d="M66 64 Q75 71 84 64" stroke="#06080D" stroke-width="2.4" stroke-linecap="round"/>
+          <g transform="translate(8, 74) rotate(-8)">
+            <rect x="0" y="9" width="38" height="26" rx="4" fill="#0F172A" stroke="#F8FAFC" stroke-width="1.8"/>
+            <line x1="6" y1="18" x2="32" y2="18" stroke="#FFFFFF" stroke-width="1.8"/>
+            <line x1="6" y1="25" x2="24" y2="25" stroke="#F59E0B" stroke-width="1.8"/>
+            <g class="anim-clap">
+              <rect x="0" y="0" width="38" height="8" rx="2" fill="#F59E0B" stroke="#06080D" stroke-width="1.5"/>
+              <path d="M7 0 L12 8 M18 0 L23 8 M29 0 L34 8" stroke="#06080D" stroke-width="2"/>
+            </g>
+          </g>
+          <circle cx="40" cy="103" r="6.5" fill="#F5C496"/>
+          <circle cx="110" cy="108" r="6.5" fill="#F5C496"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FIXED BLACK-TRANSPARENT GLASS TOP NAVIGATION (5 ITEMS + DROPDOWNS)    -->
+  <!-- ===================================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-black/75 backdrop-blur-xl border-b border-white/15">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <button
+        onclick="jumpToStage('sec-home', 'Stage 01 · Live Soundstage')"
+        class="text-left focus:outline-none flex flex-col leading-none shrink-0"
+        aria-label="Anvesh Creations Home"
+      >
+        <span class="font-display text-lg sm:text-2xl font-extrabold tracking-tight text-frost">
+          Anvesh <span class="font-serif italic font-medium text-marigold">Creations</span>
+        </span>
+        <span class="font-mono text-[9px] sm:text-[10px] tracking-[0.18em] text-vermilion font-bold mt-0.5 uppercase">
+          Content · Strategy · Production
+        </span>
+      </button>
+
+      <!-- 5-Item Desktop Navigation with Hover Dropdowns -->
+      <nav class="hidden xl:flex items-center gap-6" aria-label="Primary Navigation">
+        <!-- 01. Home -->
+        <button
+          onclick="jumpToStage('sec-home', '01 · Live Cartoon Soundstage')"
+          class="text-sm font-bold text-frost hover:text-marigold transition-colors py-2"
+        >
+          <span class="font-mono text-[11px] text-cobalt mr-1">01</span>Home
+        </button>
+
+        <!-- 02. Who We Are (Dropdown) -->
+        <div class="nav-dropdown-wrap">
+          <button
+            onclick="jumpToStage('sec-who', '02 · Who We Are')"
+            class="text-sm font-bold text-frost hover:text-marigold transition-colors py-2 flex items-center gap-1"
+          >
+            <span class="font-mono text-[11px] text-vermilion mr-1">02</span>Who We Are
+            <span class="text-[10px] text-muted">▾</span>
+          </button>
+          <div class="nav-dropdown-menu glass-panel rounded-2xl p-2">
+            <button onclick="openWhoTab('company')" class="w-full text-left px-3.5 py-2 rounded-xl hover:bg-white/10 text-xs font-bold text-frost block">The Company</button>
+            <button onclick="openWhoTab('team')" class="w-full text-left px-3.5 py-2 rounded-xl hover:bg-white/10 text-xs font-bold text-frost block">Our Core Team (7)</button>
+            <button onclick="openWhoTab('associates')" class="w-full text-left px-3.5 py-2 rounded-xl hover:bg-white/10 text-xs font-bold text-frost block">Associates &amp; Collaborators (14)</button>
+            <button onclick="openWhoTab('experience')" class="w-full text-left px-3.5 py-2 rounded-xl hover:bg-white/10 text-xs font-bold text-frost block">Our Experience</button>
+          </div>
+        </div>
+
+        <!-- 03. What We Do (Dropdown) -->
+        <div class="nav-dropdown-wrap">
+          <button
+            onclick="jumpToStage('sec-what', '03 · What We Do')"
+            class="text-sm font-bold text-frost hover:text-marigold transition-colors py-2 flex items-center gap-1"
+          >
+            <span class="font-mono text-[11px] text-marigold mr-1">03</span>What We Do
+            <span class="text-[10px] text-muted">▾</span>
+          </button>
+          <div class="nav-dropdown-menu glass-panel rounded-2xl p-2 min-w-[270px]">
+            <button onclick="openCapability('branding')" class="w-full text-left px-3.5 py-2 rounded-xl hover:bg-white/10 text-xs font-bold text-frost block">Branding &amp; Personal Branding</button>
+            <button onclick="openCapability('media')" class="w-full text-left px-3.5 py-2 rounded-xl hover:bg-white/10 text-xs font-bold text-frost block">Media Production</button>
+            <button onclick="openCapability('strategy')" class="w-full text-left px-3.5 py-2 rounded-xl hover:bg-white/10 text-xs font-bold text-frost block">Content Strategy &amp; Management</button>
+            <button onclick="openCapability('marketing')" class="w-full text-left px-3.5 py-2 rounded-xl hover:bg-white/10 text-xs font-bold text-frost block">Digital &amp; Performance Marketing</button>
+            <button onclick="openCapability('website')" class="w-full text-left px-3.5 py-2 rounded-xl hover:bg-white/10 text-xs font-bold text-frost block">Website Design &amp; Development</button>
+            <button onclick="openCapability('creator')" class="w-full text-left px-3.5 py-2 rounded-xl hover:bg-white/10 text-xs font-bold text-frost block">Creator Growth</button>
+          </div>
+        </div>
+
+        <!-- 04. Our Work (Dropdown) -->
+        <div class="nav-dropdown-wrap">
+          <button
+            onclick="jumpToStage('sec-work', '04 · Screening Room & Portfolio')"
+            class="text-sm font-bold text-frost hover:text-marigold transition-colors py-2 flex items-center gap-1"
+          >
+            <span class="font-mono text-[11px] text-emerald mr-1">04</span>Our Work
+            <span class="text-[10px] text-muted">▾</span>
+          </button>
+          <div class="nav-dropdown-menu glass-panel rounded-2xl p-2">
+            <button onclick="openWorkMode('portfolio')" class="w-full text-left px-3.5 py-2 rounded-xl hover:bg-white/10 text-xs font-bold text-frost block">Portfolio Projector (46 Works)</button>
+            <button onclick="openWorkMode('casestudies')" class="w-full text-left px-3.5 py-2 rounded-xl hover:bg-white/10 text-xs font-bold text-frost block">Studio Case Studies</button>
+          </div>
+        </div>
+
+        <!-- 05. Contact -->
+        <button
+          onclick="jumpToStage('sec-contact', '05 · Call Sheet & Contact')"
+          class="text-sm font-bold text-frost hover:text-marigold transition-colors py-2"
+        >
+          <span class="font-mono text-[11px] text-violet mr-1">05</span>Contact
+        </button>
+      </nav>
+
+      <!-- Right Controls: Soundstage Audio Toggle + Primary CTA + Mobile Menu -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          id="audio-toggle-btn"
+          onclick="toggleSoundstageAudio()"
+          data-cursor="Toggle Film Foley!"
+          class="glass-btn px-3 sm:px-3.5 py-2 rounded-full bg-white/10 text-frost font-mono text-[10px] sm:text-[11px] font-bold flex items-center gap-1.5"
+          title="Toggle Real-Time Film Production Sound Engine"
+        >
+          <span id="audio-icon">🔇</span>
+          <span class="hidden md:inline">AUDIO:</span>
+          <span id="audio-state-label" class="text-vermilion">OFF</span>
+        </button>
+
+        <button
+          onclick="openEnquiryModal('Let\'s Create Together')"
+          data-cursor="Start a Project!"
+          class="glass-btn hidden sm:inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full bg-cobalt text-white text-xs sm:text-sm font-bold hover:bg-vermilion"
+        >
+          <span class="w-2 h-2 rounded-full bg-marigold"></span>
+          <span>Let's Create Together</span>
+        </button>
+
+        <button
+          onclick="toggleMobileDrawer()"
+          class="xl:hidden glass-btn px-3.5 py-2 rounded-full bg-white/10 text-xs font-bold text-frost"
+          aria-label="Open Menu"
+        >
+          Menu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div
+    id="mobile-drawer"
+    class="fixed inset-0 z-40 bg-obsidian/95 backdrop-blur-2xl pt-24 px-6 pb-10 flex flex-col justify-between translate-x-full transition-transform duration-500 ease-out xl:hidden overflow-y-auto"
+  >
+    <div class="space-y-4">
+      <div class="font-hand text-2xl text-marigold -rotate-1 pb-2 border-b border-white/15">
+        jump to any soundstage
+      </div>
+      <nav class="flex flex-col space-y-3">
+        <button onclick="toggleMobileDrawer(false); jumpToStage('sec-home', '01 · Live Soundstage');" class="text-left font-display text-2xl font-extrabold text-frost flex items-center justify-between py-2 border-b border-white/10">
+          <span>01. Home</span><span class="font-mono text-xs text-cobalt">SET</span>
+        </button>
+        <button onclick="toggleMobileDrawer(false); jumpToStage('sec-who', '02 · Who We Are');" class="text-left font-display text-2xl font-extrabold text-frost flex items-center justify-between py-2 border-b border-white/10">
+          <span>02. Who We Are</span><span class="font-mono text-xs text-vermilion">CREW</span>
+        </button>
+        <button onclick="toggleMobileDrawer(false); jumpToStage('sec-what', '03 · What We Do');" class="text-left font-display text-2xl font-extrabold text-frost flex items-center justify-between py-2 border-b border-white/10">
+          <span>03. What We Do</span><span class="font-mono text-xs text-marigold">LAB</span>
+        </button>
+        <button onclick="toggleMobileDrawer(false); jumpToStage('sec-work', '04 · Our Work');" class="text-left font-display text-2xl font-extrabold text-frost flex items-center justify-between py-2 border-b border-white/10">
+          <span>04. Our Work (46 Reels)</span><span class="font-mono text-xs text-emerald">PROJECTOR</span>
+        </button>
+        <button onclick="toggleMobileDrawer(false); jumpToStage('sec-contact', '05 · Contact');" class="text-left font-display text-2xl font-extrabold text-frost flex items-center justify-between py-2 border-b border-white/10">
+          <span>05. Contact</span><span class="font-mono text-xs text-violet">SLATE</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="space-y-3 pt-6">
+      <button
+        onclick="toggleMobileDrawer(false); openEnquiryModal('Let\'s Create Together');"
+        class="glass-btn w-full py-3.5 rounded-full bg-vermilion text-white font-bold text-sm"
+      >
+        Let's Create Together
+      </button>
+      <div class="flex flex-wrap justify-between gap-2 text-xs text-muted font-semibold">
+        <a href="https://wa.me/918522012220" target="_blank" rel="noopener" class="underline">WhatsApp: +91 8522012220</a>
+        <a href="mailto:anveshcreations.connect@gmail.com" class="underline">anveshcreations.connect@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN PLAYABLE DARK-GLASS STUDIO UNIVERSE                              -->
+  <!-- ===================================================================== -->
+  <main class="pt-16 sm:pt-20">
+
+    <!-- =================================================================== -->
+    <!-- SECTION 01: HOME — LIVE CARTOON SOUNDSTAGE & PLAYABLE CONTROLS      -->
+    <!-- =================================================================== -->
+    <section id="sec-home" class="relative border-b border-white/15 overflow-hidden">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 sm:py-14">
+
+        <!-- Live Studio Slate Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-7 border-b border-white/15">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-vermilion text-white font-mono text-[11px] font-bold">
+              <span class="w-2 h-2 rounded-full bg-white animate-ping"></span> REC LIVE
+            </span>
+            <span class="text-xs sm:text-sm font-bold text-frost">
+              Playable Dark-Glass Creative Studio &amp; Production Universe
+            </span>
+            <span class="hidden md:inline-block font-hand text-xl text-marigold -rotate-1">
+              (tap characters, props &amp; director buttons for real film foley!)
+            </span>
+          </div>
+          <div class="flex items-center gap-2.5 font-mono text-xs">
+            <span class="hidden sm:inline text-muted">24 FPS · HYDERABAD STUDIO</span>
+            <span id="live-tc" class="px-3 py-1 rounded-lg bg-white/10 border border-white/20 text-marigold font-bold">TC 01:00:00:00</span>
+          </div>
+        </div>
+
+        <!-- Stepped Editorial Headline + CTA -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-8">
+          <div class="lg:col-span-8 space-y-2">
+            <div class="font-hand text-2xl sm:text-3xl text-vermilion -rotate-1">
+              lights, camera, playable soundstage
+            </div>
+            <h1 class="stepped-heading">
+              <span class="stepped-top text-4xl sm:text-5xl xl:text-[62px]">
+                we build brands people love,
+              </span>
+              <span class="stepped-sub text-3xl sm:text-5xl xl:text-[54px] text-marigold">
+                and stories they can't stop watching.
+              </span>
+            </h1>
+          </div>
+
+          <div class="lg:col-span-4 space-y-4">
+            <p class="text-sm sm:text-base text-muted leading-relaxed">
+              Strategy, creator ecosystems, high-impact reels, and cinema production—directed under one roof at <strong class="text-frost font-bold">Anvesh Creations</strong>.
+            </p>
+            <div class="flex flex-wrap items-center gap-3">
+              <button
+                onclick="jumpToStage('sec-work', '04 · Screening Room')"
+                data-cursor="Watch 46 Reels!"
+                class="glass-btn px-5 py-3 rounded-full bg-cobalt text-white hover:bg-vermilion text-xs sm:text-sm font-bold"
+              >
+                Watch Our Reels (46) →
+              </button>
+              <button
+                onclick="triggerActionSlate()"
+                data-cursor="Take 1 · Action!"
+                class="glass-btn px-5 py-3 rounded-full bg-marigold text-obsidian text-xs sm:text-sm font-bold"
+              >
+                🎬 Snap Clapperboard!
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- FULL-WIDTH MULTI-CHARACTER INTERACTIVE CARTOON SOUNDSTAGE -->
+        <div class="glass-panel rounded-3xl overflow-hidden select-none">
+          <!-- Stage Status Callout -->
+          <div class="bg-white/5 border-b border-white/15 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-cobalt text-white font-mono text-[11px] font-bold">STAGE 01</span>
+              <span id="hero-scene-callout" class="font-hand text-xl sm:text-2xl text-frost font-bold">
+                “Click any character or glowing prop on set — even the floating script!”
+              </span>
+            </div>
+            <span class="font-mono text-[11px] text-marigold font-bold">Take Counter: <span id="slate-take-num">01</span></span>
+          </div>
+
+          <!-- Wide Interactive SVG Soundstage -->
+          <div class="w-full overflow-hidden bg-gradient-to-b from-black/60 via-slate-950/70 to-black/85">
+            <svg id="hero-stage-svg" viewBox="0 0 1200 400" class="w-full h-auto block" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Overhead Lighting Truss -->
+              <rect x="30" y="12" width="1140" height="10" rx="5" fill="#334155"/>
+              <line x1="150" y1="0" x2="150" y2="12" stroke="#64748B" stroke-width="4"/>
+              <line x1="600" y1="0" x2="600" y2="12" stroke="#64748B" stroke-width="4"/>
+              <line x1="1050" y1="0" x2="1050" y2="12" stroke="#64748B" stroke-width="4"/>
+
+              <!-- Swinging Spotlights + Volumetric Light Cones -->
+              <g class="anim-swing" style="transform-origin: 230px 22px;">
+                <polygon class="light-cone" points="230,54 70,348 390,348" fill="#F59E0B" fill-opacity="0.16"/>
+                <rect x="210" y="22" width="40" height="28" rx="6" fill="#1E293B" stroke="#94A3B8" stroke-width="1.5"/>
+                <ellipse cx="230" cy="52" rx="22" ry="6" fill="#F59E0B"/>
+              </g>
+              <g class="anim-swing-slow" style="transform-origin: 600px 22px;">
+                <polygon class="light-cone" points="600,54 410,348 790,348" fill="#3B82F6" fill-opacity="0.15"/>
+                <rect x="580" y="22" width="40" height="28" rx="6" fill="#1E293B" stroke="#94A3B8" stroke-width="1.5"/>
+                <ellipse cx="600" cy="52" rx="22" ry="6" fill="#60A5FA"/>
+              </g>
+              <g class="anim-swing" style="transform-origin: 960px 22px;">
+                <polygon class="light-cone" points="960,54 790,348 1130,348" fill="#FF4D2D" fill-opacity="0.14"/>
+                <rect x="940" y="22" width="40" height="28" rx="6" fill="#1E293B" stroke="#94A3B8" stroke-width="1.5"/>
+                <ellipse cx="960" cy="52" rx="22" ry="6" fill="#FF4D2D"/>
+              </g>
+
+              <!-- HIDDEN CLICKABLE PROP #1: Floating Script Page -->
+              <g onclick="discoverProp('script')" data-cursor="Secret Prop #1!" class="anim-float cursor-pointer" transform="translate(88, 92)">
+                <rect x="0" y="0" width="52" height="64" rx="8" fill="#0F172A" stroke="#3B82F6" stroke-width="2.2"/>
+                <line x1="10" y1="16" x2="42" y2="16" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="10" y1="28" x2="36" y2="28" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+                <line x1="10" y1="39" x2="38" y2="39" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+                <text x="26" y="56" text-anchor="middle" fill="#FF4D2D" font-family="Caveat" font-size="14" font-weight="700">SCRIPT</text>
+              </g>
+
+              <!-- HIDDEN CLICKABLE PROP #2: Spinning Cinema Reel -->
+              <g onclick="discoverProp('reel')" data-cursor="Secret Prop #2!" class="cursor-pointer" transform="translate(1070, 88)">
+                <g class="anim-spin" style="transform-origin: 28px 28px;">
+                  <circle cx="28" cy="28" r="24" fill="#0F172A" stroke="#F8FAFC" stroke-width="2.5"/>
+                  <circle cx="28" cy="28" r="6" fill="#FF4D2D"/>
+                  <circle cx="28" cy="14" r="4" fill="#F8FAFC"/>
+                  <circle cx="28" cy="42" r="4" fill="#F8FAFC"/>
+                  <circle cx="14" cy="28" r="4" fill="#F8FAFC"/>
+                  <circle cx="42" cy="28" r="4" fill="#F8FAFC"/>
+                </g>
+              </g>
+
+              <!-- HIDDEN CLICKABLE PROP #3: Golden Idea Bulb -->
+              <g onclick="discoverProp('bulb')" data-cursor="Secret Prop #3!" class="anim-bulb cursor-pointer" transform="translate(510, 74)">
+                <circle cx="22" cy="22" r="18" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2"/>
+                <rect x="16" y="38" width="12" height="8" rx="2" fill="#E2E8F0"/>
+                <text x="22" y="27" text-anchor="middle" fill="#06080D" font-size="14" font-weight="800">★</text>
+              </g>
+
+              <!-- Studio Floor & Camera Dolly Track -->
+              <rect x="0" y="344" width="1200" height="56" fill="#0B0F1A"/>
+              <line x1="0" y1="344" x2="1200" y2="344" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+              <line x1="330" y1="358" x2="690" y2="358" stroke="#64748B" stroke-width="4" stroke-linecap="round"/>
+              <line x1="350" y1="358" x2="350" y2="366" stroke="#94A3B8" stroke-width="3"/>
+              <line x1="435" y1="358" x2="435" y2="366" stroke="#94A3B8" stroke-width="3"/>
+              <line x1="520" y1="358" x2="520" y2="366" stroke="#94A3B8" stroke-width="3"/>
+              <line x1="605" y1="358" x2="605" y2="366" stroke="#94A3B8" stroke-width="3"/>
+              <line x1="675" y1="358" x2="675" y2="366" stroke="#94A3B8" stroke-width="3"/>
+
+              <!-- CHARACTER 1: CLAPPY THE DIRECTOR -->
+              <g onclick="tapSetCharacter('clappy')" data-cursor="Tap Clappy (Director)!" class="cursor-pointer" transform="translate(115, 178)">
+                <line x1="25" y1="100" x2="75" y2="166" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+                <line x1="75" y1="100" x2="25" y2="166" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+                <rect x="16" y="96" width="68" height="12" rx="4" fill="#3B82F6"/>
+                <rect x="12" y="54" width="10" height="46" rx="3" fill="#475569"/>
+                <path d="M32 62 C32 48, 72 48, 72 62 L76 96 L28 96 Z" fill="#FF4D2D" stroke="#F8FAFC" stroke-width="1.8"/>
+                <circle cx="52" cy="34" r="19" fill="#FDE68A"/>
+                <ellipse cx="53" cy="16" rx="22" ry="7" transform="rotate(-10 53 16)" fill="#1E293B" stroke="#94A3B8" stroke-width="1.2"/>
+                <circle cx="55" cy="9" r="3.5" fill="#F59E0B"/>
+                <circle cx="46" cy="33" r="4.5" fill="#FFFFFF" stroke="#06080D" stroke-width="1.6"/>
+                <circle class="tracking-pupil" data-cx="46" data-cy="33" data-r="1.8" cx="47" cy="33" r="2" fill="#06080D"/>
+                <circle cx="60" cy="33" r="4.5" fill="#FFFFFF" stroke="#06080D" stroke-width="1.6"/>
+                <circle class="tracking-pupil" data-cx="60" data-cy="33" data-r="1.8" cx="61" cy="33" r="2" fill="#06080D"/>
+                <ellipse cx="54" cy="44" rx="5" ry="4" fill="#06080D"/>
+                <polygon points="72,38 106,24 106,54 72,44" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+                <text x="52" y="186" text-anchor="middle" fill="#F8FAFC" font-family="Space Mono" font-size="11" font-weight="700">DIRECTOR</text>
+              </g>
+
+              <!-- CHARACTER 2: LENSY ON WHEELED CAMERA DOLLY -->
+              <g onclick="tapSetCharacter('lensy')" data-cursor="Tap Lensy (DOP)!" class="anim-dolly cursor-pointer" transform="translate(360, 168)">
+                <rect x="10" y="162" width="135" height="16" rx="8" fill="#334155" stroke="#94A3B8" stroke-width="1.5"/>
+                <circle cx="32" cy="180" r="8" fill="#F59E0B"/>
+                <circle cx="122" cy="180" r="8" fill="#F59E0B"/>
+                <line x1="102" y1="88" x2="102" y2="162" stroke="#94A3B8" stroke-width="6"/>
+                <rect x="76" y="48" width="54" height="36" rx="7" fill="#3B82F6" stroke="#F8FAFC" stroke-width="1.8"/>
+                <g class="anim-spin" style="transform-origin: 90px 35px;">
+                  <circle cx="90" cy="35" r="13" fill="#0F172A" stroke="#F8FAFC" stroke-width="2"/>
+                  <circle cx="90" cy="35" r="3" fill="#F59E0B"/>
+                  <line x1="90" y1="22" x2="90" y2="48" stroke="#F8FAFC" stroke-width="1.5"/>
+                </g>
+                <g class="anim-spin" style="transform-origin: 118px 35px;">
+                  <circle cx="118" cy="35" r="13" fill="#0F172A" stroke="#F8FAFC" stroke-width="2"/>
+                  <circle cx="118" cy="35" r="3" fill="#F59E0B"/>
+                  <line x1="105" y1="35" x2="131" y2="35" stroke="#F8FAFC" stroke-width="1.5"/>
+                </g>
+                <polygon points="130,54 154,44 154,88 130,78" fill="#0F172A" stroke="#F8FAFC" stroke-width="1.5"/>
+                <path d="M24 94 C24 80, 62 80, 62 94 L66 162 L20 162 Z" fill="#10B981" stroke="#F8FAFC" stroke-width="1.8"/>
+                <circle cx="44" cy="62" r="18" fill="#FED7AA"/>
+                <path d="M26 58 C28 43, 60 43, 62 58 Z" fill="#F59E0B"/>
+                <rect x="16" y="55" width="14" height="5" rx="2.5" fill="#F59E0B"/>
+                <circle cx="52" cy="62" r="4.5" fill="#FFFFFF" stroke="#06080D" stroke-width="1.6"/>
+                <circle cx="53.5" cy="62" r="2" fill="#06080D"/>
+                <path d="M44 71 Q51 75 56 70" stroke="#06080D" stroke-width="2" stroke-linecap="round"/>
+                <path d="M58 96 L84 82" stroke="#F8FAFC" stroke-width="5" stroke-linecap="round"/>
+              </g>
+
+              <!-- CHARACTER 3: ANVESH ON SET DIRECTING WITH CLAPPERBOARD -->
+              <g onclick="tapSetCharacter('anvesh')" data-cursor="Tap Anvesh (MD)!" class="cursor-pointer" transform="translate(575, 165)">
+                <path d="M24 94 C24 78, 76 78, 76 94 L82 178 L18 178 Z" fill="#3B82F6" stroke="#F8FAFC" stroke-width="2"/>
+                <path d="M42 84 L50 105 L58 84 Z" fill="#FFFFFF"/>
+                <path d="M33 80 C38 90, 62 90, 67 80" stroke="#F8FAFC" stroke-width="3.2" stroke-linecap="round"/>
+                <rect x="29" y="76" width="9" height="12" rx="4" fill="#FF4D2D"/>
+                <rect x="62" y="76" width="9" height="12" rx="4" fill="#FF4D2D"/>
+                <circle cx="50" cy="54" r="20" fill="#F5C496"/>
+                <path d="M30 48 C30 28, 68 24, 70 46 C62 37, 42 37, 30 48 Z" fill="#0F172A"/>
+                <rect x="34" y="47" width="14" height="10" rx="3" fill="#FFFFFF" stroke="#06080D" stroke-width="2"/>
+                <rect x="52" y="47" width="14" height="10" rx="3" fill="#FFFFFF" stroke="#06080D" stroke-width="2"/>
+                <line x1="48" y1="52" x2="52" y2="52" stroke="#06080D" stroke-width="2"/>
+                <circle class="tracking-pupil" data-cx="41" data-cy="52" data-r="1.9" cx="41" cy="52" r="2.1" fill="#06080D"/>
+                <circle class="tracking-pupil" data-cx="59" data-cy="52" data-r="1.9" cx="59" cy="52" r="2.1" fill="#06080D"/>
+                <path d="M43 64 Q50 70 57 64" stroke="#06080D" stroke-width="2.1" stroke-linecap="round"/>
+                <g transform="translate(76, 86)">
+                  <rect x="0" y="7" width="38" height="26" rx="4" fill="#0F172A" stroke="#F8FAFC" stroke-width="1.5"/>
+                  <line x1="5" y1="16" x2="33" y2="16" stroke="#FFFFFF" stroke-width="1.8"/>
+                  <line x1="5" y1="23" x2="26" y2="23" stroke="#F59E0B" stroke-width="1.8"/>
+                  <g class="anim-clap">
+                    <rect x="0" y="0" width="38" height="7" rx="2" fill="#F59E0B"/>
+                    <path d="M7 0 L12 7 M19 0 L24 7 M30 0 L35 7" stroke="#06080D" stroke-width="2"/>
+                  </g>
+                </g>
+                <text x="50" y="198" text-anchor="middle" fill="#F59E0B" font-family="Space Mono" font-size="11" font-weight="700">ANVESH</text>
+              </g>
+
+              <!-- CHARACTER 4: BOOMY SOUND OPERATOR -->
+              <g onclick="tapSetCharacter('boomy')" data-cursor="Tap Boomy (Sound)!" class="cursor-pointer" transform="translate(750, 168)">
+                <g id="stage-boom-arm" class="anim-boom" style="transform-origin: 35px 75px;">
+                  <line x1="15" y1="88" x2="175" y2="-10" stroke="#94A3B8" stroke-width="4.5" stroke-linecap="round"/>
+                  <rect x="164" y="-22" width="32" height="16" rx="8" transform="rotate(-30 180 -14)" fill="#475569" stroke="#F8FAFC" stroke-width="1.8"/>
+                </g>
+                <path d="M22 92 C22 78, 66 78, 66 92 L70 176 L18 176 Z" fill="#8B5CF6" stroke="#F8FAFC" stroke-width="1.8"/>
+                <circle cx="44" cy="60" r="19" fill="#FDE68A"/>
+                <path d="M24 58 C24 38, 64 38, 64 58" stroke="#F8FAFC" stroke-width="4"/>
+                <rect x="19" y="50" width="8" height="16" rx="4" fill="#FF4D2D"/>
+                <rect x="61" y="50" width="8" height="16" rx="4" fill="#FF4D2D"/>
+                <circle cx="38" cy="59" r="4.5" fill="#FFFFFF" stroke="#06080D" stroke-width="1.6"/>
+                <circle class="tracking-pupil" data-cx="38" data-cy="59" data-r="1.8" cx="39" cy="59" r="2" fill="#06080D"/>
+                <circle cx="51" cy="59" r="4.5" fill="#FFFFFF" stroke="#06080D" stroke-width="1.6"/>
+                <circle class="tracking-pupil" data-cx="51" data-cy="59" data-r="1.8" cx="52" cy="59" r="2" fill="#06080D"/>
+                <path d="M38 69 Q44 74 50 69" stroke="#06080D" stroke-width="2" stroke-linecap="round"/>
+                <text x="44" y="196" text-anchor="middle" fill="#F8FAFC" font-family="Space Mono" font-size="11" font-weight="700">SOUND</text>
+              </g>
+
+              <!-- CHARACTER 5: LEAD ACTOR UNDER SPOTLIGHT -->
+              <g onclick="tapSetCharacter('actor')" data-cursor="Tap Lead Actor!" class="anim-actor cursor-pointer" transform="translate(945, 172)">
+                <path d="M18 166 L66 174 M66 166 L18 174" stroke="#FF4D2D" stroke-width="3.5" stroke-linecap="round"/>
+                <path id="stage-actor-cape" d="M62 88 Q98 92 106 130 L66 126 Z" fill="#FF4D2D" stroke="#F8FAFC" stroke-width="1.5"/>
+                <path d="M22 92 C22 76, 66 76, 66 92 L72 172 L16 172 Z" fill="#F59E0B" stroke="#F8FAFC" stroke-width="1.8"/>
+                <path d="M22 92 L-4 64" stroke="#F8FAFC" stroke-width="5.5" stroke-linecap="round"/>
+                <circle cx="-6" cy="61" r="6" fill="#FED7AA"/>
+                <circle cx="44" cy="58" r="19" fill="#FED7AA"/>
+                <rect x="29" y="51" width="13" height="9" rx="3" fill="#06080D"/>
+                <rect x="46" y="51" width="13" height="9" rx="3" fill="#06080D"/>
+                <line x1="42" y1="55" x2="46" y2="55" stroke="#06080D" stroke-width="2"/>
+                <path d="M36 67 Q44 75 52 67 Z" fill="#FFFFFF"/>
+                <text x="44" y="192" text-anchor="middle" fill="#F8FAFC" font-family="Space Mono" font-size="11" font-weight="700">TALENT</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- DIRECTOR'S LIVE CONTROL DECK -->
+          <div class="bg-white/5 border-t border-white/15 px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button onclick="triggerStageAction('lights')" class="glass-btn px-3.5 py-2 rounded-full bg-white/10 text-frost text-xs font-bold flex items-center gap-1.5">
+                <span>💡</span><span>Lights Flare</span>
+              </button>
+              <button onclick="triggerStageAction('zoom')" class="glass-btn px-3.5 py-2 rounded-full bg-white/10 text-frost text-xs font-bold flex items-center gap-1.5">
+                <span>🎥</span><span>Dolly Zoom</span>
+              </button>
+              <button onclick="triggerStageAction('boom')" class="glass-btn px-3.5 py-2 rounded-full bg-white/10 text-frost text-xs font-bold flex items-center gap-1.5">
+                <span>🎙️</span><span>Boom Drop</span>
+              </button>
+              <button onclick="triggerStageAction('wind')" class="glass-btn px-3.5 py-2 rounded-full bg-white/10 text-frost text-xs font-bold flex items-center gap-1.5">
+                <span>💨</span><span>Wind Machine</span>
+              </button>
+              <button onclick="triggerActionSlate()" class="glass-btn px-4 py-2 rounded-full bg-cobalt text-white text-xs font-bold flex items-center gap-1.5">
+                <span>🎬</span><span>ACTION! (Take)</span>
+              </button>
+              <button onclick="triggerWrapParty()" class="glass-btn px-3.5 py-2 rounded-full bg-vermilion text-white text-xs font-bold flex items-center gap-1.5">
+                <span>🎉</span><span>Wrap Party!</span>
+              </button>
+            </div>
+            <span class="font-mono text-[11px] text-muted">Live Audio + Foley Control Deck</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- THREE DOORS, ONE PLAYFUL ROOF -->
+      <div class="border-t border-white/15 py-16 sm:py-20 bg-black/35">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal-up">
+            <div>
+              <div class="font-hand text-2xl text-marigold -rotate-1 mb-1">hover or tap any studio door to peek inside</div>
+              <h2 class="stepped-heading">
+                <span class="stepped-top text-3xl sm:text-5xl">three doors,</span>
+                <span class="stepped-sub text-3xl sm:text-5xl text-vermilion">one playful roof.</span>
+              </h2>
+            </div>
+            <p class="max-w-sm text-sm text-muted">
+              From strategy and creator engines to full-scale cinema—step through the soundstage that fits your next move.
+            </p>
+          </div>
+
+          <div class="bg-white/10 backdrop-blur-md text-frost rounded-t-3xl px-6 py-3 flex items-center justify-between border border-white/15">
+            <span class="font-mono text-xs tracking-wider text-marigold">STAGE A · STAGE B · STAGE C</span>
+            <span class="font-hand text-xl text-white">ANVESH CREATIONS SOUNDSTAGE ROOF</span>
+            <span class="font-mono text-xs text-muted hidden sm:inline">ALL UNDER ONE ROOF</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 border-x border-b border-white/15 rounded-b-3xl overflow-hidden glass-panel">
+            <!-- Door 01 -->
+            <div
+              onclick="openCapability('branding')"
+              onmouseenter="playDoorCreak()"
+              data-cursor="Enter Brand Stage"
+              class="studio-door-card p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-white/15 cursor-pointer flex flex-col justify-between group"
+            >
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="px-3 py-1 rounded-full bg-cobalt/20 text-cobalt font-mono text-xs font-bold">DOOR 01 · STAGE A</span>
+                  <span class="font-hand text-xl text-cobalt">peek inside →</span>
+                </div>
+                <div class="relative h-52 rounded-2xl bg-black/60 border border-white/20 overflow-hidden mb-5">
+                  <svg viewBox="0 0 320 200" class="w-full h-full" fill="none">
+                    <circle cx="160" cy="100" r="74" fill="#1D4ED8" opacity="0.22"/>
+                    <g class="anim-bulb" transform="translate(60, 32)">
+                      <circle cx="20" cy="20" r="16" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.8"/>
+                      <rect x="14" y="34" width="12" height="8" rx="2" fill="#E2E8F0"/>
+                    </g>
+                    <g transform="translate(120, 48)">
+                      <rect x="14" y="54" width="52" height="52" rx="10" fill="#FF4D2D" stroke="#FFFFFF" stroke-width="2"/>
+                      <text x="40" y="85" text-anchor="middle" fill="#FFFFFF" font-family="Syne" font-weight="800" font-size="13">BRAND</text>
+                      <circle cx="40" cy="30" r="18" fill="#FDE68A"/>
+                      <circle cx="34" cy="28" r="2.2" fill="#06080D"/>
+                      <circle cx="46" cy="28" r="2.2" fill="#06080D"/>
+                      <path d="M34 36 Q40 42 46 36" stroke="#06080D" stroke-width="2" stroke-linecap="round"/>
+                    </g>
+                    <g class="anim-heart" transform="translate(222, 65)"><circle cx="16" cy="16" r="14" fill="#FF4D2D"/><text x="16" y="21" text-anchor="middle" fill="#FFFFFF" font-size="14">♥</text></g>
+                  </svg>
+                  <div class="door-leaf absolute inset-0 bg-gradient-to-br from-cobalt to-blue-900 text-white p-5 flex flex-col justify-between border-r border-white/25">
+                    <div class="flex items-center justify-between">
+                      <span class="font-mono text-xs bg-black/30 px-2.5 py-1 rounded">01</span>
+                      <span class="w-3 h-3 rounded-full bg-marigold"></span>
+                    </div>
+                    <div class="text-center">
+                      <div class="font-display text-2xl font-extrabold">Brand Solutions</div>
+                      <div class="font-hand text-xl text-amber-200">strategy · ugc · reels</div>
+                    </div>
+                    <div class="flex justify-end"><div class="w-3.5 h-3.5 rounded-full bg-marigold"></div></div>
+                  </div>
+                </div>
+                <h3 class="font-display text-2xl font-extrabold text-frost mb-2">Brand Solutions</h3>
+                <p class="text-sm text-muted mb-5">Positioning, relatable UGC, scroll-stopping reels, performance creatives, and commercial ad shoots.</p>
+              </div>
+              <span class="inline-flex items-center gap-2 text-sm font-bold text-cobalt group-hover:translate-x-1 transition-transform">Open Brand Lab →</span>
+            </div>
+
+            <!-- Door 02 -->
+            <div
+              onclick="openCapability('creator')"
+              onmouseenter="playDoorCreak()"
+              data-cursor="Enter Creator Stage"
+              class="studio-door-card p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-white/15 cursor-pointer flex flex-col justify-between group"
+            >
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="px-3 py-1 rounded-full bg-marigold/20 text-marigold font-mono text-xs font-bold">DOOR 02 · STAGE B</span>
+                  <span class="font-hand text-xl text-marigold">peek inside →</span>
+                </div>
+                <div class="relative h-52 rounded-2xl bg-black/60 border border-white/20 overflow-hidden mb-5">
+                  <svg viewBox="0 0 320 200" class="w-full h-full" fill="none">
+                    <circle cx="160" cy="100" r="74" fill="#F59E0B" opacity="0.2"/>
+                    <circle cx="92" cy="84" r="24" stroke="#F59E0B" stroke-width="6" fill="#0F172A"/>
+                    <line x1="92" y1="108" x2="92" y2="178" stroke="#94A3B8" stroke-width="4"/>
+                    <g class="anim-actor" transform="translate(148, 50)">
+                      <path d="M12 68 C12 52, 56 52, 56 68 L62 126 L6 126 Z" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2"/>
+                      <circle cx="34" cy="34" r="19" fill="#FED7AA"/>
+                      <circle cx="28" cy="32" r="2.2" fill="#06080D"/>
+                      <circle cx="40" cy="32" r="2.2" fill="#06080D"/>
+                      <path d="M27 41 Q34 48 41 41" stroke="#06080D" stroke-width="2.2" stroke-linecap="round"/>
+                    </g>
+                    <g class="anim-float" transform="translate(224, 44)">
+                      <rect x="0" y="0" width="60" height="32" rx="16" fill="#10B981"/>
+                      <text x="30" y="21" text-anchor="middle" fill="#FFFFFF" font-family="Space Mono" font-weight="700" font-size="11">▶ LIVE</text>
+                    </g>
+                  </svg>
+                  <div class="door-leaf absolute inset-0 bg-gradient-to-br from-marigold to-amber-700 text-obsidian p-5 flex flex-col justify-between border-r border-white/25">
+                    <div class="flex items-center justify-between">
+                      <span class="font-mono text-xs bg-black/15 px-2.5 py-1 rounded font-bold">02</span>
+                      <span class="w-3 h-3 rounded-full bg-vermilion"></span>
+                    </div>
+                    <div class="text-center">
+                      <div class="font-display text-2xl font-extrabold">Creator Growth</div>
+                      <div class="font-hand text-xl text-obsidian/85">niche · scripts · scale</div>
+                    </div>
+                    <div class="flex justify-end"><div class="w-3.5 h-3.5 rounded-full bg-obsidian"></div></div>
+                  </div>
+                </div>
+                <h3 class="font-display text-2xl font-extrabold text-frost mb-2">Creator Management</h3>
+                <p class="text-sm text-muted mb-5">Personal branding, niche architecture, scripting, studio shoots, editing, and full Instagram &amp; YouTube growth.</p>
+              </div>
+              <span class="inline-flex items-center gap-2 text-sm font-bold text-marigold group-hover:translate-x-1 transition-transform">Open Creator Engine →</span>
+            </div>
+
+            <!-- Door 03 -->
+            <div
+              onclick="openCapability('media')"
+              onmouseenter="playDoorCreak()"
+              data-cursor="Enter Cinema Stage"
+              class="studio-door-card p-6 sm:p-8 cursor-pointer flex flex-col justify-between group"
+            >
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="px-3 py-1 rounded-full bg-vermilion/20 text-vermilion font-mono text-xs font-bold">DOOR 03 · STAGE C</span>
+                  <span class="font-hand text-xl text-vermilion">peek inside →</span>
+                </div>
+                <div class="relative h-52 rounded-2xl bg-black/60 border border-white/20 overflow-hidden mb-5">
+                  <svg viewBox="0 0 320 200" class="w-full h-full" fill="none">
+                    <circle cx="160" cy="100" r="74" fill="#FF4D2D" opacity="0.2"/>
+                    <g class="anim-crane">
+                      <line x1="40" y1="150" x2="185" y2="66" stroke="#94A3B8" stroke-width="5" stroke-linecap="round"/>
+                      <rect x="172" y="50" width="44" height="30" rx="6" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2"/>
+                      <polygon points="216,56 234,48 234,82 216,74" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.5"/>
+                    </g>
+                    <rect x="26" y="146" width="36" height="34" rx="6" fill="#475569"/>
+                    <g class="anim-spin" style="transform-origin: 255px 135px;">
+                      <circle cx="255" cy="135" r="28" fill="#0F172A" stroke="#F8FAFC" stroke-width="3"/>
+                      <circle cx="255" cy="135" r="7" fill="#FF4D2D"/>
+                    </g>
+                  </svg>
+                  <div class="door-leaf absolute inset-0 bg-gradient-to-br from-vermilion to-red-900 text-white p-5 flex flex-col justify-between border-r border-white/25">
+                    <div class="flex items-center justify-between">
+                      <span class="font-mono text-xs bg-black/30 px-2.5 py-1 rounded">03</span>
+                      <span class="w-3 h-3 rounded-full bg-white"></span>
+                    </div>
+                    <div class="text-center">
+                      <div class="font-display text-2xl font-extrabold">Production House</div>
+                      <div class="font-hand text-xl text-amber-100">ads · shows · cinema</div>
+                    </div>
+                    <div class="flex justify-end"><div class="w-3.5 h-3.5 rounded-full bg-marigold"></div></div>
+                  </div>
+                </div>
+                <h3 class="font-display text-2xl font-extrabold text-frost mb-2">Production House</h3>
+                <p class="text-sm text-muted mb-5">Advertisement films, YouTube shows, web series, OTT projects, and seamless pre-to-post cinema execution.</p>
+              </div>
+              <span class="inline-flex items-center gap-2 text-sm font-bold text-vermilion group-hover:translate-x-1 transition-transform">Open Cinema Pipeline →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCROLL-DRIVEN WINDING STUDIO ROAD TRIP (STOP 01 -> STOP 05) -->
+      <div id="winding-road-section" class="border-t border-white/15 py-16 sm:py-20">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal-up">
+            <div>
+              <div class="font-hand text-2xl text-emerald -rotate-1 mb-1">scroll to drive our camera van across all 5 studio stops</div>
+              <h2 class="stepped-heading">
+                <span class="stepped-top text-3xl sm:text-5xl">five stops,</span>
+                <span class="stepped-sub text-3xl sm:text-5xl text-marigold">one creative road trip.</span>
+              </h2>
+            </div>
+            <span class="px-4 py-2 rounded-full bg-white/10 border border-white/20 font-mono text-xs font-bold text-frost">
+              STOP 01 → STOP 05 · LIVE SCROLL VAN
+            </span>
+          </div>
+
+          <div class="glass-panel rounded-3xl p-6 sm:p-8">
+            <svg id="journey-road-svg" viewBox="0 0 1100 460" class="hidden lg:block w-full h-auto" fill="none">
+              <path id="road-base-path" d="M 70 85 C 330 85, 330 230, 560 230 C 780 230, 780 95, 1015 95 C 1065 95, 1065 370, 820 370 C 560 370, 410 370, 125 370" stroke="rgba(255,255,255,0.12)" stroke-width="32" stroke-linecap="round"/>
+              <path id="road-progress-path" d="M 70 85 C 330 85, 330 230, 560 230 C 780 230, 780 95, 1015 95 C 1065 95, 1065 370, 820 370 C 560 370, 410 370, 125 370" stroke="#3B82F6" stroke-width="32" stroke-linecap="round"/>
+              <path d="M 70 85 C 330 85, 330 230, 560 230 C 780 230, 780 95, 1015 95 C 1065 95, 1065 370, 820 370 C 560 370, 410 370, 125 370" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="12 12" stroke-linecap="round"/>
+              <circle cx="95" cy="85" r="13" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2.5"/>
+              <circle cx="560" cy="230" r="13" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2.5"/>
+              <circle cx="1005" cy="98" r="13" fill="#FF4D2D" stroke="#FFFFFF" stroke-width="2.5"/>
+              <circle cx="820" cy="370" r="13" fill="#8B5CF6" stroke="#FFFFFF" stroke-width="2.5"/>
+              <circle cx="145" cy="370" r="15" fill="#10B981" stroke="#FFFFFF" stroke-width="2.5"/>
+              <g id="road-traveller" transform="translate(70, 85)">
+                <rect x="-26" y="-20" width="52" height="28" rx="8" fill="#FF4D2D" stroke="#FFFFFF" stroke-width="2"/>
+                <rect x="6" y="-14" width="14" height="10" rx="3" fill="#DBEAFE"/>
+                <circle cx="-13" cy="10" r="6" fill="#06080D" stroke="#FFFFFF" stroke-width="1.5"/>
+                <circle cx="13" cy="10" r="6" fill="#06080D" stroke="#FFFFFF" stroke-width="1.5"/>
+                <rect x="-12" y="-30" width="20" height="10" rx="3" fill="#F59E0B"/>
+              </g>
+            </svg>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-2 lg:-mt-4 relative z-10">
+              <div onclick="openCapability('strategy')" class="glass-card-hover bg-black/65 rounded-2xl p-4 border border-white/15 cursor-pointer">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-cobalt text-white font-mono text-xs font-bold">01</span>
+                  <span class="text-xl">💡</span>
+                </div>
+                <h3 class="font-display text-base font-extrabold text-frost">Brand Strategy</h3>
+                <p class="text-xs text-muted mt-1">Audience mapping, positioning &amp; sharp creative hooks.</p>
+              </div>
+
+              <div onclick="openCapability('creator')" class="glass-card-hover bg-black/65 rounded-2xl p-4 border border-white/15 cursor-pointer">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-marigold text-obsidian font-mono text-xs font-bold">02</span>
+                  <span class="text-xl">🎙️</span>
+                </div>
+                <h3 class="font-display text-base font-extrabold text-frost">Creator Growth</h3>
+                <p class="text-xs text-muted mt-1">Niche discovery, scripts &amp; channel scaling engines.</p>
+              </div>
+
+              <div onclick="openCapability('branding')" class="glass-card-hover bg-black/65 rounded-2xl p-4 border border-white/15 cursor-pointer">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-vermilion text-white font-mono text-xs font-bold">03</span>
+                  <span class="text-xl">📱</span>
+                </div>
+                <h3 class="font-display text-base font-extrabold text-frost">Content &amp; Reels</h3>
+                <p class="text-xs text-muted mt-1">UGC campaigns, vertical reels &amp; high-retention edits.</p>
+              </div>
+
+              <div onclick="openCapability('media')" class="glass-card-hover bg-black/65 rounded-2xl p-4 border border-white/15 cursor-pointer">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-violet text-white font-mono text-xs font-bold">04</span>
+                  <span class="text-xl">🎬</span>
+                </div>
+                <h3 class="font-display text-base font-extrabold text-frost">Film Production</h3>
+                <p class="text-xs text-muted mt-1">Direction, lighting, cinema sets, DI &amp; sound design.</p>
+              </div>
+
+              <div onclick="jumpToStage('sec-contact', '05 · Call Sheet')" class="glass-card-hover bg-emerald/90 text-white rounded-2xl p-4 border border-white/25 cursor-pointer">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-black text-white font-mono text-xs font-bold">05</span>
+                  <span class="text-xl">🚀</span>
+                </div>
+                <h3 class="font-display text-base font-extrabold">Launch &amp; Scale</h3>
+                <p class="text-xs text-emerald-50 mt-1">Performance distribution, websites &amp; measurable growth.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 02: WHO WE ARE — COMPANY, CORE TEAM (7) & ASSOCIATES (14)   -->
+    <!-- =================================================================== -->
+    <section id="sec-who" class="border-b border-white/15 py-16 sm:py-24 bg-black/30">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal-up">
+          <div>
+            <div class="font-hand text-2xl text-vermilion -rotate-1 mb-1">02 · meet the storytellers behind the camera</div>
+            <h2 class="stepped-heading">
+              <span class="stepped-top text-3xl sm:text-5xl">one studio roof,</span>
+              <span class="stepped-sub text-3xl sm:text-5xl text-marigold">twenty-one creative minds.</span>
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setWhoTab('team')" data-who="team" class="who-tab-btn glass-btn px-4 py-2 rounded-full bg-cobalt text-white text-xs font-bold">Our Core Team (7)</button>
+            <button onclick="setWhoTab('associates')" data-who="associates" class="who-tab-btn glass-btn px-4 py-2 rounded-full bg-white/10 text-frost text-xs font-bold">Associates &amp; Collaborators (14)</button>
+            <button onclick="setWhoTab('company')" data-who="company" class="who-tab-btn glass-btn px-4 py-2 rounded-full bg-white/10 text-frost text-xs font-bold">The Company</button>
+            <button onclick="setWhoTab('experience')" data-who="experience" class="who-tab-btn glass-btn px-4 py-2 rounded-full bg-white/10 text-frost text-xs font-bold">Our Experience</button>
+          </div>
+        </div>
+
+        <!-- TAB 1: OUR CORE TEAM (7 MEMBERS) -->
+        <div id="who-panel-team" class="who-panel">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="core-team-grid"></div>
+        </div>
+
+        <!-- TAB 2: ASSOCIATES & COLLABORATORS (14 MEMBERS) -->
+        <div id="who-panel-associates" class="who-panel hidden">
+          <div class="glass-panel rounded-3xl p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-white/15">
+              <div>
+                <span class="font-mono text-xs font-bold text-marigold uppercase">STUDIO CREDITS WALL · 14 SPECIALISTS &amp; PARTNERS</span>
+                <h3 class="font-display text-2xl font-extrabold text-frost mt-0.5">Associates &amp; Collaborators</h3>
+              </div>
+              <span class="font-hand text-xl text-vermilion">our extended production &amp; growth network</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" id="associates-grid"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: THE COMPANY -->
+        <div id="who-panel-company" class="who-panel hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div class="lg:col-span-7 glass-panel rounded-3xl p-7 sm:p-10 flex flex-col justify-between">
+              <div class="space-y-4">
+                <span class="px-3 py-1 rounded-full bg-cobalt text-white font-mono text-xs font-bold">THE COMPANY</span>
+                <h3 class="font-display text-2xl sm:text-4xl font-extrabold text-frost">
+                  Built at the intersection of cinema craft and internet culture.
+                </h3>
+                <p class="text-sm sm:text-base text-muted leading-relaxed">
+                  Anvesh Creations is a full-spectrum creative studio and production house designed for modern brands, ambitious creators, and entertainment IPs. Instead of separating strategy from production, our writers, directors, editors, cinematographers, and marketers collaborate in one unified room—so every concept lands with purpose and visual polish.
+                </p>
+              </div>
+              <div class="grid grid-cols-3 gap-3 pt-6 mt-6 border-t border-white/15">
+                <div class="p-3 rounded-2xl bg-white/5 border border-white/15">
+                  <div class="font-display text-2xl font-extrabold text-cobalt">01</div>
+                  <div class="text-xs font-bold text-frost mt-1">Strategy First</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-white/5 border border-white/15">
+                  <div class="font-display text-2xl font-extrabold text-vermilion">02</div>
+                  <div class="text-xs font-bold text-frost mt-1">Cinema Craft</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-white/5 border border-white/15">
+                  <div class="font-display text-2xl font-extrabold text-emerald">03</div>
+                  <div class="text-xs font-bold text-frost mt-1">Real Growth</div>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-5 glass-panel bg-cobalt/15 border-cobalt/35 rounded-3xl p-7 sm:p-10 flex flex-col justify-between">
+              <div>
+                <div class="font-hand text-3xl text-marigold -rotate-1 mb-3">our studio manifesto</div>
+                <blockquote class="font-serif italic text-xl sm:text-2xl leading-relaxed text-frost">
+                  “People don’t skip great stories. Whether it’s a 15-second reel or a flagship commercial, craft and clarity always win attention.”
+                </blockquote>
+              </div>
+              <div class="pt-6 mt-6 border-t border-white/15 flex items-center justify-between">
+                <div>
+                  <div class="font-display font-extrabold text-base text-frost">Pogakula Anvesh</div>
+                  <div class="font-mono text-xs text-marigold">Managing Director · Anvesh Creations</div>
+                </div>
+                <span class="text-3xl">🎬</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: OUR EXPERIENCE -->
+        <div id="who-panel-experience" class="who-panel hidden">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="glass-panel rounded-3xl p-6">
+              <div class="font-mono text-xs text-cobalt font-bold mb-2">EXPERIENCE 01</div>
+              <div class="font-display text-4xl font-extrabold text-frost mb-2">46+</div>
+              <h4 class="font-display text-lg font-extrabold text-frost mb-1">Featured Productions</h4>
+              <p class="text-xs sm:text-sm text-muted">Spanning high-velocity Instagram Reels, branded campaigns, and full-length YouTube productions.</p>
+            </div>
+            <div class="glass-panel rounded-3xl p-6">
+              <div class="font-mono text-xs text-vermilion font-bold mb-2">EXPERIENCE 02</div>
+              <div class="font-display text-4xl font-extrabold text-frost mb-2">360°</div>
+              <h4 class="font-display text-lg font-extrabold text-frost mb-1">Pre-to-Post Execution</h4>
+              <p class="text-xs sm:text-sm text-muted">In-house writing, direction, cinematography, DI grading, motion design, and performance distribution.</p>
+            </div>
+            <div class="glass-panel rounded-3xl p-6">
+              <div class="font-mono text-xs text-marigold font-bold mb-2">EXPERIENCE 03</div>
+              <div class="font-display text-4xl font-extrabold text-frost mb-2">21+</div>
+              <h4 class="font-display text-lg font-extrabold text-frost mb-1">Core &amp; Specialist Crew</h4>
+              <p class="text-xs sm:text-sm text-muted">Dedicated core directors, creators, editors, plus an elite network of cinematographers and marketers.</p>
+            </div>
+            <div class="glass-panel bg-cobalt/25 border-cobalt/40 rounded-3xl p-6 flex flex-col justify-between">
+              <div>
+                <div class="font-mono text-xs text-marigold font-bold mb-2">EXPERIENCE 04</div>
+                <div class="font-display text-4xl font-extrabold text-frost mb-2">6</div>
+                <h4 class="font-display text-lg font-extrabold text-frost mb-1">Integrated Verticals</h4>
+                <p class="text-xs sm:text-sm text-frost/85">Branding, Media Production, Strategy, Performance Marketing, Websites, and Creator Growth.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 03: WHAT WE DO — 6 CAPABILITIES + PLAYABLE STUDIO LABS      -->
+    <!-- =================================================================== -->
+    <section id="sec-what" class="border-b border-white/15 py-16 sm:py-24 bg-black/45">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal-up">
+          <div>
+            <div class="font-hand text-2xl text-marigold -rotate-1 mb-1">03 · click any capability to test it live in our studio lab</div>
+            <h2 class="stepped-heading">
+              <span class="stepped-top text-3xl sm:text-5xl">six superpowers,</span>
+              <span class="stepped-sub text-3xl sm:text-5xl text-vermilion">built for real impact.</span>
+            </h2>
+          </div>
+          <span class="font-mono text-xs font-bold text-muted">INTERACTIVE CAPABILITY PLAYGROUND</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch mb-14">
+          <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+            <button onclick="setCapability('branding')" data-cap="branding" class="cap-btn glass-btn text-left p-4 rounded-2xl bg-cobalt/25 border-cobalt text-frost flex items-center gap-3.5">
+              <span class="w-10 h-10 rounded-xl bg-cobalt text-white flex items-center justify-center text-lg shrink-0">🎯</span>
+              <div>
+                <div class="font-display font-extrabold text-sm sm:text-base">01 · Branding &amp; Personal Branding</div>
+                <div class="text-xs text-muted">Identity, voice &amp; standout positioning</div>
+              </div>
+            </button>
+            <button onclick="setCapability('media')" data-cap="media" class="cap-btn glass-btn text-left p-4 rounded-2xl bg-white/5 text-frost flex items-center gap-3.5">
+              <span class="w-10 h-10 rounded-xl bg-vermilion text-white flex items-center justify-center text-lg shrink-0">🎬</span>
+              <div>
+                <div class="font-display font-extrabold text-sm sm:text-base">02 · Media Production</div>
+                <div class="text-xs text-muted">Ad films, shows, cinema &amp; post-production</div>
+              </div>
+            </button>
+            <button onclick="setCapability('strategy')" data-cap="strategy" class="cap-btn glass-btn text-left p-4 rounded-2xl bg-white/5 text-frost flex items-center gap-3.5">
+              <span class="w-10 h-10 rounded-xl bg-marigold text-obsidian flex items-center justify-center text-lg shrink-0">🧭</span>
+              <div>
+                <div class="font-display font-extrabold text-sm sm:text-base">03 · Content Strategy &amp; Management</div>
+                <div class="text-xs text-muted">Calendars, hooks, reels &amp; channel ops</div>
+              </div>
+            </button>
+            <button onclick="setCapability('marketing')" data-cap="marketing" class="cap-btn glass-btn text-left p-4 rounded-2xl bg-white/5 text-frost flex items-center gap-3.5">
+              <span class="w-10 h-10 rounded-xl bg-emerald text-white flex items-center justify-center text-lg shrink-0">📈</span>
+              <div>
+                <div class="font-display font-extrabold text-sm sm:text-base">04 · Digital &amp; Performance Marketing</div>
+                <div class="text-xs text-muted">High-converting ads &amp; influencer scale</div>
+              </div>
+            </button>
+            <button onclick="setCapability('website')" data-cap="website" class="cap-btn glass-btn text-left p-4 rounded-2xl bg-white/5 text-frost flex items-center gap-3.5">
+              <span class="w-10 h-10 rounded-xl bg-violet text-white flex items-center justify-center text-lg shrink-0">💻</span>
+              <div>
+                <div class="font-display font-extrabold text-sm sm:text-base">05 · Website Design &amp; Development</div>
+                <div class="text-xs text-muted">Fast, modern &amp; conversion-ready web</div>
+              </div>
+            </button>
+            <button onclick="setCapability('creator')" data-cap="creator" class="cap-btn glass-btn text-left p-4 rounded-2xl bg-white/5 text-frost flex items-center gap-3.5">
+              <span class="w-10 h-10 rounded-xl bg-white/15 text-marigold flex items-center justify-center text-lg shrink-0">🌟</span>
+              <div>
+                <div class="font-display font-extrabold text-sm sm:text-base">06 · Creator Growth</div>
+                <div class="text-xs text-muted">Niche blueprints, shoots &amp; YouTube growth</div>
+              </div>
+            </button>
+          </div>
+
+          <div class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/15">
+              <span id="cap-badge" class="px-3 py-1 rounded-full bg-cobalt text-white font-mono text-xs font-bold">CAPABILITY 01 · BRANDING</span>
+              <span class="font-hand text-xl text-marigold">live dark-stage lab preview</span>
+            </div>
+
+            <div id="cap-svg-stage" class="my-6 min-h-[210px] flex items-center justify-center bg-black/50 rounded-2xl border border-white/15 p-4"></div>
+
+            <div class="space-y-4">
+              <div>
+                <h3 id="cap-title" class="font-display text-2xl sm:text-3xl font-extrabold text-frost">Branding &amp; Personal Branding</h3>
+                <p id="cap-desc" class="text-sm sm:text-base text-muted mt-1.5"></p>
+              </div>
+              <div id="cap-bullets" class="flex flex-wrap gap-2"></div>
+              <div class="pt-2">
+                <button id="cap-cta-btn" onclick="openEnquiryModal('Brand Project Enquiry')" class="glass-btn px-6 py-2.5 rounded-full bg-vermilion text-white text-xs font-bold hover:bg-cobalt">
+                  Build This With Our Crew →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PLAYABLE MINI-LABS ROW -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+          <div class="xl:col-span-5 glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full bg-vermilion text-white font-mono text-[11px] font-bold">INTERACTIVE LAB A</span>
+                <span class="font-hand text-xl text-marigold">9:16 reel simulator</span>
+              </div>
+              <h3 class="font-display text-2xl font-extrabold text-frost mb-2">Vertical Reel Phone Studio</h3>
+              <p class="text-xs sm:text-sm text-muted mb-4">Tap a reel blueprint to watch how hook, pacing, and CTA work together.</p>
+              <div class="flex flex-wrap gap-2 mb-5">
+                <button onclick="setReelSim('ugc')" class="reel-sim-btn glass-btn px-3 py-1.5 rounded-full bg-cobalt text-white text-xs font-bold">UGC Demo</button>
+                <button onclick="setReelSim('sketch')" class="reel-sim-btn glass-btn px-3 py-1.5 rounded-full bg-white/10 text-frost text-xs font-bold">Comedy Sketch</button>
+                <button onclick="setReelSim('launch')" class="reel-sim-btn glass-btn px-3 py-1.5 rounded-full bg-white/10 text-frost text-xs font-bold">Brand Launch</button>
+              </div>
+            </div>
+
+            <div class="flex justify-center">
+              <div class="w-[265px] rounded-[34px] bg-black p-3 border-2 border-white/25 shadow-2xl">
+                <div id="reel-sim-screen" class="rounded-[24px] bg-[#0F131E] p-4 h-[330px] flex flex-col justify-between relative overflow-hidden"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="xl:col-span-7 flex flex-col gap-6">
+            <div class="glass-panel rounded-3xl p-6 sm:p-7 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-white/15">
+                <span class="px-3 py-1 rounded-full bg-marigold text-obsidian font-mono text-[11px] font-bold">INTERACTIVE LAB B · CREATOR NICHE ENGINE</span>
+                <div class="flex flex-wrap gap-1.5">
+                  <button onclick="setNicheLab('comedy')" class="niche-lab-btn px-2.5 py-1 rounded-full bg-cobalt text-white text-[11px] font-bold">Comedy</button>
+                  <button onclick="setNicheLab('lifestyle')" class="niche-lab-btn px-2.5 py-1 rounded-full bg-white/10 text-frost text-[11px] font-bold">Lifestyle</button>
+                  <button onclick="setNicheLab('food')" class="niche-lab-btn px-2.5 py-1 rounded-full bg-white/10 text-frost text-[11px] font-bold">Food &amp; Travel</button>
+                  <button onclick="setNicheLab('tech')" class="niche-lab-btn px-2.5 py-1 rounded-full bg-white/10 text-frost text-[11px] font-bold">Tech</button>
+                  <button onclick="setNicheLab('edu')" class="niche-lab-btn px-2.5 py-1 rounded-full bg-white/10 text-frost text-[11px] font-bold">Education</button>
+                  <button onclick="setNicheLab('founder')" class="niche-lab-btn px-2.5 py-1 rounded-full bg-white/10 text-frost text-[11px] font-bold">Founder</button>
+                </div>
+              </div>
+              <div id="niche-lab-output" class="flex flex-col sm:flex-row items-center gap-5"></div>
+            </div>
+
+            <div class="glass-panel rounded-3xl p-6 sm:p-7 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-white/15">
+                <span class="px-3 py-1 rounded-full bg-emerald text-white font-mono text-[11px] font-bold">INTERACTIVE LAB C · CINEMA PIPELINE</span>
+                <div class="flex flex-wrap gap-1.5">
+                  <button onclick="setPipelineStage('pre')" class="pipe-btn px-3 py-1 rounded-full bg-cobalt text-white text-[11px] font-bold">01 Pre-Production</button>
+                  <button onclick="setPipelineStage('prod')" class="pipe-btn px-3 py-1 rounded-full bg-white/10 text-frost text-[11px] font-bold">02 Production</button>
+                  <button onclick="setPipelineStage('post')" class="pipe-btn px-3 py-1 rounded-full bg-white/10 text-frost text-[11px] font-bold">03 Post-Production</button>
+                </div>
+              </div>
+              <div id="pipeline-lab-output" class="flex flex-col sm:flex-row items-center gap-5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 04: OUR WORK — ANVESH-HOSTED CINEMA REEL PROJECTOR (46)     -->
+    <!-- =================================================================== -->
+    <section id="sec-work" class="border-b border-white/15 py-16 sm:py-24">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal-up">
+          <div>
+            <div class="font-hand text-2xl text-vermilion -rotate-1 mb-1">04 · anvesh's interactive cinema screening room</div>
+            <h2 class="stepped-heading">
+              <span class="stepped-top text-3xl sm:text-5xl">ideas in motion,</span>
+              <span class="stepped-sub text-3xl sm:text-5xl text-marigold">stories in action.</span>
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="setWorkMode('portfolio')" data-workmode="portfolio" class="work-mode-btn glass-btn px-4 py-2 rounded-full bg-cobalt text-white text-xs font-bold">
+              🎞️ Portfolio Projector (46)
+            </button>
+            <button onclick="setWorkMode('casestudies')" data-workmode="casestudies" class="work-mode-btn glass-btn px-4 py-2 rounded-full bg-white/10 text-frost text-xs font-bold">
+              📊 Studio Case Studies
+            </button>
+          </div>
+        </div>
+
+        <div id="work-panel-portfolio">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div class="flex flex-wrap gap-2">
+              <button onclick="filterProjector('all')" data-pcat="all" class="proj-cat-btn glass-btn px-4 py-2 rounded-full bg-cobalt text-white text-xs font-bold">
+                All Productions (46)
+              </button>
+              <button onclick="filterProjector('instagram')" data-pcat="instagram" class="proj-cat-btn glass-btn px-4 py-2 rounded-full bg-white/10 text-frost text-xs font-bold">
+                Instagram Reels (36)
+              </button>
+              <button onclick="filterProjector('youtube')" data-pcat="youtube" class="proj-cat-btn glass-btn px-4 py-2 rounded-full bg-white/10 text-frost text-xs font-bold">
+                YouTube Productions (10)
+              </button>
+            </div>
+            <div class="font-mono text-xs font-bold text-muted">
+              SLIDE <span id="proj-counter" class="text-marigold">01 / 46</span>
+            </div>
+          </div>
+
+          <!-- ANVESH-HOSTED CINEMA PROJECTOR DECK -->
+          <div class="glass-panel rounded-3xl overflow-hidden mb-10">
+            <div class="h-5 bg-black/50 border-b border-white/15 film-sprockets"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 p-6 sm:p-8 items-center">
+              <div class="lg:col-span-4 flex flex-col items-center text-center bg-black/45 rounded-2xl border border-white/15 p-5">
+                <div id="presenter-bubble" class="speech-bubble bg-white/10 border border-white/20 rounded-2xl px-4 py-2.5 text-xs font-semibold text-frost mb-4 w-full">
+                  <span class="font-hand text-lg text-marigold font-bold block leading-none mb-1">Anvesh · Reel Host</span>
+                  <span id="presenter-quote">Hit Next or click any reel below — I'll slide the next production onto the projector!</span>
+                </div>
+
+                <div
+                  id="anvesh-presenter-actor"
+                  onclick="interactWithAnvesh('presenter')"
+                  data-cursor="Tap Anvesh Host!"
+                  class="cartoon-actor w-40 h-40 sm:w-44 sm:h-44 cursor-pointer"
+                >
+                  <svg viewBox="0 0 180 180" class="w-full h-full overflow-visible" fill="none">
+                    <ellipse cx="86" cy="168" rx="44" ry="8" fill="rgba(59,130,246,0.28)"/>
+                    <rect x="64" y="132" width="14" height="28" rx="6" fill="#1E293B"/>
+                    <rect x="92" y="132" width="14" height="28" rx="6" fill="#1E293B"/>
+                    <rect x="58" y="154" width="24" height="12" rx="6" fill="#FF4D2D" stroke="#FFFFFF" stroke-width="1.5"/>
+                    <rect x="90" y="154" width="24" height="12" rx="6" fill="#FF4D2D" stroke="#FFFFFF" stroke-width="1.5"/>
+                    <path d="M54 96 C54 78, 116 78, 116 96 L120 138 L50 138 Z" fill="#1D4ED8" stroke="#F8FAFC" stroke-width="2"/>
+                    <path d="M74 86 L85 110 L96 86 Z" fill="#FFFFFF"/>
+                    <path d="M62 82 C68 94, 102 94, 108 82" stroke="#F8FAFC" stroke-width="3.5" stroke-linecap="round"/>
+                    <rect x="57" y="77" width="11" height="14" rx="5" fill="#FF4D2D"/>
+                    <rect x="102" y="77" width="11" height="14" rx="5" fill="#FF4D2D"/>
+                    <path d="M114 96 L154 76" stroke="#F8FAFC" stroke-width="6.5" stroke-linecap="round"/>
+                    <circle cx="158" cy="74" r="8" fill="#F5C496"/>
+                    <path d="M56 98 L30 112" stroke="#F8FAFC" stroke-width="6.5" stroke-linecap="round"/>
+                    <rect x="8" y="96" width="28" height="34" rx="5" fill="#0F172A" stroke="#F59E0B" stroke-width="2"/>
+                    <text x="22" y="117" text-anchor="middle" fill="#F59E0B" font-family="Space Mono" font-size="8" font-weight="700">REEL</text>
+                    <circle cx="85" cy="52" r="24" fill="#F5C496"/>
+                    <path d="M60 47 C58 24, 82 16, 98 22 C108 26, 112 36, 109 47 C101 37, 84 34, 60 47 Z" fill="#0F172A"/>
+                    <g class="anim-blink">
+                      <rect x="65" y="44" width="17" height="13" rx="4" fill="#FFFFFF" stroke="#06080D" stroke-width="2"/>
+                      <rect x="88" y="44" width="17" height="13" rx="4" fill="#FFFFFF" stroke="#06080D" stroke-width="2"/>
+                      <line x1="82" y1="50" x2="88" y2="50" stroke="#06080D" stroke-width="2.2"/>
+                      <circle class="tracking-pupil" data-cx="73.5" data-cy="50.5" data-r="2.3" cx="75" cy="50.5" r="2.5" fill="#06080D"/>
+                      <circle class="tracking-pupil" data-cx="96.5" data-cy="50.5" data-r="2.3" cx="98" cy="50.5" r="2.5" fill="#06080D"/>
+                    </g>
+                    <path d="M76 64 Q85 71 94 64" stroke="#06080D" stroke-width="2.4" stroke-linecap="round"/>
+                  </svg>
+                </div>
+
+                <div class="flex items-center gap-2.5 mt-4 w-full">
+                  <button onclick="stepProjector(-1)" class="glass-btn flex-1 py-2.5 rounded-full bg-white/10 text-frost text-xs font-bold">
+                    ← Prev Reel
+                  </button>
+                  <button onclick="stepProjector(1)" class="glass-btn flex-1 py-2.5 rounded-full bg-vermilion text-white text-xs font-bold">
+                    Next Reel →
+                  </button>
+                </div>
+              </div>
+
+              <div class="lg:col-span-8">
+                <div id="projector-active-card" class="rounded-2xl border border-white/15 bg-black/50 p-5 sm:p-7"></div>
+              </div>
+            </div>
+
+            <div class="h-5 bg-black/50 border-t border-white/15 film-sprockets"></div>
+          </div>
+
+          <!-- COMPLETE ARCHIVE GRID -->
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-frost">
+              Complete Studio Filmstrip Archive
+            </h3>
+            <span class="font-hand text-xl text-marigold">click any tile to load onto Anvesh's projector or open directly</span>
+          </div>
+          <div id="portfolio-archive-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+        </div>
+
+        <!-- CASE STUDIES MODE -->
+        <div id="work-panel-casestudies" class="hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="glass-panel rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-cobalt text-white font-mono text-[11px] font-bold">CASE STUDY 01 · BRAND REELS</span>
+                <h3 class="font-display text-2xl font-extrabold text-frost mt-4 mb-2">High-Velocity UGC &amp; Reel Engine</h3>
+                <p class="text-sm text-muted mb-4">
+                  Replacing traditional studio ads with relatable creator-led sketches and crisp 3-second visual hooks tailored for Instagram Reels.
+                </p>
+                <div class="space-y-2 text-xs font-bold text-frost border-t border-white/15 pt-4">
+                  <div>✦ Format: 9:16 Vertical Reels &amp; Creator Ads</div>
+                  <div>✦ Crew: Strategy, Scripting, Creators &amp; Fast Edit</div>
+                  <div>✦ Outcome: Higher watch-through &amp; organic shares</div>
+                </div>
+              </div>
+              <button onclick="setWorkMode('portfolio'); filterProjector('instagram');" class="glass-btn mt-6 w-full py-2.5 rounded-full bg-white/10 text-frost text-xs font-bold">
+                Inspect Instagram Reels (36) →
+              </button>
+            </div>
+
+            <div class="glass-panel rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-vermilion text-white font-mono text-[11px] font-bold">CASE STUDY 02 · YOUTUBE PRODUCTIONS</span>
+                <h3 class="font-display text-2xl font-extrabold text-frost mt-4 mb-2">Original Shows &amp; Long-Form Craft</h3>
+                <p class="text-sm text-muted mb-4">
+                  Multi-camera studio lighting, screenplay structure, custom DI color grading, and narrative pacing designed for long-form retention.
+                </p>
+                <div class="space-y-2 text-xs font-bold text-frost border-t border-white/15 pt-4">
+                  <div>✦ Format: 16:9 Cinema &amp; YouTube Originals</div>
+                  <div>✦ Crew: Directors, DOPs, DI &amp; Sound Engineers</div>
+                  <div>✦ Outcome: Signature visual identity across episodes</div>
+                </div>
+              </div>
+              <button onclick="setWorkMode('portfolio'); filterProjector('youtube');" class="glass-btn mt-6 w-full py-2.5 rounded-full bg-white/10 text-frost text-xs font-bold">
+                Inspect YouTube Films (10) →
+              </button>
+            </div>
+
+            <div class="glass-panel rounded-3xl p-6 sm:p-7 bg-cobalt/20 border-cobalt/40 flex flex-col justify-between">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-marigold text-obsidian font-mono text-[11px] font-bold">CASE STUDY 03 · 360° ECOSYSTEM</span>
+                <h3 class="font-display text-2xl font-extrabold text-frost mt-4 mb-2">Content + Performance + Web</h3>
+                <p class="text-sm text-frost/85 mb-4">
+                  Pairing viral content production with influencer partnerships, targeted performance ads, and conversion-focused web destinations.
+                </p>
+                <div class="space-y-2 text-xs font-bold text-marigold border-t border-white/15 pt-4">
+                  <div>✦ Partners: Inficonnect, TJR &amp; Performance Team</div>
+                  <div>✦ Crew: Full-Stack Brand &amp; Production Unit</div>
+                  <div>✦ Outcome: Seamless journey from view to customer</div>
+                </div>
+              </div>
+              <button onclick="openEnquiryModal('Request Custom Case Study')" class="glass-btn mt-6 w-full py-2.5 rounded-full bg-vermilion text-white text-xs font-bold">
+                Plan Your Campaign →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 05: CONTACT — DIRECTOR'S CALL SHEET & ENQUIRY SLATE         -->
+    <!-- =================================================================== -->
+    <section id="sec-contact" class="py-16 sm:py-24">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Collaborations Marquee -->
+        <div class="overflow-hidden py-4 border-y border-white/15 mb-14 glass-panel rounded-2xl">
+          <div class="marquee-track flex items-center gap-10 font-display text-lg sm:text-2xl font-extrabold text-frost">
+            <span>BRANDING &amp; PERSONAL BRANDING</span><span class="text-vermilion">✦</span>
+            <span>MEDIA PRODUCTION</span><span class="text-cobalt">✦</span>
+            <span>CONTENT STRATEGY</span><span class="text-marigold">✦</span>
+            <span>PERFORMANCE MARKETING</span><span class="text-emerald">✦</span>
+            <span>WEBSITE DEVELOPMENT</span><span class="text-violet">✦</span>
+            <span>CREATOR GROWTH</span><span class="text-vermilion">✦</span>
+            <span>BRANDING &amp; PERSONAL BRANDING</span><span class="text-vermilion">✦</span>
+            <span>MEDIA PRODUCTION</span><span class="text-cobalt">✦</span>
+            <span>CONTENT STRATEGY</span><span class="text-marigold">✦</span>
+            <span>PERFORMANCE MARKETING</span><span class="text-emerald">✦</span>
+            <span>WEBSITE DEVELOPMENT</span><span class="text-violet">✦</span>
+            <span>CREATOR GROWTH</span><span class="text-vermilion">✦</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <div class="lg:col-span-5 glass-panel rounded-3xl p-7 sm:p-9 flex flex-col justify-between">
+            <div>
+              <div class="font-hand text-3xl text-vermilion -rotate-1 mb-1">05 · quiet on set — let's talk!</div>
+              <h2 class="stepped-heading mb-4">
+                <span class="stepped-top text-3xl sm:text-4xl">have an idea?</span>
+                <span class="stepped-sub text-3xl sm:text-4xl text-marigold">let's create together.</span>
+              </h2>
+              <p class="text-sm sm:text-base text-muted mb-6">
+                Whether you're launching a brand campaign, scaling as a creator, or producing a flagship film—drop your call sheet and our crew will roll immediately.
+              </p>
+
+              <div class="space-y-3">
+                <a href="https://wa.me/918522012220" target="_blank" rel="noopener" class="glass-btn flex items-center justify-between p-4 rounded-2xl bg-emerald/90 text-white">
+                  <div>
+                    <div class="font-mono text-[10px] uppercase tracking-wider text-emerald-100">WhatsApp &amp; Direct Call</div>
+                    <div class="font-display text-lg font-extrabold">+91 8522012220</div>
+                  </div>
+                  <span class="text-xl">💬</span>
+                </a>
+
+                <a href="mailto:anveshcreations.connect@gmail.com" class="glass-btn flex items-center justify-between p-4 rounded-2xl bg-white/10 text-frost">
+                  <div class="min-w-0 pr-2">
+                    <div class="font-mono text-[10px] uppercase tracking-wider text-marigold font-bold">Studio Desk Email</div>
+                    <div class="font-display text-sm sm:text-base font-extrabold truncate">anveshcreations.connect@gmail.com</div>
+                  </div>
+                  <span class="text-xl shrink-0">✉️</span>
+                </a>
+
+                <a href="https://instagram.com/anveshcreations_" target="_blank" rel="noopener" class="glass-btn flex items-center justify-between p-4 rounded-2xl bg-white/10 text-frost">
+                  <div>
+                    <div class="font-mono text-[10px] uppercase tracking-wider text-vermilion font-bold">Instagram Studio</div>
+                    <div class="font-display text-base font-extrabold">@anveshcreations_</div>
+                  </div>
+                  <span class="text-xl">📸</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/15 font-mono text-xs text-muted">
+              ANVESH CREATIONS · CONTENT. STRATEGY. PRODUCTION.
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 glass-panel rounded-3xl overflow-hidden">
+            <div class="bg-white/10 border-b border-white/15 px-6 py-4 flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full bg-vermilion"></span>
+                <span class="font-mono text-xs font-bold tracking-wider text-frost">PRODUCTION CALL SHEET · ENQUIRY SLATE</span>
+              </div>
+              <span class="font-mono text-xs text-marigold hidden sm:inline">SCENE: YOUR PROJECT</span>
+            </div>
+
+            <form onsubmit="submitInlineEnquiry(event)" class="p-6 sm:p-8 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-frost mb-1.5">Your Name / Brand *</label>
+                  <input id="in-name" type="text" required placeholder="e.g., Rahul / Studio Brand" class="w-full px-4 py-3 rounded-xl bg-black/55 border border-white/20 focus:border-marigold text-frost text-sm font-medium focus:outline-none"/>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-frost mb-1.5">WhatsApp / Phone / Email *</label>
+                  <input id="in-contact" type="text" required placeholder="+91 98... or you@brand.com" class="w-full px-4 py-3 rounded-xl bg-black/55 border border-white/20 focus:border-marigold text-frost text-sm font-medium focus:outline-none"/>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-frost mb-1.5">What Are We Creating Together?</label>
+                <select id="in-service" class="w-full px-4 py-3 rounded-xl bg-[#0D1019] border border-white/20 focus:border-marigold text-frost text-sm font-medium focus:outline-none">
+                  <option value="Branding & Personal Branding">Branding &amp; Personal Branding</option>
+                  <option value="Media Production (Ad Films / Shows / Reels)">Media Production (Ad Films / Shows / Reels)</option>
+                  <option value="Content Strategy & Management">Content Strategy &amp; Management</option>
+                  <option value="Digital & Performance Marketing">Digital &amp; Performance Marketing</option>
+                  <option value="Website Design & Development">Website Design &amp; Development</option>
+                  <option value="Creator Growth">Creator Growth</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-frost mb-1.5">Brief / Vision *</label>
+                <textarea id="in-brief" rows="4" required placeholder="Tell us your goals, timeline, or favorite reel style..." class="w-full px-4 py-3 rounded-xl bg-black/55 border border-white/20 focus:border-marigold text-frost text-sm font-medium focus:outline-none"></textarea>
+              </div>
+
+              <div id="in-feedback" class="hidden p-3.5 rounded-xl bg-emerald/20 border border-emerald text-emerald text-xs font-bold"></div>
+
+              <div class="flex flex-wrap gap-3 pt-1">
+                <button type="submit" class="glass-btn flex-1 py-3.5 px-6 rounded-full bg-vermilion text-white font-bold text-sm">
+                  🎬 Send Slate via WhatsApp
+                </button>
+                <button type="button" onclick="sendViaEmailInline()" class="glass-btn py-3.5 px-6 rounded-full bg-white/10 text-frost font-bold text-sm">
+                  Send via Email
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- SHARED DARK GLASS FOOTER                                              -->
+  <!-- ===================================================================== -->
+  <footer class="bg-black/85 backdrop-blur-xl text-frost pt-14 pb-28 sm:pb-16 border-t border-white/15">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-white/15">
+        <div class="lg:col-span-5 space-y-3">
+          <div class="font-display text-2xl sm:text-3xl font-extrabold">
+            Anvesh <span class="font-serif italic font-normal text-marigold">Creations</span>
+          </div>
+          <div class="font-mono text-xs tracking-widest text-marigold">CONTENT. STRATEGY. PRODUCTION.</div>
+          <p class="text-sm text-muted max-w-md leading-relaxed">
+            A full-stack creative studio &amp; production house uniting strategy, creators, cinematography, and growth under one roof.
+          </p>
+        </div>
+
+        <div class="lg:col-span-3 space-y-2.5">
+          <div class="font-mono text-xs text-muted uppercase tracking-wider">Soundstages</div>
+          <div class="flex flex-col items-start gap-2 text-sm font-semibold">
+            <button onclick="jumpToStage('sec-home', '01 · Live Soundstage')" class="hover:text-marigold transition-colors">01. Home</button>
+            <button onclick="jumpToStage('sec-who', '02 · Who We Are')" class="hover:text-marigold transition-colors">02. Who We Are</button>
+            <button onclick="jumpToStage('sec-what', '03 · What We Do')" class="hover:text-marigold transition-colors">03. What We Do</button>
+            <button onclick="jumpToStage('sec-work', '04 · Our Work')" class="hover:text-marigold transition-colors">04. Our Work (46)</button>
+            <button onclick="jumpToStage('sec-contact', '05 · Contact')" class="hover:text-marigold transition-colors">05. Contact</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 space-y-2.5">
+          <div class="font-mono text-xs text-muted uppercase tracking-wider">Direct Lines</div>
+          <div class="text-sm space-y-2 text-frost/90">
+            <div>WhatsApp / Phone: <a href="https://wa.me/918522012220" target="_blank" rel="noopener" class="underline hover:text-marigold font-semibold">+91 8522012220</a></div>
+            <div>Email: <a href="mailto:anveshcreations.connect@gmail.com" class="underline hover:text-marigold font-semibold break-all">anveshcreations.connect@gmail.com</a></div>
+            <div>Instagram: <a href="https://instagram.com/anveshcreations_" target="_blank" rel="noopener" class="underline hover:text-marigold font-semibold">@anveshcreations_</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-muted">
+        <span>© Anvesh Creations. All rights reserved.</span>
+        <span class="font-hand text-xl text-marigold">Lights. Camera. Let's Create Something Unforgettable.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- SCREENING ROOM MODAL                                                  -->
+  <!-- ===================================================================== -->
+  <div id="screening-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="glass-panel text-frost rounded-3xl max-w-3xl w-full p-5 sm:p-7 relative max-h-[92vh] overflow-y-auto">
+      <button onclick="closeScreeningModal()" class="glass-btn absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 font-bold text-sm">✕</button>
+      <div class="pr-12 mb-4">
+        <span id="sm-badge" class="px-3 py-1 rounded-full bg-cobalt text-white font-mono text-[11px] font-bold">PRODUCTION</span>
+        <h3 id="sm-title" class="font-display text-xl sm:text-2xl font-extrabold mt-2">Screening Room</h3>
+        <p id="sm-sub" class="text-xs sm:text-sm text-muted mt-0.5"></p>
+      </div>
+
+      <div id="sm-player-wrap" class="rounded-2xl border border-white/15 bg-black overflow-hidden mb-5"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <a
+          id="sm-external-link"
+          href="#"
+          target="_blank"
+          rel="noopener"
+          class="glass-btn px-5 py-2.5 rounded-full bg-vermilion text-white text-xs font-bold inline-flex items-center gap-2"
+        >
+          Open Original Video / Reel ↗
+        </a>
+        <div class="flex items-center gap-2">
+          <button onclick="closeScreeningModal()" class="glass-btn px-4 py-2.5 rounded-full bg-white/10 text-frost text-xs font-bold">Close</button>
+          <button onclick="closeScreeningModal(); openEnquiryModal('Create Something Like This');" class="glass-btn px-4 py-2.5 rounded-full bg-cobalt text-white text-xs font-bold">
+            Create Similar →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- QUICK PROJECT ENQUIRY MODAL                                           -->
+  <!-- ===================================================================== -->
+  <div id="enquiry-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="glass-panel text-frost rounded-3xl max-w-lg w-full p-6 sm:p-8 relative">
+      <button onclick="closeEnquiryModal()" class="glass-btn absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 font-bold text-sm">✕</button>
+      <div class="font-hand text-2xl text-vermilion -rotate-1">let's roll cameras together</div>
+      <h3 id="enquiry-heading" class="font-display text-2xl font-extrabold mb-4 pr-10">Let's Create Together</h3>
+
+      <form onsubmit="submitModalEnquiry(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold mb-1">Your Name *</label>
+          <input id="eq-name" type="text" required placeholder="e.g., Arjun / Brand Team" class="w-full px-4 py-2.5 rounded-xl bg-black/55 border border-white/20 focus:border-marigold text-frost text-sm focus:outline-none"/>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">WhatsApp / Phone or Email *</label>
+          <input id="eq-contact" type="text" required placeholder="+91 ... or name@domain.com" class="w-full px-4 py-2.5 rounded-xl bg-black/55 border border-white/20 focus:border-marigold text-frost text-sm focus:outline-none"/>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Focus Area</label>
+          <select id="eq-vertical" class="w-full px-4 py-2.5 rounded-xl bg-[#0D1019] border border-white/20 focus:border-marigold text-frost text-sm focus:outline-none">
+            <option value="Branding & Personal Branding">Branding &amp; Personal Branding</option>
+            <option value="Media Production">Media Production (Ad Films / Reels / Shows)</option>
+            <option value="Content Strategy & Management">Content Strategy &amp; Management</option>
+            <option value="Digital & Performance Marketing">Digital &amp; Performance Marketing</option>
+            <option value="Website Design & Development">Website Design &amp; Development</option>
+            <option value="Creator Growth">Creator Growth</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Tell us your idea *</label>
+          <textarea id="eq-brief" rows="3" required placeholder="What are we creating together?" class="w-full px-4 py-2.5 rounded-xl bg-black/55 border border-white/20 focus:border-marigold text-frost text-sm focus:outline-none"></textarea>
+        </div>
+        <div id="eq-feedback" class="hidden text-xs font-bold text-emerald bg-emerald/20 border border-emerald p-3 rounded-xl"></div>
+        <div class="flex flex-wrap gap-2.5 pt-2">
+          <button type="submit" class="glass-btn flex-1 py-3 rounded-full bg-vermilion text-white font-bold text-xs">
+            Send via WhatsApp Crew
+          </button>
+          <a href="mailto:anveshcreations.connect@gmail.com" class="glass-btn px-5 py-3 rounded-full bg-white/10 text-frost text-xs font-bold">
+            Direct Email
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- COMPLETE STUDIO ENGINE (100% INTACT & ZERO SYNTAX ERRORS)             -->
+  <!-- ===================================================================== -->
+  <script>
+    /* 1. REAL-TIME FILM PRODUCTION SOUND ENGINE */
+    let audioEnabled = false;
+    let audioCtx = null;
+    let firstClickUnlocked = false;
+    let takeCounter = 1;
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function updateAudioUI() {
+      const icon = document.getElementById('audio-icon');
+      const label = document.getElementById('audio-state-label');
+      if (!icon || !label) return;
+      if (audioEnabled) {
+        icon.textContent = '🔊';
+        label.textContent = 'ON';
+        label.className = 'text-emerald';
+      } else {
+        icon.textContent = '🔇';
+        label.textContent = 'OFF';
+        label.className = 'text-vermilion';
+      }
+    }
+
+    function toggleSoundstageAudio(forceVal) {
+      audioEnabled = typeof forceVal === 'boolean' ? forceVal : !audioEnabled;
+      updateAudioUI();
+      if (audioEnabled) {
+        ensureAudioContext();
+        playSpotlightHum();
+        updateAnveshSpeech('Soundstage audio is LIVE! Every button, reel & character now has real film foley.');
+        checkSoundQuest();
+      } else {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        updateAnveshSpeech('Audio muted — tap the header switch anytime to turn soundstage foley back ON!');
+      }
+    }
+
+    document.addEventListener('pointerdown', () => {
+      if (!firstClickUnlocked) {
+        firstClickUnlocked = true;
+        audioEnabled = true;
+        ensureAudioContext();
+        updateAudioUI();
+      }
+    }, { once: true });
+
+    function playClapperboard() {
+      if (!audioEnabled) return;
+      ensureAudioContext();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const bufferSize = Math.floor(audioCtx.sampleRate * 0.085);
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.16));
+
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(1750, now);
+      filter.Q.setValueAtTime(1.4, now);
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.95, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      noise.start(now);
+
+      const osc = audioCtx.createOscillator();
+      const oscGain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(420, now);
+      osc.frequency.exponentialRampToValueAtTime(120, now + 0.055);
+      oscGain.gain.setValueAtTime(0.5, now);
+      oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+      osc.connect(oscGain);
+      oscGain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.065);
+    }
+
+    function playShutter() {
+      if (!audioEnabled) return;
+      ensureAudioContext();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      [0, 0.055].forEach((offset, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(idx === 0 ? 1100 : 820, now + offset);
+        osc.frequency.exponentialRampToValueAtTime(220, now + offset + 0.03);
+        gain.gain.setValueAtTime(0.16, now + offset);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.035);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + offset);
+        osc.stop(now + offset + 0.04);
+      });
+    }
+
+    function playDollyHum() {
+      if (!audioEnabled) return;
+      ensureAudioContext();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(115, now);
+      osc.frequency.linearRampToValueAtTime(185, now + 0.14);
+      osc.frequency.linearRampToValueAtTime(135, now + 0.28);
+      const lp = audioCtx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(480, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.11, now + 0.06);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+      osc.connect(lp);
+      lp.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.32);
+    }
+
+    function playWindMachine() {
+      if (!audioEnabled) return;
+      ensureAudioContext();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const dur = 0.85;
+      const bufferSize = Math.floor(audioCtx.sampleRate * dur);
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+      const src = audioCtx.createBufferSource();
+      src.buffer = buffer;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(240, now);
+      filter.frequency.exponentialRampToValueAtTime(920, now + 0.35);
+      filter.frequency.exponentialRampToValueAtTime(220, now + dur);
+      filter.Q.setValueAtTime(2.6, now);
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.3, now + 0.2);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      src.start(now);
+    }
+
+    function playSpotlightHum() {
+      if (!audioEnabled) return;
+      ensureAudioContext();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      [220, 330, 440].forEach((f, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f * 0.85, now);
+        osc.frequency.exponentialRampToValueAtTime(f, now + 0.25);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.08 / (idx + 1), now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.58);
+      });
+    }
+
+    function playAchievementChime() {
+      if (!audioEnabled) return;
+      ensureAudioContext();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      [523.25, 659.25, 783.99, 987.77, 1046.5].forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + i * 0.065);
+        gain.gain.setValueAtTime(0.001, now + i * 0.065);
+        gain.gain.linearRampToValueAtTime(0.15, now + i * 0.065 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.065 + 0.42);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + i * 0.065);
+        osc.stop(now + i * 0.065 + 0.45);
+      });
+    }
+
+    function playDoorCreak() {
+      if (!audioEnabled) return;
+      ensureAudioContext();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(280, now);
+      osc.frequency.exponentialRampToValueAtTime(420, now + 0.09);
+      gain.gain.setValueAtTime(0.05, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.12);
+    }
+
+    function speakDirectorLine(text) {
+      if (!audioEnabled || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.rate = 1.06;
+        utter.pitch = 1.0;
+        utter.volume = 0.85;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    /* 2. GAMIFIED QUEST & STUDIO PASS */
+    const studioProgress = {
+      badges: { clapper: false, sound: false, reel: false, exec: false },
+      crewTapped: new Set(),
+      reelsViewed: new Set(),
+      labsUsed: new Set(),
+      propsFound: new Set(),
+    };
+
+    function unlockBadge(key, title, icon) {
+      if (studioProgress.badges[key]) return;
+      studioProgress.badges[key] = true;
+
+      const row = document.getElementById('q-' + key);
+      if (row) {
+        row.classList.add('border-marigold/60', 'bg-marigold/15');
+        const st = row.querySelector('.q-status');
+        if (st) {
+          st.textContent = 'EARNED ✓';
+          st.className = 'q-status font-mono text-[10px] px-2 py-0.5 rounded-full bg-emerald text-white font-bold';
+        }
+      }
+
+      const count = Object.values(studioProgress.badges).filter(Boolean).length;
+      const counterEl = document.getElementById('badge-counter');
+      if (counterEl) counterEl.textContent = `${count}/4`;
+
+      playAchievementChime();
+      spawnBurst(window.innerWidth * 0.5, 110, 22);
+
+      const toast = document.getElementById('badge-toast');
+      const tIcon = document.getElementById('toast-icon');
+      const tTitle = document.getElementById('toast-title');
+      if (toast && tIcon && tTitle) {
+        tIcon.textContent = icon;
+        tTitle.textContent = title;
+        toast.classList.remove('opacity-0', 'translate-y-[-14px]');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-[-14px]');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 3200);
+      }
+    }
+
+    function checkSoundQuest() {
+      if (audioEnabled && studioProgress.crewTapped.size >= 2) unlockBadge('sound', 'Sound Mixer', '🔊');
+    }
+
+    function toggleStudioPass(forceVal) {
+      const panel = document.getElementById('pass-panel');
+      if (!panel) return;
+      const isHidden = panel.classList.contains('hidden');
+      const show = typeof forceVal === 'boolean' ? forceVal : isHidden;
+      panel.classList.toggle('hidden', !show);
+      playShutter();
+    }
+
+    function discoverProp(propKey) {
+      studioProgress.propsFound.add(propKey);
+      const countEl = document.getElementById('prop-count');
+      if (countEl) countEl.textContent = String(studioProgress.propsFound.size);
+      playAchievementChime();
+      spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.35, 18);
+
+      const lines = {
+        script: 'Secret Prop #1 Found! Rohith’s golden screenplay draft — hooks locked!',
+        reel: 'Secret Prop #2 Found! Vintage 35mm cinema reel spinning at 24fps!',
+        bulb: 'Secret Prop #3 Found! The big brand idea bulb — lights up every campaign!',
+      };
+      updateAnveshSpeech(lines[propKey] || 'Hidden studio prop unlocked!');
+      const callout = document.getElementById('hero-scene-callout');
+      if (callout) callout.textContent = `“${lines[propKey]} (${studioProgress.propsFound.size}/3)”`;
+    }
+
+    /* 3. CORE STAGE & CHARACTER CONTROLS */
+    function flashCamera() {
+      const flash = document.getElementById('camera-flash');
+      if (!flash) return;
+      flash.classList.add('flash-now');
+      requestAnimationFrame(() => setTimeout(() => flash.classList.remove('flash-now'), 65));
+    }
+
+    function updateAnveshSpeech(line) {
+      const el = document.getElementById('anvesh-line');
+      const bubble = document.getElementById('anvesh-bubble');
+      if (!el || !bubble) return;
+      bubble.classList.remove('hidden');
+      el.textContent = line;
+      bubble.classList.remove('speech-bubble');
+      void bubble.offsetWidth;
+      bubble.classList.add('speech-bubble');
+    }
+
+    function toggleAnveshBubble() {
+      const bubble = document.getElementById('anvesh-bubble');
+      if (bubble) bubble.classList.toggle('hidden');
+    }
+
+    function triggerActionSlate() {
+      playClapperboard();
+      flashCamera();
+      spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.42, 22);
+
+      const currentTake = takeCounter;
+      speakDirectorLine(`Silence on set! Camera rolling. Action! Take ${currentTake}!`);
+
+      const callout = document.getElementById('hero-scene-callout');
+      if (callout) callout.textContent = `“CLACK! Silence on set... Camera rolling... ACTION! Take ${currentTake}!”`;
+
+      updateAnveshSpeech(`Take ${currentTake} is rolling! Tap any character or explore our 46 reels.`);
+      unlockBadge('clapper', 'Clapperboard Rookie', '🎬');
+
+      takeCounter++;
+      const label = document.getElementById('action-take-label');
+      const slateNum = document.getElementById('slate-take-num');
+      if (label) label.textContent = `ACTION! · T${takeCounter}`;
+      if (slateNum) slateNum.textContent = String(takeCounter).padStart(2, '0');
+    }
+
+    function triggerStageAction(mode) {
+      const svg = document.getElementById('hero-stage-svg');
+      const callout = document.getElementById('hero-scene-callout');
+      if (!svg) return;
+
+      svg.classList.remove('mode-lights', 'mode-zoom', 'mode-boom', 'mode-wind');
+      void svg.offsetWidth;
+
+      if (mode === 'lights') {
+        svg.classList.add('mode-lights');
+        playSpotlightHum();
+        if (callout) callout.textContent = '“Spotlights at 100%! Key light & rim light glowing bright!”';
+        updateAnveshSpeech('Spotlights flared! Look how bright the dark stage glows.');
+      } else if (mode === 'zoom') {
+        svg.classList.add('mode-zoom');
+        playDollyHum();
+        if (callout) callout.textContent = '“Dolly zoom in! Lensy pushes the cinema camera right into the action!”';
+        updateAnveshSpeech('Silky smooth dolly push-in!');
+      } else if (mode === 'boom') {
+        svg.classList.add('mode-boom');
+        playShutter();
+        if (callout) callout.textContent = '“Boom mic dropping in — crystal clear studio audio locked!”';
+        updateAnveshSpeech('Boom mic in position — room tone is spotless.');
+      } else if (mode === 'wind') {
+        svg.classList.add('mode-wind');
+        playWindMachine();
+        if (callout) callout.textContent = '“Wind machine ON! Hero cape blowing at full cinema drama!”';
+        updateAnveshSpeech('Wind machine rolling — pure blockbuster energy!');
+      }
+      unlockBadge('clapper', 'Clapperboard Rookie', '🎬');
+    }
+
+    function triggerWrapParty() {
+      playAchievementChime();
+      flashCamera();
+      spawnBurst(window.innerWidth * 0.25, window.innerHeight * 0.35, 24);
+      spawnBurst(window.innerWidth * 0.75, window.innerHeight * 0.35, 24);
+      speakDirectorLine('That is a wrap! Fantastic shoot, everyone!');
+      const callout = document.getElementById('hero-scene-callout');
+      if (callout) callout.textContent = '“THAT’S A WRAP! Confetti flying across Anvesh Creations!”';
+      updateAnveshSpeech('Wrap party live! Thanks for directing our soundstage — ready to make something real?');
+    }
+
+    function tapSetCharacter(who) {
+      studioProgress.crewTapped.add(who);
+      checkSoundQuest();
+      playShutter();
+
+      const responses = {
+        clappy: { line: 'Director Clappy: “Give me more energy on frame 3! Rolling!”', voice: 'Rolling! Give me more energy!' },
+        lensy: { line: 'DOP Lensy: “Anamorphic lens locked at 24 frames per second!”', voice: 'Camera speed!' },
+        anvesh: { line: 'Anvesh (MD): “Strategy + Storytelling + Execution — that’s our formula!”', voice: 'Roll sound! Speed! Action!' },
+        boomy: { line: 'Sound Guy Boomy: “Audio levels are crisp! Watch out for that boom shadow!”', voice: 'Sound speed!' },
+        actor: { line: 'Lead Talent: “Hit the wind machine — I’m ready for my close-up!”', voice: 'Ready for my close up!' },
+      };
+      const r = responses[who] || responses.anvesh;
+      const callout = document.getElementById('hero-scene-callout');
+      if (callout) callout.textContent = `“${r.line}”`;
+      updateAnveshSpeech(r.line);
+      speakDirectorLine(r.voice);
+    }
+
+    function interactWithAnvesh(where) {
+      studioProgress.crewTapped.add('anvesh');
+      checkSoundQuest();
+      playClapperboard();
+
+      const el = document.getElementById(where === 'presenter' ? 'anvesh-presenter-actor' : 'actor-anvesh-dock');
+      if (el) {
+        el.classList.remove('is-jumping');
+        void el.offsetWidth;
+        el.classList.add('is-jumping');
+      }
+
+      const quips = [
+        'Roll sound! Speed! Action! Have you tried sliding through all 46 reels yet?',
+        'Pro tip: click the 3 hidden props on the Home Soundstage (Script, Bulb & Film Reel)!',
+        'Meet all 7 Core Crew & 14 Collaborators in the Who We Are section!',
+        'Need a viral brand reel, creator engine, or full ad film? Let’s create together!',
+      ];
+      updateAnveshSpeech(quips[Math.floor(Math.random() * quips.length)]);
+      speakDirectorLine('Roll sound! Speed! Action!');
+    }
+
+    function jumpToStage(sectionId, labelText) {
+      playDollyHum();
+      const curtain = document.getElementById('page-curtain');
+      const dest = document.getElementById('curtain-destination');
+      if (dest && labelText) dest.textContent = labelText;
+      if (curtain) curtain.classList.add('is-active');
+
+      setTimeout(() => {
+        const target = document.getElementById(sectionId);
+        if (target) {
+          const y = target.getBoundingClientRect().top + window.scrollY - 76;
+          window.scrollTo({ top: y, behavior: 'instant' });
+        }
+        setTimeout(() => {
+          if (curtain) curtain.classList.remove('is-active');
+        }, 230);
+      }, 340);
+    }
+
+    function toggleMobileDrawer(forceState) {
+      const drawer = document.getElementById('mobile-drawer');
+      if (!drawer) return;
+      const isOpen = !drawer.classList.contains('translate-x-full');
+      const next = typeof forceState === 'boolean' ? forceState : !isOpen;
+      drawer.classList.toggle('translate-x-full', !next);
+    }
+
+    /* 4. CORE TEAM (7) & ASSOCIATES (14) */
+    const coreTeamData = [
+      { name: 'Pogakula Anvesh', role: 'Managing Director', accent: 'bg-cobalt text-white', tag: 'FOUNDER · VISION', bio: 'Leads creative vision, brand partnerships, and end-to-end production direction across every vertical.' },
+      { name: 'Ma Vijay Kumar', role: 'Senior Editor / Director', accent: 'bg-vermilion text-white', tag: 'CUT & DIRECTION', bio: 'Shapes pacing, narrative rhythm, and directorial craft from rough assembly to final master cut.' },
+      { name: 'Rohith Kesharaju', role: 'Writer / Strategist', accent: 'bg-marigold text-obsidian', tag: 'SCRIPTS & HOOKS', bio: 'Architects brand positioning, screenplays, viral reel hooks, and structured content pillars.' },
+      { name: 'Kusuma', role: 'Creator', accent: 'bg-emerald text-white', tag: 'ON-CAMERA TALENT', bio: 'Brings authentic energy, relatable storytelling, and audience-first creator performance on screen.' },
+      { name: 'Chaitanya', role: 'Creator / Director', accent: 'bg-violet text-white', tag: 'CREATOR · DIRECTOR', bio: 'Blends on-screen charisma with sharp directorial execution for sketches, reels, and campaigns.' },
+      { name: 'Shivaram', role: 'Creator / Director', accent: 'bg-cobalt text-white', tag: 'CREATOR · DIRECTOR', bio: 'Crafts high-retention visual concepts and directs expressive creator-led digital stories.' },
+      { name: 'Surendra', role: 'Creator / Editor', accent: 'bg-vermilion text-white', tag: 'CREATOR · EDITING', bio: 'Pairs creator instincts with kinetic post-production cuts, sound effects, and punchy vertical edits.' },
+    ];
+
+    const associatesData = [
+      { name: 'Inficonnect', role: 'Influencer Marketing Company', badge: 'PARTNER' },
+      { name: 'TJR', role: 'Website Design and Management', badge: 'WEB TECH' },
+      { name: 'Sathwik', role: 'Performance Marketer', badge: 'GROWTH' },
+      { name: 'Shoban', role: 'Writer / Director', badge: 'DIRECTION' },
+      { name: 'Sai Somayajulu', role: 'Writer / Director', badge: 'DIRECTION' },
+      { name: 'RajKrish', role: 'Creator / DI', badge: 'COLOR & DI' },
+      { name: 'Dileep', role: 'Creator', badge: 'CREATOR' },
+      { name: 'Hema', role: 'Creator', badge: 'CREATOR' },
+      { name: 'Seshi Kiran', role: 'Cinematographer / Photographer', badge: 'DOP / STILLS' },
+      { name: 'David', role: 'Cinematographer', badge: 'DOP' },
+      { name: 'Mohan', role: 'Production Manager', badge: 'LINE PROD' },
+      { name: 'Lokesh', role: 'Static Graphic Designer', badge: 'DESIGN' },
+      { name: 'Nikhil', role: 'Static Graphic Designer', badge: 'DESIGN' },
+      { name: 'Koushik', role: 'Static and Motion Graphic Designer', badge: 'MOTION GFX' },
+    ];
+
+    function renderWhoWeAre() {
+      const teamGrid = document.getElementById('core-team-grid');
+      if (teamGrid) {
+        teamGrid.innerHTML = coreTeamData
+          .map((m, idx) => {
+            const initials = m.name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+            return `
+            <div
+              onclick="studioProgress.crewTapped.add('team-${idx}'); checkSoundQuest(); playShutter(); updateAnveshSpeech('${m.name} — ${m.role}: ${m.bio.replace(/'/g, "\\'")}');"
+              data-cursor="Meet ${m.name.split(' ')[0]}"
+              class="glass-panel glass-card-hover rounded-3xl p-5 cursor-pointer flex flex-col justify-between group"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <span class="px-2.5 py-1 rounded-full ${m.accent} font-mono text-[10px] font-bold">${m.tag}</span>
+                  <span class="font-mono text-xs text-muted font-bold">0${idx + 1}</span>
+                </div>
+                <div class="w-16 h-16 rounded-2xl ${m.accent} border border-white/25 shadow-lg flex items-center justify-center font-display text-xl font-extrabold mb-4 group-hover:rotate-[-4deg] transition-transform">
+                  ${initials}
+                </div>
+                <h3 class="font-display text-xl font-extrabold text-frost leading-tight">${m.name}</h3>
+                <div class="font-serif italic text-sm text-marigold font-semibold mt-0.5 mb-3">${m.role}</div>
+                <p class="text-xs text-muted leading-relaxed">${m.bio}</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-white/15 flex items-center justify-between font-mono text-[10px] font-bold text-frost">
+                <span>CORE CREW</span>
+                <span class="text-emerald">● ON SET</span>
+              </div>
+            </div>`;
+          })
+          .join('');
+      }
+
+      const assocGrid = document.getElementById('associates-grid');
+      if (assocGrid) {
+        assocGrid.innerHTML = associatesData
+          .map(
+            (a, i) => `
+          <div
+            onclick="playShutter(); updateAnveshSpeech('Studio Associate: ${a.name} — ${a.role}!');"
+            class="bg-white/5 rounded-2xl border border-white/15 p-4 hover:-translate-y-1 hover:border-marigold/50 transition-all cursor-pointer flex flex-col justify-between"
+          >
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2 py-0.5 rounded bg-cobalt/20 border border-cobalt/40 font-mono text-[10px] font-bold text-cobalt">${a.badge}</span>
+              <span class="font-mono text-[10px] text-muted">#${String(i + 1).padStart(2, '0')}</span>
+            </div>
+            <div class="font-display text-base font-extrabold text-frost">${a.name}</div>
+            <div class="text-xs text-muted mt-0.5">${a.role}</div>
+          </div>`
+          )
+          .join('');
+      }
+    }
+
+    function setWhoTab(tab) {
+      playShutter();
+      document.querySelectorAll('.who-panel').forEach((p) => p.classList.add('hidden'));
+      const target = document.getElementById('who-panel-' + tab);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.who-tab-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-who') === tab;
+        btn.classList.toggle('bg-cobalt', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('bg-white/10', !active);
+        btn.classList.toggle('text-frost', !active);
+      });
+    }
+
+    function openWhoTab(tab) {
+      setWhoTab(tab);
+      jumpToStage('sec-who', '02 · Who We Are');
+    }
+
+    /* 5. WHAT WE DO — 6 CAPABILITIES + LABS */
+    const capabilitiesData = {
+      branding: {
+        badge: 'CAPABILITY 01 · BRANDING & PERSONAL BRANDING',
+        title: 'Branding & Personal Branding',
+        desc: 'We craft unmistakable visual identities, founder positioning, and relatable brand voices that turn casual scrollers into loyal believers.',
+        bullets: ['Brand Positioning', 'Visual & Verbal Identity', 'Founder Thought Leadership', 'UGC & Relatable Campaigns'],
+        svg: `<svg viewBox="0 0 360 175" class="w-full max-w-md h-auto" fill="none">
+          <rect x="26" y="24" width="118" height="126" rx="16" fill="#0F172A" stroke="#3B82F6" stroke-width="2.2"/>
+          <circle cx="85" cy="68" r="24" fill="#1E3A8A" stroke="#60A5FA" stroke-width="2"/>
+          <text x="85" y="73" text-anchor="middle" fill="#FFFFFF" font-family="Syne" font-weight="800" font-size="13">VOICE</text>
+          <line x1="48" y1="108" x2="122" y2="108" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round"/>
+          <line x1="48" y1="124" x2="104" y2="124" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
+          <path d="M162 88 L212 88" stroke="#FF4D2D" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="208,80 226,88 208,96" fill="#FF4D2D"/>
+          <g class="anim-bulb" transform="translate(242, 42)">
+            <circle cx="44" cy="44" r="38" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2"/>
+            <text x="44" y="49" text-anchor="middle" fill="#06080D" font-family="Syne" font-weight="800" font-size="13">ICONIC</text>
+          </g>
+        </svg>`,
+      },
+      media: {
+        badge: 'CAPABILITY 02 · MEDIA PRODUCTION',
+        title: 'Media Production & Cinema House',
+        desc: 'End-to-end production for commercial ad films, YouTube originals, short films, web series, podcasts, and high-craft promotional cinema.',
+        bullets: ['Commercial Ad Films', 'YouTube Shows & Podcasts', 'Cinematography & Lighting', 'Editing, DI & Motion Graphics'],
+        svg: `<svg viewBox="0 0 360 175" class="w-full max-w-md h-auto" fill="none">
+          <g class="anim-crane">
+            <line x1="38" y1="142" x2="195" y2="54" stroke="#94A3B8" stroke-width="5" stroke-linecap="round"/>
+            <rect x="180" y="36" width="52" height="34" rx="7" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2"/>
+            <polygon points="232,44 256,34 256,72 232,62" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.5"/>
+          </g>
+          <g class="anim-spin" style="transform-origin: 295px 112px;">
+            <circle cx="295" cy="112" r="30" fill="#1E293B" stroke="#F8FAFC" stroke-width="3"/>
+            <circle cx="295" cy="112" r="8" fill="#FF4D2D"/>
+          </g>
+        </svg>`,
+      },
+      strategy: {
+        badge: 'CAPABILITY 03 · CONTENT STRATEGY & MANAGEMENT',
+        title: 'Content Strategy & Management',
+        desc: 'Structured content calendars, retention-engineered scripts, consistent publishing workflows, and active Instagram & YouTube channel management.',
+        bullets: ['Monthly Content Calendars', '3-Second Hook Scripting', 'Instagram & YouTube Ops', 'Retention & Analytics'],
+        svg: `<svg viewBox="0 0 360 175" class="w-full max-w-md h-auto" fill="none">
+          <rect x="44" y="24" width="272" height="128" rx="18" fill="#0F172A" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>
+          <rect x="64" y="48" width="68" height="36" rx="8" fill="#3B82F6"/><text x="98" y="70" text-anchor="middle" fill="#FFF" font-family="Space Mono" font-size="10" font-weight="700">HOOK</text>
+          <rect x="146" y="48" width="68" height="36" rx="8" fill="#F59E0B"/><text x="180" y="70" text-anchor="middle" fill="#06080D" font-family="Space Mono" font-size="10" font-weight="700">STORY</text>
+          <rect x="228" y="48" width="68" height="36" rx="8" fill="#10B981"/><text x="262" y="70" text-anchor="middle" fill="#FFF" font-family="Space Mono" font-size="10" font-weight="700">SCALE</text>
+          <path d="M68 124 Q145 92 288 108" stroke="#FF4D2D" stroke-width="4" stroke-linecap="round"/>
+        </svg>`,
+      },
+      marketing: {
+        badge: 'CAPABILITY 04 · DIGITAL & PERFORMANCE MARKETING',
+        title: 'Digital & Performance Marketing',
+        desc: 'Creative-led paid campaigns paired with influencer amplification through our specialist partners to turn attention into measurable revenue.',
+        bullets: ['Meta & YouTube Ad Creatives', 'Influencer Campaigns (Inficonnect)', 'Conversion Funnels', 'ROAS Optimization'],
+        svg: `<svg viewBox="0 0 360 175" class="w-full max-w-md h-auto" fill="none">
+          <rect x="52" y="102" width="44" height="46" rx="8" fill="#3B82F6" stroke="#FFFFFF" stroke-width="1.5"/>
+          <rect x="116" y="78" width="44" height="70" rx="8" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.5"/>
+          <rect x="180" y="52" width="44" height="96" rx="8" fill="#FF4D2D" stroke="#FFFFFF" stroke-width="1.5"/>
+          <rect x="244" y="24" width="44" height="124" rx="8" fill="#10B981" stroke="#FFFFFF" stroke-width="1.5"/>
+          <text x="266" y="18" text-anchor="middle" fill="#10B981" font-family="Space Mono" font-size="11" font-weight="700">ROAS ↑</text>
+        </svg>`,
+      },
+      website: {
+        badge: 'CAPABILITY 05 · WEBSITE DESIGN & DEVELOPMENT',
+        title: 'Website Design & Development',
+        desc: 'Modern, responsive, high-speed websites built in collaboration with our web engineering partners so your digital storefront converts effortlessly.',
+        bullets: ['Interactive Brand Websites', 'Landing Pages & Funnels', 'Ongoing Management (TJR)', 'Mobile-First Speed & SEO'],
+        svg: `<svg viewBox="0 0 360 175" class="w-full max-w-md h-auto" fill="none">
+          <rect x="44" y="22" width="272" height="132" rx="16" fill="#0F172A" stroke="#8B5CF6" stroke-width="2.2"/>
+          <rect x="44" y="22" width="272" height="28" rx="12" fill="#1E293B"/>
+          <circle cx="64" cy="36" r="4.5" fill="#FF4D2D"/><circle cx="78" cy="36" r="4.5" fill="#F59E0B"/><circle cx="92" cy="36" r="4.5" fill="#10B981"/>
+          <rect x="64" y="66" width="110" height="68" rx="10" fill="#1E3A8A"/>
+          <rect x="188" y="66" width="108" height="28" rx="8" fill="#8B5CF6"/>
+          <rect x="188" y="106" width="108" height="28" rx="8" fill="#1E293B" stroke="#F59E0B" stroke-width="1.5"/>
+        </svg>`,
+      },
+      creator: {
+        badge: 'CAPABILITY 06 · CREATOR GROWTH',
+        title: 'Creator Growth & Management',
+        desc: 'You bring the spark—we build the entire production, scripting, thumbnail, editing, and monetization engine around your unique personality.',
+        bullets: ['Niche Architecture', 'Shoot Direction & Scripts', 'Thumbnails & High-Retention Edits', 'Brand Deal Packaging'],
+        svg: `<svg viewBox="0 0 360 175" class="w-full max-w-md h-auto" fill="none">
+          <circle cx="102" cy="84" r="30" stroke="#F59E0B" stroke-width="7" fill="#0F172A"/>
+          <g class="anim-actor" transform="translate(152, 34)">
+            <rect x="8" y="56" width="52" height="56" rx="12" fill="#3B82F6" stroke="#FFFFFF" stroke-width="1.8"/>
+            <circle cx="34" cy="30" r="19" fill="#FDE68A"/>
+            <path d="M26 35 Q34 42 42 35" stroke="#06080D" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+          <g class="anim-float" transform="translate(236, 42)">
+            <rect x="0" y="0" width="82" height="34" rx="17" fill="#10B981"/>
+            <text x="41" y="21" text-anchor="middle" fill="#FFFFFF" font-family="Space Mono" font-weight="700" font-size="10">GROWTH ↑</text>
+          </g>
+        </svg>`,
+      },
+    };
+
+    function setCapability(key) {
+      const c = capabilitiesData[key] || capabilitiesData.branding;
+      playShutter();
+      document.getElementById('cap-badge').textContent = c.badge;
+      document.getElementById('cap-title').textContent = c.title;
+      document.getElementById('cap-desc').textContent = c.desc;
+      document.getElementById('cap-svg-stage').innerHTML = c.svg;
+      document.getElementById('cap-bullets').innerHTML = c.bullets
+        .map((b) => `<span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-bold text-frost">✦ ${b}</span>`)
+        .join('');
+      document.getElementById('cap-cta-btn').onclick = () => openEnquiryModal(`Enquiry — ${c.title}`);
+
+      document.querySelectorAll('.cap-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-cap') === key;
+        btn.classList.toggle('bg-cobalt/25', active);
+        btn.classList.toggle('border-cobalt', active);
+        btn.classList.toggle('bg-white/5', !active);
+      });
+    }
+
+    function openCapability(key) {
+      setCapability(key);
+      jumpToStage('sec-what', '03 · What We Do');
+    }
+
+    const reelSimData = {
+      ugc: { tag: 'UGC PRODUCT DEMO', hook: '“Wait — why didn’t anyone tell me about this sooner?”', beat: 'Handheld 3s hook → honest product test → crisp call-to-action.', cta: 'Shop the Story →', color: 'bg-cobalt' },
+      sketch: { tag: 'RELATABLE COMEDY SKETCH', hook: '“POV: Explaining your startup to your relatives...”', beat: 'Two-character timing → punchline reveal → brand integration.', cta: 'Watch Full Episode →', color: 'bg-vermilion' },
+      launch: { tag: 'BRAND LAUNCH TEASER', hook: '“Something bold just landed on Soundstage 01.”', beat: 'Macro lighting sweeps → rhythmic sound drops → bold logo lockup.', cta: 'Explore Collection →', color: 'bg-emerald' },
+    };
+
+    function setReelSim(key) {
+      const r = reelSimData[key] || reelSimData.ugc;
+      playShutter();
+      studioProgress.labsUsed.add('reelSim');
+      checkExecQuest();
+
+      document.querySelectorAll('.reel-sim-btn').forEach((b) => {
+        const match = b.getAttribute('onclick').includes(`'${key}'`);
+        b.classList.toggle('bg-cobalt', match);
+        b.classList.toggle('text-white', match);
+        b.classList.toggle('bg-white/10', !match);
+        b.classList.toggle('text-frost', !match);
+      });
+
+      document.getElementById('reel-sim-screen').innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="px-2.5 py-0.5 rounded-full ${r.color} text-white font-mono text-[9px] font-bold">${r.tag}</span>
+          <span class="font-mono text-[9px] text-marigold font-bold">9:16 LIVE</span>
+        </div>
+        <div class="my-auto text-center space-y-2.5 px-1 anim-card-in">
+          <div class="text-5xl anim-actor">🎬</div>
+          <div class="font-display text-base font-extrabold text-frost leading-snug">${r.hook}</div>
+          <p class="text-[11px] text-muted leading-relaxed">${r.beat}</p>
+        </div>
+        <div class="w-full py-2.5 rounded-full ${r.color} text-white text-center font-bold text-xs">${r.cta}</div>
+      `;
+    }
+
+    const nicheLabData = {
+      comedy: { emoji: '🎭', title: 'Comedy & Entertainment', desc: 'Recurring characters, rapid 3-second visual hooks, punchy sketch writing, and multi-cam comedic editing.' },
+      lifestyle: { emoji: '✨', title: 'Lifestyle & Vlogging', desc: 'Signature color palette, day-in-the-life narrative pacing, cinematic B-roll, and authentic personal positioning.' },
+      food: { emoji: '🍜', title: 'Food & Travel', desc: 'Crisp ASMR sound design, macro culinary lighting, episodic city reels, and hospitality brand tie-ins.' },
+      tech: { emoji: '⚡', title: 'Technology & Reviews', desc: 'Clean studio desk lighting, sharp explainers, animated motion callouts, and high-retention YouTube teardowns.' },
+      edu: { emoji: '🧠', title: 'Education & Explainers', desc: 'Structured visual frameworks, dynamic graphics, bingeable series pillars, and trusted authority building.' },
+      founder: { emoji: '🎙️', title: 'Founder Personal Brand', desc: 'Podcast clips, sharp executive opinions, thought-leadership reels, and inbound lead-generating content.' },
+    };
+
+    function setNicheLab(key) {
+      const n = nicheLabData[key] || nicheLabData.comedy;
+      playShutter();
+      studioProgress.labsUsed.add('nicheLab');
+      checkExecQuest();
+
+      document.querySelectorAll('.niche-lab-btn').forEach((b) => {
+        const match = b.getAttribute('onclick').includes(`'${key}'`);
+        b.classList.toggle('bg-cobalt', match);
+        b.classList.toggle('text-white', match);
+        b.classList.toggle('bg-white/10', !match);
+        b.classList.toggle('text-frost', !match);
+      });
+
+      document.getElementById('niche-lab-output').innerHTML = `
+        <div class="w-20 h-20 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-4xl shrink-0">${n.emoji}</div>
+        <div>
+          <h4 class="font-display text-xl font-extrabold text-frost">${n.title} Blueprint</h4>
+          <p class="text-xs sm:text-sm text-muted mt-1">${n.desc}</p>
+        </div>
+      `;
+    }
+
+    const pipeData = {
+      pre: { emoji: '📝', title: '01 · Pre-Production — Blueprint & Casting', desc: 'Concept ideation, screenplay & dialogue writing, casting, location recce, storyboarding, and call-sheet scheduling.' },
+      prod: { emoji: '🎥', title: '02 · Production — Lights, Camera, Action', desc: 'Direction, cinema-grade cinematography, studio lighting rigs, art direction, live sound mixing, and on-set execution.' },
+      post: { emoji: '✂️', title: '03 · Post-Production — Edit, DI & Final Cut', desc: 'Narrative editing, DI color grading, sound design, background score, motion graphics, and multi-platform mastering.' },
+    };
+
+    function setPipelineStage(key) {
+      const p = pipeData[key] || pipeData.pre;
+      playDollyHum();
+      studioProgress.labsUsed.add('pipeline');
+      checkExecQuest();
+
+      document.querySelectorAll('.pipe-btn').forEach((b) => {
+        const match = b.getAttribute('onclick').includes(`'${key}'`);
+        b.classList.toggle('bg-cobalt', match);
+        b.classList.toggle('text-white', match);
+        b.classList.toggle('bg-white/10', !match);
+        b.classList.toggle('text-frost', !match);
+      });
+
+      document.getElementById('pipeline-lab-output').innerHTML = `
+        <div class="w-20 h-20 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-4xl shrink-0">${p.emoji}</div>
+        <div>
+          <h4 class="font-display text-xl font-extrabold text-frost">${p.title}</h4>
+          <p class="text-xs sm:text-sm text-muted mt-1">${p.desc}</p>
+        </div>
+      `;
+    }
+
+    function checkExecQuest() {
+      if (studioProgress.labsUsed.size >= 2) unlockBadge('exec', 'Executive Producer', '🏆');
+    }
+
+    /* 6. PORTFOLIO DATABASE (36 INSTAGRAM REELS + 10 YOUTUBE FILMS = 46) */
+    const rawInstagramUrls = [
+      'https://www.instagram.com/reel/Da-f49vynlF/?utm_source=ig_web_copy_link&knvt=MzRIODBINWFIZA==&avpt=MzRIODBINWFIZA==',
+      'https://www.instagram.com/reel/DbDhL3ohKz4/?utm_source=ig_web_copy_link&dmpr=MzRIODBINWFIZA==&avpt=MzRIODBINWFIZA=',
+      'https://www.instagram.com/reel/De4B1Zuh2Bq/?utm_source=ig_web_copy_link&jplx=MzRIODBiNWFIZA==&avpt=MzRIODBiNWFIZA==',
+      'https://www.instagram.com/reel/DbxLr2GTpRe/?utm_source=ig_web_copy_link&knvt=MzRIODBINWFIZA==&avpt=MzRIODBINWFIZA==',
+      'https://www.instagram.com/reel/DZhn5vrSel-/?utm_source=ig_web_copy_link&avpt=MzRIODBINWFIZA==',
+      'https://www.instagram.com/reel/DZcxBhrpowq/?utm_source=ig_web_copy_link&avpt=MzRIODBINWFIZA==',
+      'https://www.instagram.com/reel/DbaBxn6zdR0/?utm_source=ig_web_copy_link&cnvx=MzRIODBINWFIZA==&avpt=MzRIODBINWFIZA=',
+      'https://www.instagram.com/reel/DcAqHvAIDU/?utm_source=ig_web_copy_link&lqvp=MzRIODBINWFIZA==&avpt=MzRIODBINWFIZA==',
+      'https://www.instagram.com/reel/DaVYKmeTk1D/?utm_source=ig_web_copy_link&hvrq=MzRIODBINWFIZA==&avpt=MzRIODBINWFIZA==',
+      'https://www.instagram.com/reel/DZpfBXIMJR7/?utm_source=ig_web_copy_link&cnvx=MzRIODBINWFIZA==&avpt=MzRIODBINWFIZA=',
+      'https://www.instagram.com/reel/DcBI24Aj4bj/?utm_source=ig_web_copy_link&dmpr=MzRIODBINWFIZA==&avpt=MzRIODBINWFIZA=',
+      'https://www.instagram.com/reel/DcVWFCD6bG/?utm_source=ig_web_copy_link&lqvp=MzRIODBINWFIZA==&avpt=MzRIODBINWFIZA==',
+      'https://www.instagram.com/reel/Dcf4ubPjtNs/?utm_source=ig_web_copy_link&bqrl=MzRIODBINWFIZA==&avpt=MzRIODBINWFIZA==',
+      'https://www.instagram.com/reel/DdvJPDSkjLB/?utm_source=ig_web_copy_link&hvrq=MzRIODBINWFIZA==&avpt=MzRIODBINWFIZA==',
+      'https://www.instagram.com/reel/DfR9onQjerX/?utm_source=ig_web_copy_link&evlk=MzRIODBINWFIZA==&avpt=MzRIODBINWFIZA==',
+      'https://www.instagram.com/reel/DgRgLsKg5aH/?utm_source=ig_web_copy_link&jplx=MzRIODBiNWFIZA==&avpt=MzRIODBiNWFIZA==',
+      'https://www.instagram.com/reel/DT3HgFwE4ee/?utm_source=ig_web_copy_link&evlk=MzRIODBINWFIZA==&avpt=MzRIODBINWFIZA==',
+      'https://www.instagram.com/reel/DlyWjeCvij4/?utm_source=ig_web_copy_link&cnvx=MzRIODBINWFIZA==&avpt=MzRIODBINWFIZA=',
+      'https://www.instagram.com/reel/DRjzbRlkrmC/?utm_source=ig_web_copy_link&hvrq=MzRIODBINWFIZA==&avpt=MzRIODBINWFIZA==',
+      'https://www.instagram.com/reel/DOIAf2ESNC/?utm_source=ig_web_copy_link&lqvp=MzRIODBINWFIZA==&avpt=MzRIODBINWFIZA==',
+      'https://www.instagram.com/reel/DSe0dvnkyuU/?utm_source=ig_web_copy_link&lqvp=MzRIODBINWFIZA==&avpt=MzRIODBINWFIZA==',
+      'https://www.instagram.com/reel/DT29lanEugc/?utm_source=ig_web_copy_link&bqrl=MzRIODBINWFIZA==&avpt=MzRIODBINWFIZA==',
+      'https://www.instagram.com/reel/DUIv6gHkxfJ/?utm_source=ig_web_copy_link&bqrl=MzRIODBINWFIZA==&avpt=MzRIODBINWFIZA==',
+      'https://www.instagram.com/reel/DUakeyKEy7o/?utm_source=ig_web_copy_link&lqvp=MzRIODBINWFIZA==&avpt=MzRIODBINWFIZA==',
+      'https://www.instagram.com/reel/DUqDsbkktc4/?utm_source=ig_web_copy_link&jplx=MzRIODBINWFIZA==&avpt=MzRIODBINWFIZA==',
+      'https://www.instagram.com/reel/DUr5ht2jKYu/?utm_source=ig_web_copy_link&avpt=MzRIODBINWFIZA==',
+      'https://www.instagram.com/reel/DIJE618s3x8/?utm_source=ig_web_copy_link&bqrl=MzRIODBINWFIZA==&avpt=MzRIODBINWFIZA==',
+      'https://www.instagram.com/reel/DH0L8MAIGCA/?utm_source=ig_web_copy_link&hvrq=MzRIODBINWFIZA==&avpt=MzRIODBINWFIZA==',
+      'https://www.instagram.com/reel/DYciTevt8U5/?utm_source=ig_web_copy_link&bqrl=MzRIODBINWFIZA==&avpt=MzRIODBINWFIZA==',
+      'https://www.instagram.com/reel/DX4QYutBjC/?utm_source=ig_web_copy_link&bqrl=MzRIODBINWFIZA==&avpt=MzRIODBINWFIZA==',
+      'https://www.instagram.com/reel/DVvy3OxDfPZ/?utm_source=ig_web_copy_link&cnvx=MzRIODBINWFIZA==&avpt=MzRIODBINWFIZA=',
+      'https://www.instagram.com/reel/DSh7VyJDYaw/?utm_source=ig_web_copy_link&knvt=MzRIODBINWFIZA==&avpt=MzRIODBINWFIZA==',
+      'https://www.instagram.com/reel/DOoGrL4jeCE/?utm_source=ig_web_copy_link&fqnt=MzRIODBINWFIZA==&avpt=MzRIODBINWFIZA==',
+      'https://www.instagram.com/reel/DPQ5tjzDe2Q/?utm_source=ig_web_copy_link&bqrl=MzRIODBINWFIZA==&avpt=MzRIODBINWFIZA==',
+      'https://www.instagram.com/reel/Db5eXlny2MM/?utm_source=ig_web_copy_link&avpt=MzRIODBINWFIZA==',
+      'https://www.instagram.com/reel/DbqPw-VBuH-/?utm_source=ig_web_copy_link&jplx=MzRIODBINWFIZA==&avpt=MzRIODBINWFIZA==',
+    ];
+
+    const rawYoutubeUrls = [
+      'https://youtu.be/uLw-GFzDNIc?si=LiWFOe1-jNhmNLdh',
+      'https://youtu.be/33Ddj4JZsHY?si=6WpCs3q9IkWsSjna',
+      'https://youtu.be/MaOZa3-4wtA?si=QjTbUraV8qxvAMVJ',
+      'https://youtu.be/crEquD2kqyM?si=sU5Nh9q1X3q8102x',
+      'https://youtu.be/MJ-sUxT84_1?si=5xRz5z6TMoEDG05Y',
+      'https://youtu.be/eTM0uTlhag0?si=1Cehh-xirNi7rHnu',
+      'https://youtu.be/IPP-r8HWEGo?si=emMLYYV80Lx22E64',
+      'https://youtu.be/nuUHW8JwNI4?si=7NwvgjYS5HXuHecH',
+      'https://youtu.be/qPkZjZZpYs?si=1GvO12Az7cCILpeQ',
+      'https://youtu.be/b7y9qlq5dR8?si=G9PZVFt7L2X4R6rA',
+    ];
+
+    const reelPalette = ['from-cobalt to-blue-950', 'from-vermilion to-red-950', 'from-violet to-purple-950', 'from-emerald to-teal-950', 'from-amber-600 to-stone-900', 'from-sky-600 to-slate-900'];
+    const reelNotes = [
+      'Watch that opening 2-second hook — stops thumbs instantly!',
+      'Check out the crisp edit rhythm and sound design on this take!',
+      'Pure relatable storytelling crafted for organic shares!',
+      'Shot, lit, and graded by the Anvesh Creations crew!',
+      'Take 2 — notice how clean the camera movement feels here!',
+      'Audience-first pacing designed to keep viewers watching till the end!',
+    ];
+
+    const portfolioDB = [
+      ...rawInstagramUrls.map((url, idx) => {
+        const match = url.match(/\/reel\/([^/?]+)/);
+        const code = match ? match[1] : `IG-${idx + 1}`;
+        return {
+          id: `ig-${idx + 1}`,
+          num: idx + 1,
+          type: 'instagram',
+          code,
+          url,
+          embedUrl: `https://www.instagram.com/reel/${code}/embed/`,
+          title: `Instagram Reel #${String(idx + 1).padStart(2, '0')}`,
+          subtitle: `Vertical 9:16 Production · Code ${code}`,
+          badge: 'INSTAGRAM REEL',
+          gradient: reelPalette[idx % reelPalette.length],
+          anveshNote: reelNotes[idx % reelNotes.length],
+        };
+      }),
+      ...rawYoutubeUrls.map((url, idx) => {
+        const match = url.match(/youtu\.be\/([^?&]+)/);
+        const vid = match ? match[1] : '';
+        return {
+          id: `yt-${idx + 1}`,
+          num: rawInstagramUrls.length + idx + 1,
+          type: 'youtube',
+          code: vid,
+          url,
+          thumbUrl: `https://img.youtube.com/vi/${vid}/hqdefault.jpg`,
+          embedUrl: `https://www.youtube.com/embed/${vid}?autoplay=1&rel=0`,
+          title: `YouTube Production #${String(idx + 1).padStart(2, '0')}`,
+          subtitle: `Widescreen 16:9 Cinema · ID ${vid}`,
+          badge: 'YOUTUBE FILM',
+          gradient: 'from-vermilion to-red-950',
+          anveshNote: `Roll the big projector! This YouTube production (${vid}) is ready for full widescreen screening.`,
+        };
+      }),
+    ];
+
+    let filteredPortfolio = [...portfolioDB];
+    let currentSlideIdx = 0;
+
+    function filterProjector(cat) {
+      filteredPortfolio = cat === 'all' ? [...portfolioDB] : portfolioDB.filter((p) => p.type === cat);
+      currentSlideIdx = 0;
+
+      document.querySelectorAll('.proj-cat-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-pcat') === cat;
+        btn.classList.toggle('bg-cobalt', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('bg-white/10', !active);
+        btn.classList.toggle('text-frost', !active);
+      });
+
+      renderProjectorSlide(false);
+      renderPortfolioArchive();
+    }
+
+    function stepProjector(delta) {
+      if (!filteredPortfolio.length) return;
+      currentSlideIdx = (currentSlideIdx + delta + filteredPortfolio.length) % filteredPortfolio.length;
+      renderProjectorSlide(true);
+    }
+
+    function selectProjectorItem(index) {
+      currentSlideIdx = index;
+      renderProjectorSlide(true);
+      const sec = document.getElementById('projector-active-card');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function renderProjectorSlide(withFX) {
+      const item = filteredPortfolio[currentSlideIdx];
+      if (!item) return;
+
+      if (withFX) {
+        playDollyHum();
+        const host = document.getElementById('anvesh-presenter-actor');
+        if (host) {
+          host.classList.remove('anvesh-pushing');
+          void host.offsetWidth;
+          host.classList.add('anvesh-pushing');
+        }
+        studioProgress.reelsViewed.add(item.id);
+        if (studioProgress.reelsViewed.size >= 3) unlockBadge('reel', 'Reel Critic', '🎞️');
+      }
+
+      const counter = document.getElementById('proj-counter');
+      if (counter) {
+        counter.textContent = `${String(currentSlideIdx + 1).padStart(2, '0')} / ${String(filteredPortfolio.length).padStart(2, '0')}`;
+      }
+
+      const quote = document.getElementById('presenter-quote');
+      if (quote) quote.textContent = `“${item.anveshNote}”`;
+
+      const visualBlock =
+        item.type === 'youtube'
+          ? `<div class="relative rounded-2xl overflow-hidden border border-white/20 bg-black aspect-video cursor-pointer group" onclick="openScreeningModal('${item.id}')">
+               <img src="${item.thumbUrl}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'"/>
+               <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+                 <div class="w-16 h-16 rounded-full bg-vermilion text-white border-2 border-white flex items-center justify-center text-2xl shadow-2xl group-hover:scale-110 transition-transform">▶</div>
+               </div>
+               <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/80 text-marigold font-mono text-[10px] font-bold">YOUTUBE 16:9 · LIVE EMBED</span>
+             </div>`
+          : `<div class="relative rounded-2xl overflow-hidden border border-white/20 bg-gradient-to-br ${item.gradient} text-white p-6 sm:p-8 flex flex-col justify-between min-h-[240px] cursor-pointer group" onclick="openScreeningModal('${item.id}')">
+               <div class="flex items-center justify-between gap-2">
+                 <span class="px-3 py-1 rounded-full bg-black/40 font-mono text-[10px] font-bold">9:16 VERTICAL REEL</span>
+                 <span class="font-mono text-xs bg-white/15 px-2.5 py-0.5 rounded">${item.code}</span>
+               </div>
+               <div class="my-6 flex items-center gap-4">
+                 <div class="w-16 h-16 rounded-full bg-white text-obsidian flex items-center justify-center text-2xl font-bold shrink-0 group-hover:scale-110 transition-transform shadow-xl">▶</div>
+                 <div>
+                   <div class="font-display text-2xl sm:text-3xl font-extrabold leading-tight">${item.title}</div>
+                   <div class="text-xs sm:text-sm text-white/85 mt-1">Produced by Anvesh Creations · Tap to preview or launch on Instagram</div>
+                 </div>
+               </div>
+               <div class="flex items-center justify-between text-[11px] font-mono text-white/80">
+                 <span>ANVESH SCREENING ROOM</span>
+                 <span>REEL ${String(item.num).padStart(2, '0')} OF 46</span>
+               </div>
+             </div>`;
+
+      const container = document.getElementById('projector-active-card');
+      if (container) {
+        container.innerHTML = `
+          <div class="anim-card-in space-y-5">
+            ${visualBlock}
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="px-2.5 py-0.5 rounded-full bg-white/15 text-marigold font-mono text-[10px] font-bold">${item.badge}</span>
+                  <span class="font-mono text-xs text-muted">${item.subtitle}</span>
+                </div>
+                <h3 class="font-display text-xl sm:text-2xl font-extrabold text-frost">${item.title}</h3>
+              </div>
+              <div class="flex flex-wrap gap-2.5 shrink-0">
+                <button onclick="openScreeningModal('${item.id}')" class="glass-btn px-4 py-2.5 rounded-full bg-cobalt text-white text-xs font-bold">
+                  ▶ Preview Modal
+                </button>
+                <a href="${item.url}" target="_blank" rel="noopener" onclick="playShutter()" class="glass-btn px-4 py-2.5 rounded-full bg-vermilion text-white text-xs font-bold inline-flex items-center gap-1.5">
+                  Open Original Reel / Watch Video ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function renderPortfolioArchive() {
+      const grid = document.getElementById('portfolio-archive-grid');
+      if (!grid) return;
+
+      grid.innerHTML = filteredPortfolio
+        .map((item, idx) => {
+          const thumb =
+            item.type === 'youtube'
+              ? `<div class="h-32 bg-black relative overflow-hidden border-b border-white/15">
+                   <img src="${item.thumbUrl}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.style.display='none'"/>
+                   <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-vermilion text-white font-mono text-[9px] font-bold">YOUTUBE</span>
+                   <span class="absolute bottom-2 right-2 w-8 h-8 rounded-full bg-white text-obsidian flex items-center justify-center text-xs font-bold">▶</span>
+                 </div>`
+              : `<div class="h-28 bg-gradient-to-br ${item.gradient} text-white p-4 flex flex-col justify-between border-b border-white/15">
+                   <div class="flex items-center justify-between">
+                     <span class="px-2 py-0.5 rounded bg-black/40 font-mono text-[9px] font-bold">IG REEL</span>
+                     <span class="font-mono text-[10px] opacity-85">#${String(item.num).padStart(2, '0')}</span>
+                   </div>
+                   <div class="flex items-center justify-between">
+                     <span class="font-mono text-[11px] truncate max-w-[140px]">${item.code}</span>
+                     <span class="w-8 h-8 rounded-full bg-white text-obsidian flex items-center justify-center text-xs font-bold group-hover:scale-110 transition-transform">▶</span>
+                   </div>
+                 </div>`;
+
+          return `
+          <div class="glass-panel glass-card-hover rounded-2xl overflow-hidden flex flex-col justify-between group">
+            <div onclick="selectProjectorItem(${idx})" class="cursor-pointer">
+              ${thumb}
+              <div class="p-3.5">
+                <div class="font-display text-sm font-extrabold text-frost leading-snug">${item.title}</div>
+                <div class="text-[11px] text-muted mt-0.5 truncate">${item.subtitle}</div>
+              </div>
+            </div>
+            <div class="px-3.5 pb-3.5 flex items-center gap-2">
+              <button onclick="openScreeningModal('${item.id}')" class="flex-1 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold text-frost hover:bg-marigold hover:text-obsidian transition-colors">
+                Preview
+              </button>
+              <a href="${item.url}" target="_blank" rel="noopener" onclick="playShutter()" class="flex-1 py-1.5 rounded-full bg-cobalt text-white text-center text-[11px] font-bold hover:bg-vermilion transition-colors">
+                Watch ↗
+              </a>
+            </div>
+          </div>`;
+        })
+        .join('');
+    }
+
+    function setWorkMode(mode) {
+      playShutter();
+      document.getElementById('work-panel-portfolio').classList.toggle('hidden', mode !== 'portfolio');
+      document.getElementById('work-panel-casestudies').classList.toggle('hidden', mode !== 'casestudies');
+
+      document.querySelectorAll('.work-mode-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-workmode') === mode;
+        btn.classList.toggle('bg-cobalt', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('bg-white/10', !active);
+        btn.classList.toggle('text-frost', !active);
+      });
+    }
+
+    function openWorkMode(mode) {
+      setWorkMode(mode);
+      jumpToStage('sec-work', mode === 'portfolio' ? '04 · Portfolio Projector' : '04 · Studio Case Studies');
+    }
+
+    /* 7. SCREENING ROOM & ENQUIRY MODALS */
+    function openScreeningModal(itemId) {
+      const item = portfolioDB.find((p) => p.id === itemId);
+      if (!item) return;
+
+      playShutter();
+      flashCamera();
+      studioProgress.reelsViewed.add(item.id);
+      if (studioProgress.reelsViewed.size >= 3) unlockBadge('reel', 'Reel Critic', '🎞️');
+
+      document.getElementById('sm-badge').textContent = item.badge;
+      document.getElementById('sm-title').textContent = item.title;
+      document.getElementById('sm-sub').textContent = `${item.subtitle} — ${item.anveshNote}`;
+      document.getElementById('sm-external-link').href = item.url;
+
+      const wrap = document.getElementById('sm-player-wrap');
+      if (item.type === 'youtube') {
+        wrap.innerHTML = `
+          <div class="aspect-video w-full bg-black">
+            <iframe
+              src="${item.embedUrl}"
+              title="${item.title}"
+              class="w-full h-full"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>`;
+      } else {
+        wrap.innerHTML = `
+          <div class="bg-[#0B0E17] p-4 sm:p-6 flex flex-col items-center justify-center gap-4">
+            <iframe
+              src="${item.embedUrl}"
+              title="${item.title}"
+              class="w-full max-w-[340px] h-[440px] rounded-xl border border-white/20 bg-black"
+              frameborder="0"
+              scrolling="no"
+              allowtransparency="true"
+            ></iframe>
+            <p class="text-[11px] text-muted text-center">
+              If Instagram restricts inline preview in your browser, click <strong class="text-frost">“Open Original Video / Reel ↗”</strong> below to view directly.
+            </p>
+          </div>`;
+      }
+
+      const modal = document.getElementById('screening-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeScreeningModal() {
+      const modal = document.getElementById('screening-modal');
+      const wrap = document.getElementById('sm-player-wrap');
+      if (wrap) wrap.innerHTML = '';
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openEnquiryModal(heading) {
+      playShutter();
+      if (heading) document.getElementById('enquiry-heading').textContent = heading;
+      const modal = document.getElementById('enquiry-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEnquiryModal() {
+      const modal = document.getElementById('enquiry-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitModalEnquiry(e) {
+      e.preventDefault();
+      playAchievementChime();
+      const name = document.getElementById('eq-name').value.trim();
+      const contact = document.getElementById('eq-contact').value.trim();
+      const vertical = document.getElementById('eq-vertical').value;
+      const brief = document.getElementById('eq-brief').value.trim();
+      const fb = document.getElementById('eq-feedback');
+
+      const msg = encodeURIComponent(
+        `Hi Anvesh Creations! I'm ${name} (${contact}). Interested in: ${vertical}. Project brief: ${brief}`
+      );
+      if (fb) {
+        fb.textContent = 'Slate locked! Opening WhatsApp with your project brief ready to send...';
+        fb.classList.remove('hidden');
+      }
+      window.open(`https://wa.me/918522012220?text=${msg}`, '_blank', 'noopener');
+    }
+
+    function submitInlineEnquiry(e) {
+      e.preventDefault();
+      playAchievementChime();
+      const name = document.getElementById('in-name').value.trim();
+      const contact = document.getElementById('in-contact').value.trim();
+      const service = document.getElementById('in-service').value;
+      const brief = document.getElementById('in-brief').value.trim();
+      const fb = document.getElementById('in-feedback');
+
+      const msg = encodeURIComponent(
+        `Hi Anvesh Creations! Call Sheet from ${name} (${contact}). Service: ${service}. Brief: ${brief}`
+      );
+      if (fb) {
+        fb.textContent = 'Call sheet approved! Launching WhatsApp to connect directly with our crew...';
+        fb.classList.remove('hidden');
+      }
+      window.open(`https://wa.me/918522012220?text=${msg}`, '_blank', 'noopener');
+    }
+
+    function sendViaEmailInline() {
+      const name = document.getElementById('in-name').value.trim() || 'New Studio Inquiry';
+      const service = document.getElementById('in-service').value;
+      const brief = document.getElementById('in-brief').value.trim();
+      const subject = encodeURIComponent(`Anvesh Creations Enquiry — ${service} (${name})`);
+      const body = encodeURIComponent(`Hi Anvesh Creations Crew,\n\nName: ${name}\nService: ${service}\nBrief: ${brief}\n`);
+      window.location.href = `mailto:anveshcreations.connect@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    /* 8. PARTICLE PHYSICS, EYE TRACKING, WINDING ROAD & LENIS INIT */
+    const particles = [];
+    function spawnBurst(x, y, count = 12) {
+      const colors = ['#3B82F6', '#FF4D2D', '#F59E0B', '#10B981', '#8B5CF6'];
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.5;
+        const speed = 1.6 + Math.random() * 4.2;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 0.8,
+          size: 3 + Math.random() * 4.2,
+          alpha: 1,
+          color: colors[i % colors.length],
+        });
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (typeof Lenis !== 'undefined') {
+        const lenis = new Lenis({ duration: 1.05, smoothWheel: true });
+        function raf(time) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+      }
+
+      renderWhoWeAre();
+      setCapability('branding');
+      setReelSim('ugc');
+      setNicheLab('comedy');
+      setPipelineStage('pre');
+      renderProjectorSlide(false);
+      renderPortfolioArchive();
+
+      // Live 24fps Studio Timecode
+      let frame = 0;
+      setInterval(() => {
+        frame++;
+        const f = String(frame % 24).padStart(2, '0');
+        const s = String(Math.floor(frame / 24) % 60).padStart(2, '0');
+        const m = String(Math.floor(frame / 1440) % 60).padStart(2, '0');
+        const tc = document.getElementById('live-tc');
+        if (tc) tc.textContent = `TC 01:${m}:${s}:${f}`;
+      }, 42);
+
+      // Reveal Observer
+      const revealObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add('is-in');
+          });
+        },
+        { threshold: 0.1 }
+      );
+      document.querySelectorAll('.reveal-up').forEach((el) => revealObs.observe(el));
+
+      // Section-Aware Anvesh Commentary
+      const sectionLines = {
+        'sec-home': 'Stage 01 is live! Tap any character, hidden prop, or director control!',
+        'sec-who': 'Meet our 7 Core Crew members and 14 specialist associates!',
+        'sec-what': 'Try our 9:16 Reel Phone Simulator & Cinema Pipeline Lab!',
+        'sec-work': 'Welcome to the Screening Room! Slide through all 46 reels & YouTube films with me!',
+        'sec-contact': 'Ready to roll cameras on your brand? Fill out our Call Sheet!',
+      };
+      const secObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && sectionLines[entry.target.id]) {
+              const el = document.getElementById('anvesh-line');
+              if (el) el.textContent = sectionLines[entry.target.id];
+            }
+          });
+        },
+        { threshold: 0.35 }
+      );
+      Object.keys(sectionLines).forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) secObs.observe(el);
+      });
+
+      // Mouse Tracking: Studio Cursor, Eye Pupils & Subtle Sparkles
+      const cursor = document.getElementById('studio-cursor');
+      const cursorPill = document.getElementById('cursor-pill');
+      const fxCanvas = document.getElementById('mouse-fx-canvas');
+      const ctx = fxCanvas ? fxCanvas.getContext('2d') : null;
+
+      function resizeFx() {
+        if (!fxCanvas) return;
+        fxCanvas.width = window.innerWidth;
+        fxCanvas.height = window.innerHeight;
+      }
+      resizeFx();
+      window.addEventListener('resize', resizeFx);
+
+      let lastSpark = 0;
+      window.addEventListener('mousemove', (e) => {
+        if (cursor) {
+          cursor.style.opacity = '1';
+          cursor.style.transform = `translate3d(${e.clientX + 14}px, ${e.clientY + 14}px, 0)`;
+          const target = e.target.closest('[data-cursor]');
+          if (cursorPill) cursorPill.textContent = target ? target.getAttribute('data-cursor') : 'Anvesh Studio';
+        }
+
+        document.querySelectorAll('.tracking-pupil').forEach((pupil) => {
+          const rect = pupil.getBoundingClientRect();
+          if (rect.width === 0) return;
+          const dx = e.clientX - (rect.left + rect.width / 2);
+          const dy = e.clientY - (rect.top + rect.height / 2);
+          const angle = Math.atan2(dy, dx);
+          const r = parseFloat(pupil.getAttribute('data-r') || '2');
+          const cx = parseFloat(pupil.getAttribute('data-cx') || '0');
+          const cy = parseFloat(pupil.getAttribute('data-cy') || '0');
+          pupil.setAttribute('cx', (cx + Math.cos(angle) * r).toFixed(2));
+          pupil.setAttribute('cy', (cy + Math.sin(angle) * r).toFixed(2));
+        });
+
+        const now = performance.now();
+        if (now - lastSpark > 55) {
+          lastSpark = now;
+          spawnBurst(e.clientX, e.clientY, 1);
+        }
+      });
+
+      function animateFx() {
+        if (ctx && fxCanvas) {
+          ctx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.alpha -= 0.024;
+            if (p.alpha <= 0) {
+              particles.splice(i, 1);
+              continue;
+            }
+            ctx.globalAlpha = p.alpha;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+        }
+        requestAnimationFrame(animateFx);
+      }
+      animateFx();
+
+      // Scroll-Driven Winding Road Van
+      const roadPath = document.getElementById('road-progress-path');
+      const roadVan = document.getElementById('road-traveller');
+      const roadSec = document.getElementById('winding-road-section');
+      if (roadPath && roadVan && roadSec) {
+        const totalLen = roadPath.getTotalLength();
+        roadPath.style.strokeDasharray = totalLen;
+        roadPath.style.strokeDashoffset = totalLen;
+
+        window.addEventListener(
+          'scroll',
+          () => {
+            const rect = roadSec.getBoundingClientRect();
+            const progress = Math.min(1, Math.max(0, (window.innerHeight * 0.78 - rect.top) / (rect.height * 0.85)));
+            roadPath.style.strokeDashoffset = totalLen * (1 - progress);
+            const pt = roadPath.getPointAtLength(totalLen * progress);
+            roadVan.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+          },
+          { passive: true }
+        );
+      }
+    });
+  </script>
+</body>
+</html>
