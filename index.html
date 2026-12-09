@@ -248,13 +248,12 @@
       50% { transform: rotate(6deg); }
     }
     @keyframes dollyRoll {
-      0%, 100% { transform: translateX(0px); }
-      50% { transform: translateX(28px); }
+      0%, 100% { transform: translateX(-18px); }
+      50% { transform: translateX(18px); }
     }
     @keyframes actorPose {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      35% { transform: translateY(-9px) rotate(-3deg); }
-      70% { transform: translateY(-3px) rotate(3deg); }
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
     }
     @keyframes propFloat {
       0%, 100% { transform: translateY(0px) rotate(-4deg); }
@@ -535,23 +534,23 @@
   <!-- ===================================================================== -->
   <!-- PERSISTENT FLOATING STAR HOST: ANIMATED "ANVESH" (BOTTOM-RIGHT)       -->
   <!-- ===================================================================== -->
-  <div id="anvesh-companion-dock" class="fixed bottom-3 right-3 sm:bottom-5 sm:right-6 z-40 flex flex-col items-end select-none">
+  <div id="anvesh-companion-dock" class="fixed bottom-3 right-3 sm:bottom-4 sm:right-5 z-40 flex flex-col items-end select-none">
     <div
       id="anvesh-bubble"
-      class="speech-bubble mb-1.5 max-w-[235px] sm:max-w-[270px] glass-panel text-frost rounded-2xl rounded-br-sm px-3.5 py-2.5 text-xs font-medium leading-snug"
+      class="speech-bubble mb-1.5 max-w-[215px] sm:max-w-[230px] glass-panel text-frost rounded-2xl rounded-br-sm px-3 py-2 text-[11px] font-medium leading-snug"
     >
       <div class="flex items-center justify-between gap-2 mb-0.5">
-        <span class="font-hand text-lg text-marigold font-bold leading-none">Anvesh · Managing Director</span>
+        <span class="font-hand text-base text-marigold font-bold leading-none">Anvesh · Managing Director</span>
         <button onclick="toggleAnveshBubble()" class="text-[10px] text-muted hover:text-frost font-mono" title="Hide tip">✕</button>
       </div>
       <span id="anvesh-line">Welcome to our dark-stage cinema studio! Click ACTION or tap me for real film foley!</span>
     </div>
 
-    <div class="flex items-end gap-2">
+    <div class="flex items-end gap-1.5">
       <button
         onclick="triggerActionSlate()"
         data-cursor="Snap Clapperboard!"
-        class="glass-btn mb-2 px-3.5 sm:px-4 py-2 rounded-full bg-vermilion text-white text-[11px] font-bold flex items-center gap-1.5 shadow-xl"
+        class="glass-btn mb-1.5 px-3 sm:px-3.5 py-1.5 rounded-full bg-vermilion text-white text-[11px] font-bold flex items-center gap-1.5 shadow-xl"
       >
         <span class="w-2 h-2 rounded-full bg-marigold animate-ping"></span>
         <span id="action-take-label">ACTION! · T1</span>
@@ -562,7 +561,7 @@
         id="actor-anvesh-dock"
         onclick="interactWithAnvesh('dock')"
         data-cursor="Tap Anvesh!"
-        class="cartoon-actor w-20 h-20 sm:w-24 sm:h-24 drop-shadow-[0_10px_18px_rgba(0,0,0,0.85)]"
+        class="cartoon-actor w-16 h-16 sm:w-20 sm:h-20 drop-shadow-[0_10px_18px_rgba(0,0,0,0.85)]"
         title="Click Anvesh for a director callout!"
       >
         <svg viewBox="0 0 150 155" class="w-full h-full overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -847,41 +846,43 @@
 
           <!-- Wide Interactive SVG Soundstage -->
           <div class="w-full overflow-hidden bg-gradient-to-b from-black/60 via-slate-950/70 to-black/85">
-            <svg id="hero-stage-svg" viewBox="0 0 1200 400" class="w-full h-auto block" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg id="hero-stage-svg" viewBox="0 0 1200 420" class="w-full h-auto block" fill="none" xmlns="http://www.w3.org/2000/svg">
               <!-- Overhead Lighting Truss -->
               <rect x="30" y="12" width="1140" height="10" rx="5" fill="#334155"/>
-              <line x1="150" y1="0" x2="150" y2="12" stroke="#64748B" stroke-width="4"/>
-              <line x1="600" y1="0" x2="600" y2="12" stroke="#64748B" stroke-width="4"/>
-              <line x1="1050" y1="0" x2="1050" y2="12" stroke="#64748B" stroke-width="4"/>
+              <line x1="220" y1="0" x2="220" y2="12" stroke="#64748B" stroke-width="4"/>
+              <line x1="610" y1="0" x2="610" y2="12" stroke="#64748B" stroke-width="4"/>
+              <line x1="1020" y1="0" x2="1020" y2="12" stroke="#64748B" stroke-width="4"/>
 
-              <!-- Swinging Spotlights + Volumetric Light Cones -->
-              <g class="anim-swing" style="transform-origin: 230px 22px;">
-                <polygon class="light-cone" points="230,54 70,348 390,348" fill="#F59E0B" fill-opacity="0.16"/>
-                <rect x="210" y="22" width="40" height="28" rx="6" fill="#1E293B" stroke="#94A3B8" stroke-width="1.5"/>
-                <ellipse cx="230" cy="52" rx="22" ry="6" fill="#F59E0B"/>
+              <!-- Swinging Spotlights + Volumetric Light Cones (aligned at x=220, x=610, x=1020) -->
+              <g class="anim-swing" style="transform-origin: 220px 22px;">
+                <polygon class="light-cone" points="220,54 70,344 370,344" fill="#F59E0B" fill-opacity="0.16"/>
+                <rect x="200" y="22" width="40" height="28" rx="6" fill="#1E293B" stroke="#94A3B8" stroke-width="1.5"/>
+                <ellipse cx="220" cy="52" rx="22" ry="6" fill="#F59E0B"/>
               </g>
-              <g class="anim-swing-slow" style="transform-origin: 600px 22px;">
-                <polygon class="light-cone" points="600,54 410,348 790,348" fill="#3B82F6" fill-opacity="0.15"/>
-                <rect x="580" y="22" width="40" height="28" rx="6" fill="#1E293B" stroke="#94A3B8" stroke-width="1.5"/>
-                <ellipse cx="600" cy="52" rx="22" ry="6" fill="#60A5FA"/>
+              <g class="anim-swing-slow" style="transform-origin: 610px 22px;">
+                <polygon class="light-cone" points="610,54 440,344 780,344" fill="#3B82F6" fill-opacity="0.15"/>
+                <rect x="590" y="22" width="40" height="28" rx="6" fill="#1E293B" stroke="#94A3B8" stroke-width="1.5"/>
+                <ellipse cx="610" cy="52" rx="22" ry="6" fill="#60A5FA"/>
               </g>
-              <g class="anim-swing" style="transform-origin: 960px 22px;">
-                <polygon class="light-cone" points="960,54 790,348 1130,348" fill="#FF4D2D" fill-opacity="0.14"/>
-                <rect x="940" y="22" width="40" height="28" rx="6" fill="#1E293B" stroke="#94A3B8" stroke-width="1.5"/>
-                <ellipse cx="960" cy="52" rx="22" ry="6" fill="#FF4D2D"/>
-              </g>
-
-              <!-- HIDDEN CLICKABLE PROP #1: Floating Script Page -->
-              <g onclick="discoverProp('script')" data-cursor="Secret Prop #1!" class="anim-float cursor-pointer" transform="translate(88, 92)">
-                <rect x="0" y="0" width="52" height="64" rx="8" fill="#0F172A" stroke="#3B82F6" stroke-width="2.2"/>
-                <line x1="10" y1="16" x2="42" y2="16" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
-                <line x1="10" y1="28" x2="36" y2="28" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
-                <line x1="10" y1="39" x2="38" y2="39" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
-                <text x="26" y="56" text-anchor="middle" fill="#FF4D2D" font-family="Caveat" font-size="14" font-weight="700">SCRIPT</text>
+              <g class="anim-swing" style="transform-origin: 1020px 22px;">
+                <polygon class="light-cone" points="1020,54 860,344 1180,344" fill="#FF4D2D" fill-opacity="0.14"/>
+                <rect x="1000" y="22" width="40" height="28" rx="6" fill="#1E293B" stroke="#94A3B8" stroke-width="1.5"/>
+                <ellipse cx="1020" cy="52" rx="22" ry="6" fill="#FF4D2D"/>
               </g>
 
-              <!-- HIDDEN CLICKABLE PROP #2: Spinning Cinema Reel -->
-              <g onclick="discoverProp('reel')" data-cursor="Secret Prop #2!" class="cursor-pointer" transform="translate(1070, 88)">
+              <!-- HIDDEN CLICKABLE PROP #1: Floating Script Page (outer position, inner animation) -->
+              <g transform="translate(75, 78)" onclick="discoverProp('script')" data-cursor="Secret Prop #1!" class="cursor-pointer">
+                <g class="anim-float" style="transform-origin: 26px 32px;">
+                  <rect x="0" y="0" width="52" height="64" rx="8" fill="#0F172A" stroke="#3B82F6" stroke-width="2.2"/>
+                  <line x1="10" y1="16" x2="42" y2="16" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
+                  <line x1="10" y1="28" x2="36" y2="28" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="10" y1="39" x2="38" y2="39" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+                  <text x="26" y="56" text-anchor="middle" fill="#FF4D2D" font-family="Caveat" font-size="14" font-weight="700">SCRIPT</text>
+                </g>
+              </g>
+
+              <!-- HIDDEN CLICKABLE PROP #2: Spinning 35mm Cinema Reel (outer position, inner animation) -->
+              <g transform="translate(1085, 78)" onclick="discoverProp('reel')" data-cursor="Secret Prop #2!" class="cursor-pointer">
                 <g class="anim-spin" style="transform-origin: 28px 28px;">
                   <circle cx="28" cy="28" r="24" fill="#0F172A" stroke="#F8FAFC" stroke-width="2.5"/>
                   <circle cx="28" cy="28" r="6" fill="#FF4D2D"/>
@@ -892,129 +893,147 @@
                 </g>
               </g>
 
-              <!-- HIDDEN CLICKABLE PROP #3: Golden Idea Bulb -->
-              <g onclick="discoverProp('bulb')" data-cursor="Secret Prop #3!" class="anim-bulb cursor-pointer" transform="translate(510, 74)">
-                <circle cx="22" cy="22" r="18" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2"/>
-                <rect x="16" y="38" width="12" height="8" rx="2" fill="#E2E8F0"/>
-                <text x="22" y="27" text-anchor="middle" fill="#06080D" font-size="14" font-weight="800">★</text>
+              <!-- HIDDEN CLICKABLE PROP #3: Golden Idea Bulb (outer position, inner animation) -->
+              <g transform="translate(485, 68)" onclick="discoverProp('bulb')" data-cursor="Secret Prop #3!" class="cursor-pointer">
+                <g class="anim-bulb" style="transform-origin: 22px 22px;">
+                  <circle cx="22" cy="22" r="18" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2"/>
+                  <rect x="16" y="38" width="12" height="8" rx="2" fill="#E2E8F0"/>
+                  <text x="22" y="27" text-anchor="middle" fill="#06080D" font-size="14" font-weight="800">★</text>
+                </g>
               </g>
 
-              <!-- Studio Floor & Camera Dolly Track -->
-              <rect x="0" y="344" width="1200" height="56" fill="#0B0F1A"/>
+              <!-- Studio Floor Strip (y=344..420) & Camera Dolly Track (x=310..510 at y=356) -->
+              <rect x="0" y="344" width="1200" height="76" fill="#0B0F1A"/>
               <line x1="0" y1="344" x2="1200" y2="344" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
-              <line x1="330" y1="358" x2="690" y2="358" stroke="#64748B" stroke-width="4" stroke-linecap="round"/>
-              <line x1="350" y1="358" x2="350" y2="366" stroke="#94A3B8" stroke-width="3"/>
-              <line x1="435" y1="358" x2="435" y2="366" stroke="#94A3B8" stroke-width="3"/>
-              <line x1="520" y1="358" x2="520" y2="366" stroke="#94A3B8" stroke-width="3"/>
-              <line x1="605" y1="358" x2="605" y2="366" stroke="#94A3B8" stroke-width="3"/>
-              <line x1="675" y1="358" x2="675" y2="366" stroke="#94A3B8" stroke-width="3"/>
+              <line x1="310" y1="356" x2="510" y2="356" stroke="#64748B" stroke-width="4" stroke-linecap="round"/>
+              <line x1="322" y1="356" x2="322" y2="364" stroke="#94A3B8" stroke-width="3"/>
+              <line x1="366" y1="356" x2="366" y2="364" stroke="#94A3B8" stroke-width="3"/>
+              <line x1="410" y1="356" x2="410" y2="364" stroke="#94A3B8" stroke-width="3"/>
+              <line x1="454" y1="356" x2="454" y2="364" stroke="#94A3B8" stroke-width="3"/>
+              <line x1="498" y1="356" x2="498" y2="364" stroke="#94A3B8" stroke-width="3"/>
 
-              <!-- CHARACTER 1: CLAPPY THE DIRECTOR -->
-              <g onclick="tapSetCharacter('clappy')" data-cursor="Tap Clappy (Director)!" class="cursor-pointer" transform="translate(115, 178)">
-                <line x1="25" y1="100" x2="75" y2="166" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
-                <line x1="75" y1="100" x2="25" y2="166" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
-                <rect x="16" y="96" width="68" height="12" rx="4" fill="#3B82F6"/>
-                <rect x="12" y="54" width="10" height="46" rx="3" fill="#475569"/>
-                <path d="M32 62 C32 48, 72 48, 72 62 L76 96 L28 96 Z" fill="#FF4D2D" stroke="#F8FAFC" stroke-width="1.8"/>
-                <circle cx="52" cy="34" r="19" fill="#FDE68A"/>
-                <ellipse cx="53" cy="16" rx="22" ry="7" transform="rotate(-10 53 16)" fill="#1E293B" stroke="#94A3B8" stroke-width="1.2"/>
-                <circle cx="55" cy="9" r="3.5" fill="#F59E0B"/>
-                <circle cx="46" cy="33" r="4.5" fill="#FFFFFF" stroke="#06080D" stroke-width="1.6"/>
-                <circle class="tracking-pupil" data-cx="46" data-cy="33" data-r="1.8" cx="47" cy="33" r="2" fill="#06080D"/>
-                <circle cx="60" cy="33" r="4.5" fill="#FFFFFF" stroke="#06080D" stroke-width="1.6"/>
-                <circle class="tracking-pupil" data-cx="60" data-cy="33" data-r="1.8" cx="61" cy="33" r="2" fill="#06080D"/>
-                <ellipse cx="54" cy="44" rx="5" ry="4" fill="#06080D"/>
-                <polygon points="72,38 106,24 106,54 72,44" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
-                <text x="52" y="186" text-anchor="middle" fill="#F8FAFC" font-family="Space Mono" font-size="11" font-weight="700">DIRECTOR</text>
+              <!-- CHARACTER 1: CLAPPY THE DIRECTOR (x=120) -->
+              <g transform="translate(120, 178)" onclick="tapSetCharacter('clappy')" data-cursor="Tap Clappy (Director)!" class="cursor-pointer">
+                <g>
+                  <line x1="25" y1="100" x2="75" y2="166" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+                  <line x1="75" y1="100" x2="25" y2="166" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+                  <rect x="16" y="96" width="68" height="12" rx="4" fill="#3B82F6"/>
+                  <rect x="12" y="54" width="10" height="46" rx="3" fill="#475569"/>
+                  <path d="M32 62 C32 48, 72 48, 72 62 L76 96 L28 96 Z" fill="#FF4D2D" stroke="#F8FAFC" stroke-width="1.8"/>
+                  <circle cx="52" cy="34" r="19" fill="#FDE68A"/>
+                  <ellipse cx="53" cy="16" rx="22" ry="7" transform="rotate(-10 53 16)" fill="#1E293B" stroke="#94A3B8" stroke-width="1.2"/>
+                  <circle cx="55" cy="9" r="3.5" fill="#F59E0B"/>
+                  <circle cx="46" cy="33" r="4.5" fill="#FFFFFF" stroke="#06080D" stroke-width="1.6"/>
+                  <circle class="tracking-pupil" data-cx="46" data-cy="33" data-r="1.8" cx="47" cy="33" r="2" fill="#06080D"/>
+                  <circle cx="60" cy="33" r="4.5" fill="#FFFFFF" stroke="#06080D" stroke-width="1.6"/>
+                  <circle class="tracking-pupil" data-cx="60" data-cy="33" data-r="1.8" cx="61" cy="33" r="2" fill="#06080D"/>
+                  <ellipse cx="54" cy="44" rx="5" ry="4" fill="#06080D"/>
+                  <polygon points="72,38 106,24 106,54 72,44" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+                </g>
               </g>
 
-              <!-- CHARACTER 2: LENSY ON WHEELED CAMERA DOLLY -->
-              <g onclick="tapSetCharacter('lensy')" data-cursor="Tap Lensy (DOP)!" class="anim-dolly cursor-pointer" transform="translate(360, 168)">
-                <rect x="10" y="162" width="135" height="16" rx="8" fill="#334155" stroke="#94A3B8" stroke-width="1.5"/>
-                <circle cx="32" cy="180" r="8" fill="#F59E0B"/>
-                <circle cx="122" cy="180" r="8" fill="#F59E0B"/>
-                <line x1="102" y1="88" x2="102" y2="162" stroke="#94A3B8" stroke-width="6"/>
-                <rect x="76" y="48" width="54" height="36" rx="7" fill="#3B82F6" stroke="#F8FAFC" stroke-width="1.8"/>
-                <g class="anim-spin" style="transform-origin: 90px 35px;">
-                  <circle cx="90" cy="35" r="13" fill="#0F172A" stroke="#F8FAFC" stroke-width="2"/>
-                  <circle cx="90" cy="35" r="3" fill="#F59E0B"/>
-                  <line x1="90" y1="22" x2="90" y2="48" stroke="#F8FAFC" stroke-width="1.5"/>
+              <!-- CHARACTER 2: LENSY ON WHEELED CAMERA DOLLY (outer x=340, inner ±18px horizontal roll) -->
+              <g transform="translate(340, 168)" onclick="tapSetCharacter('lensy')" data-cursor="Tap Lensy (DOP)!" class="cursor-pointer">
+                <g class="anim-dolly">
+                  <rect x="10" y="162" width="135" height="16" rx="8" fill="#334155" stroke="#94A3B8" stroke-width="1.5"/>
+                  <circle cx="32" cy="180" r="8" fill="#F59E0B"/>
+                  <circle cx="122" cy="180" r="8" fill="#F59E0B"/>
+                  <line x1="102" y1="88" x2="102" y2="162" stroke="#94A3B8" stroke-width="6"/>
+                  <rect x="76" y="48" width="54" height="36" rx="7" fill="#3B82F6" stroke="#F8FAFC" stroke-width="1.8"/>
+                  <g class="anim-spin" style="transform-origin: 90px 35px;">
+                    <circle cx="90" cy="35" r="13" fill="#0F172A" stroke="#F8FAFC" stroke-width="2"/>
+                    <circle cx="90" cy="35" r="3" fill="#F59E0B"/>
+                    <line x1="90" y1="22" x2="90" y2="48" stroke="#F8FAFC" stroke-width="1.5"/>
+                  </g>
+                  <g class="anim-spin" style="transform-origin: 118px 35px;">
+                    <circle cx="118" cy="35" r="13" fill="#0F172A" stroke="#F8FAFC" stroke-width="2"/>
+                    <circle cx="118" cy="35" r="3" fill="#F59E0B"/>
+                    <line x1="105" y1="35" x2="131" y2="35" stroke="#F8FAFC" stroke-width="1.5"/>
+                  </g>
+                  <polygon points="130,54 154,44 154,88 130,78" fill="#0F172A" stroke="#F8FAFC" stroke-width="1.5"/>
+                  <path d="M24 94 C24 80, 62 80, 62 94 L66 162 L20 162 Z" fill="#10B981" stroke="#F8FAFC" stroke-width="1.8"/>
+                  <circle cx="44" cy="62" r="18" fill="#FED7AA"/>
+                  <path d="M26 58 C28 43, 60 43, 62 58 Z" fill="#F59E0B"/>
+                  <rect x="16" y="55" width="14" height="5" rx="2.5" fill="#F59E0B"/>
+                  <circle cx="52" cy="62" r="4.5" fill="#FFFFFF" stroke="#06080D" stroke-width="1.6"/>
+                  <circle cx="53.5" cy="62" r="2" fill="#06080D"/>
+                  <path d="M44 71 Q51 75 56 70" stroke="#06080D" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M58 96 L84 82" stroke="#F8FAFC" stroke-width="5" stroke-linecap="round"/>
                 </g>
-                <g class="anim-spin" style="transform-origin: 118px 35px;">
-                  <circle cx="118" cy="35" r="13" fill="#0F172A" stroke="#F8FAFC" stroke-width="2"/>
-                  <circle cx="118" cy="35" r="3" fill="#F59E0B"/>
-                  <line x1="105" y1="35" x2="131" y2="35" stroke="#F8FAFC" stroke-width="1.5"/>
-                </g>
-                <polygon points="130,54 154,44 154,88 130,78" fill="#0F172A" stroke="#F8FAFC" stroke-width="1.5"/>
-                <path d="M24 94 C24 80, 62 80, 62 94 L66 162 L20 162 Z" fill="#10B981" stroke="#F8FAFC" stroke-width="1.8"/>
-                <circle cx="44" cy="62" r="18" fill="#FED7AA"/>
-                <path d="M26 58 C28 43, 60 43, 62 58 Z" fill="#F59E0B"/>
-                <rect x="16" y="55" width="14" height="5" rx="2.5" fill="#F59E0B"/>
-                <circle cx="52" cy="62" r="4.5" fill="#FFFFFF" stroke="#06080D" stroke-width="1.6"/>
-                <circle cx="53.5" cy="62" r="2" fill="#06080D"/>
-                <path d="M44 71 Q51 75 56 70" stroke="#06080D" stroke-width="2" stroke-linecap="round"/>
-                <path d="M58 96 L84 82" stroke="#F8FAFC" stroke-width="5" stroke-linecap="round"/>
               </g>
 
-              <!-- CHARACTER 3: ANVESH ON SET DIRECTING WITH CLAPPERBOARD -->
-              <g onclick="tapSetCharacter('anvesh')" data-cursor="Tap Anvesh (MD)!" class="cursor-pointer" transform="translate(575, 165)">
-                <path d="M24 94 C24 78, 76 78, 76 94 L82 178 L18 178 Z" fill="#3B82F6" stroke="#F8FAFC" stroke-width="2"/>
-                <path d="M42 84 L50 105 L58 84 Z" fill="#FFFFFF"/>
-                <path d="M33 80 C38 90, 62 90, 67 80" stroke="#F8FAFC" stroke-width="3.2" stroke-linecap="round"/>
-                <rect x="29" y="76" width="9" height="12" rx="4" fill="#FF4D2D"/>
-                <rect x="62" y="76" width="9" height="12" rx="4" fill="#FF4D2D"/>
-                <circle cx="50" cy="54" r="20" fill="#F5C496"/>
-                <path d="M30 48 C30 28, 68 24, 70 46 C62 37, 42 37, 30 48 Z" fill="#0F172A"/>
-                <rect x="34" y="47" width="14" height="10" rx="3" fill="#FFFFFF" stroke="#06080D" stroke-width="2"/>
-                <rect x="52" y="47" width="14" height="10" rx="3" fill="#FFFFFF" stroke="#06080D" stroke-width="2"/>
-                <line x1="48" y1="52" x2="52" y2="52" stroke="#06080D" stroke-width="2"/>
-                <circle class="tracking-pupil" data-cx="41" data-cy="52" data-r="1.9" cx="41" cy="52" r="2.1" fill="#06080D"/>
-                <circle class="tracking-pupil" data-cx="59" data-cy="52" data-r="1.9" cx="59" cy="52" r="2.1" fill="#06080D"/>
-                <path d="M43 64 Q50 70 57 64" stroke="#06080D" stroke-width="2.1" stroke-linecap="round"/>
-                <g transform="translate(76, 86)">
-                  <rect x="0" y="7" width="38" height="26" rx="4" fill="#0F172A" stroke="#F8FAFC" stroke-width="1.5"/>
-                  <line x1="5" y1="16" x2="33" y2="16" stroke="#FFFFFF" stroke-width="1.8"/>
-                  <line x1="5" y1="23" x2="26" y2="23" stroke="#F59E0B" stroke-width="1.8"/>
-                  <g class="anim-clap">
-                    <rect x="0" y="0" width="38" height="7" rx="2" fill="#F59E0B"/>
-                    <path d="M7 0 L12 7 M19 0 L24 7 M30 0 L35 7" stroke="#06080D" stroke-width="2"/>
+              <!-- CHARACTER 3: ANVESH (MD) ON SET DIRECTING WITH CLAPPERBOARD (x=590) -->
+              <g transform="translate(590, 166)" onclick="tapSetCharacter('anvesh')" data-cursor="Tap Anvesh (MD)!" class="cursor-pointer">
+                <g>
+                  <path d="M24 94 C24 78, 76 78, 76 94 L82 178 L18 178 Z" fill="#3B82F6" stroke="#F8FAFC" stroke-width="2"/>
+                  <path d="M42 84 L50 105 L58 84 Z" fill="#FFFFFF"/>
+                  <path d="M33 80 C38 90, 62 90, 67 80" stroke="#F8FAFC" stroke-width="3.2" stroke-linecap="round"/>
+                  <rect x="29" y="76" width="9" height="12" rx="4" fill="#FF4D2D"/>
+                  <rect x="62" y="76" width="9" height="12" rx="4" fill="#FF4D2D"/>
+                  <circle cx="50" cy="54" r="20" fill="#F5C496"/>
+                  <path d="M30 48 C30 28, 68 24, 70 46 C62 37, 42 37, 30 48 Z" fill="#0F172A"/>
+                  <rect x="34" y="47" width="14" height="10" rx="3" fill="#FFFFFF" stroke="#06080D" stroke-width="2"/>
+                  <rect x="52" y="47" width="14" height="10" rx="3" fill="#FFFFFF" stroke="#06080D" stroke-width="2"/>
+                  <line x1="48" y1="52" x2="52" y2="52" stroke="#06080D" stroke-width="2"/>
+                  <circle class="tracking-pupil" data-cx="41" data-cy="52" data-r="1.9" cx="41" cy="52" r="2.1" fill="#06080D"/>
+                  <circle class="tracking-pupil" data-cx="59" data-cy="52" data-r="1.9" cx="59" cy="52" r="2.1" fill="#06080D"/>
+                  <path d="M43 64 Q50 70 57 64" stroke="#06080D" stroke-width="2.1" stroke-linecap="round"/>
+                  <g transform="translate(76, 86)">
+                    <rect x="0" y="7" width="38" height="26" rx="4" fill="#0F172A" stroke="#F8FAFC" stroke-width="1.5"/>
+                    <line x1="5" y1="16" x2="33" y2="16" stroke="#FFFFFF" stroke-width="1.8"/>
+                    <line x1="5" y1="23" x2="26" y2="23" stroke="#F59E0B" stroke-width="1.8"/>
+                    <g class="anim-clap">
+                      <rect x="0" y="0" width="38" height="7" rx="2" fill="#F59E0B"/>
+                      <path d="M7 0 L12 7 M19 0 L24 7 M30 0 L35 7" stroke="#06080D" stroke-width="2"/>
+                    </g>
                   </g>
                 </g>
-                <text x="50" y="198" text-anchor="middle" fill="#F59E0B" font-family="Space Mono" font-size="11" font-weight="700">ANVESH</text>
               </g>
 
-              <!-- CHARACTER 4: BOOMY SOUND OPERATOR -->
-              <g onclick="tapSetCharacter('boomy')" data-cursor="Tap Boomy (Sound)!" class="cursor-pointer" transform="translate(750, 168)">
-                <g id="stage-boom-arm" class="anim-boom" style="transform-origin: 35px 75px;">
-                  <line x1="15" y1="88" x2="175" y2="-10" stroke="#94A3B8" stroke-width="4.5" stroke-linecap="round"/>
-                  <rect x="164" y="-22" width="32" height="16" rx="8" transform="rotate(-30 180 -14)" fill="#475569" stroke="#F8FAFC" stroke-width="1.8"/>
+              <!-- CHARACTER 4: BOOMY SOUND OPERATOR (x=790, boom mic angled cleanly toward talent) -->
+              <g transform="translate(790, 168)" onclick="tapSetCharacter('boomy')" data-cursor="Tap Boomy (Sound)!" class="cursor-pointer">
+                <g>
+                  <g id="stage-boom-arm" class="anim-boom" style="transform-origin: 35px 75px;">
+                    <line x1="18" y1="86" x2="162" y2="-4" stroke="#94A3B8" stroke-width="4.5" stroke-linecap="round"/>
+                    <rect x="150" y="-16" width="32" height="16" rx="8" transform="rotate(-26 166 -8)" fill="#475569" stroke="#F8FAFC" stroke-width="1.8"/>
+                  </g>
+                  <path d="M22 92 C22 78, 66 78, 66 92 L70 176 L18 176 Z" fill="#8B5CF6" stroke="#F8FAFC" stroke-width="1.8"/>
+                  <circle cx="44" cy="60" r="19" fill="#FDE68A"/>
+                  <path d="M24 58 C24 38, 64 38, 64 58" stroke="#F8FAFC" stroke-width="4"/>
+                  <rect x="19" y="50" width="8" height="16" rx="4" fill="#FF4D2D"/>
+                  <rect x="61" y="50" width="8" height="16" rx="4" fill="#FF4D2D"/>
+                  <circle cx="38" cy="59" r="4.5" fill="#FFFFFF" stroke="#06080D" stroke-width="1.6"/>
+                  <circle class="tracking-pupil" data-cx="38" data-cy="59" data-r="1.8" cx="39" cy="59" r="2" fill="#06080D"/>
+                  <circle cx="51" cy="59" r="4.5" fill="#FFFFFF" stroke="#06080D" stroke-width="1.6"/>
+                  <circle class="tracking-pupil" data-cx="51" data-cy="59" data-r="1.8" cx="52" cy="59" r="2" fill="#06080D"/>
+                  <path d="M38 69 Q44 74 50 69" stroke="#06080D" stroke-width="2" stroke-linecap="round"/>
                 </g>
-                <path d="M22 92 C22 78, 66 78, 66 92 L70 176 L18 176 Z" fill="#8B5CF6" stroke="#F8FAFC" stroke-width="1.8"/>
-                <circle cx="44" cy="60" r="19" fill="#FDE68A"/>
-                <path d="M24 58 C24 38, 64 38, 64 58" stroke="#F8FAFC" stroke-width="4"/>
-                <rect x="19" y="50" width="8" height="16" rx="4" fill="#FF4D2D"/>
-                <rect x="61" y="50" width="8" height="16" rx="4" fill="#FF4D2D"/>
-                <circle cx="38" cy="59" r="4.5" fill="#FFFFFF" stroke="#06080D" stroke-width="1.6"/>
-                <circle class="tracking-pupil" data-cx="38" data-cy="59" data-r="1.8" cx="39" cy="59" r="2" fill="#06080D"/>
-                <circle cx="51" cy="59" r="4.5" fill="#FFFFFF" stroke="#06080D" stroke-width="1.6"/>
-                <circle class="tracking-pupil" data-cx="51" data-cy="59" data-r="1.8" cx="52" cy="59" r="2" fill="#06080D"/>
-                <path d="M38 69 Q44 74 50 69" stroke="#06080D" stroke-width="2" stroke-linecap="round"/>
-                <text x="44" y="196" text-anchor="middle" fill="#F8FAFC" font-family="Space Mono" font-size="11" font-weight="700">SOUND</text>
               </g>
 
-              <!-- CHARACTER 5: LEAD ACTOR UNDER SPOTLIGHT -->
-              <g onclick="tapSetCharacter('actor')" data-cursor="Tap Lead Actor!" class="anim-actor cursor-pointer" transform="translate(945, 172)">
-                <path d="M18 166 L66 174 M66 166 L18 174" stroke="#FF4D2D" stroke-width="3.5" stroke-linecap="round"/>
-                <path id="stage-actor-cape" d="M62 88 Q98 92 106 130 L66 126 Z" fill="#FF4D2D" stroke="#F8FAFC" stroke-width="1.5"/>
-                <path d="M22 92 C22 76, 66 76, 66 92 L72 172 L16 172 Z" fill="#F59E0B" stroke="#F8FAFC" stroke-width="1.8"/>
-                <path d="M22 92 L-4 64" stroke="#F8FAFC" stroke-width="5.5" stroke-linecap="round"/>
-                <circle cx="-6" cy="61" r="6" fill="#FED7AA"/>
-                <circle cx="44" cy="58" r="19" fill="#FED7AA"/>
-                <rect x="29" y="51" width="13" height="9" rx="3" fill="#06080D"/>
-                <rect x="46" y="51" width="13" height="9" rx="3" fill="#06080D"/>
-                <line x1="42" y1="55" x2="46" y2="55" stroke="#06080D" stroke-width="2"/>
-                <path d="M36 67 Q44 75 52 67 Z" fill="#FFFFFF"/>
-                <text x="44" y="192" text-anchor="middle" fill="#F8FAFC" font-family="Space Mono" font-size="11" font-weight="700">TALENT</text>
+              <!-- CHARACTER 5: LEAD ACTOR (TALENT) UNDER RIGHT SPOTLIGHT (outer x=1010, subtle vertical bounce on inner <g>) -->
+              <g transform="translate(1010, 172)" onclick="tapSetCharacter('actor')" data-cursor="Tap Lead Actor!" class="cursor-pointer">
+                <!-- Floor gaffer-tape mark stays anchored on stage floor -->
+                <path d="M18 168 L66 175 M66 168 L18 175" stroke="#FF4D2D" stroke-width="3.5" stroke-linecap="round"/>
+                <g class="anim-actor">
+                  <path id="stage-actor-cape" d="M62 88 Q98 92 106 130 L66 126 Z" fill="#FF4D2D" stroke="#F8FAFC" stroke-width="1.5"/>
+                  <path d="M22 92 C22 76, 66 76, 66 92 L72 172 L16 172 Z" fill="#F59E0B" stroke="#F8FAFC" stroke-width="1.8"/>
+                  <path d="M22 92 L-4 64" stroke="#F8FAFC" stroke-width="5.5" stroke-linecap="round"/>
+                  <circle cx="-6" cy="61" r="6" fill="#FED7AA"/>
+                  <circle cx="44" cy="58" r="19" fill="#FED7AA"/>
+                  <rect x="29" y="51" width="13" height="9" rx="3" fill="#06080D"/>
+                  <rect x="46" y="51" width="13" height="9" rx="3" fill="#06080D"/>
+                  <line x1="42" y1="55" x2="46" y2="55" stroke="#06080D" stroke-width="2"/>
+                  <path d="M36 67 Q44 75 52 67 Z" fill="#FFFFFF"/>
+                </g>
+              </g>
+
+              <!-- STAGE FLOOR CHARACTER LABELS (cleanly anchored in dark floor strip at y=386, below dolly track) -->
+              <g pointer-events="none" font-family="Space Mono" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="0.06em">
+                <text x="172" y="386" fill="#F8FAFC">DIRECTOR</text>
+                <text x="415" y="386" fill="#10B981">DOP / CAMERA</text>
+                <text x="640" y="386" fill="#F59E0B">ANVESH</text>
+                <text x="834" y="386" fill="#F8FAFC">SOUND</text>
+                <text x="1054" y="386" fill="#F8FAFC">TALENT</text>
               </g>
             </svg>
           </div>
