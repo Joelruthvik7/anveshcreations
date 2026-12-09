@@ -42,7 +42,7 @@
   </script>
 
   <!-- Lenis Smooth Scrolling -->
-  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" crossorigin="anonymous"></script>
 
   <style>
     :root {
@@ -244,6 +244,23 @@
     .reveal-up.is-in {
       opacity: 1;
       transform: translate3d(0, 0, 0);
+    }
+
+    /* Dark-glass Instagram 9:16 live embed skeleton loader */
+    @keyframes igSkeletonShimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .ig-skeleton-shimmer {
+      background: linear-gradient(
+        110deg,
+        rgba(15, 23, 42, 0.92) 25%,
+        rgba(59, 130, 246, 0.16) 45%,
+        rgba(245, 158, 11, 0.12) 55%,
+        rgba(15, 23, 42, 0.92) 75%
+      );
+      background-size: 220% 100%;
+      animation: igSkeletonShimmer 1.8s ease-in-out infinite;
     }
 
     /* ===================================================================== */
@@ -744,7 +761,7 @@
             <span class="text-[10px] text-muted">▾</span>
           </button>
           <div class="nav-dropdown-menu glass-panel rounded-2xl p-2">
-            <button onclick="openWorkMode('portfolio')" class="w-full text-left px-3.5 py-2 rounded-xl hover:bg-white/10 text-xs font-bold text-frost block">Portfolio Projector (46 Works)</button>
+            <button onclick="openWorkMode('portfolio')" class="w-full text-left px-3.5 py-2 rounded-xl hover:bg-white/10 text-xs font-bold text-frost block">Portfolio Projector (47 Works)</button>
             <button onclick="openWorkMode('casestudies')" class="w-full text-left px-3.5 py-2 rounded-xl hover:bg-white/10 text-xs font-bold text-frost block">Studio Case Studies</button>
           </div>
         </div>
@@ -812,7 +829,7 @@
           <span>03. What We Do</span><span class="font-mono text-xs text-marigold">LAB</span>
         </button>
         <button onclick="toggleMobileDrawer(false); jumpToStage('sec-work', '04 · Our Work');" class="text-left font-display text-2xl font-bold text-frost flex items-center justify-between py-2 border-b border-white/10">
-          <span>04. Our Work (46 Reels)</span><span class="font-mono text-xs text-emerald">PROJECTOR</span>
+          <span>04. Our Work (47 Reels)</span><span class="font-mono text-xs text-emerald">PROJECTOR</span>
         </button>
         <button onclick="toggleMobileDrawer(false); jumpToStage('sec-contact', '05 · Contact');" class="text-left font-display text-2xl font-bold text-frost flex items-center justify-between py-2 border-b border-white/10">
           <span>05. Contact</span><span class="font-mono text-xs text-violet">SLATE</span>
@@ -887,10 +904,10 @@
             <div class="flex flex-wrap items-center gap-3">
               <button
                 onclick="jumpToStage('sec-work', '04 · Screening Room')"
-                data-cursor="Watch 46 Reels!"
+                data-cursor="Watch 47 Reels!"
                 class="glass-btn px-5 py-3 rounded-full bg-cobalt text-white hover:bg-vermilion text-xs sm:text-sm font-bold"
               >
-                Watch Our Reels (46) →
+                Watch Our Reels (47) →
               </button>
               <button
                 onclick="triggerActionSlate()"
@@ -2289,7 +2306,7 @@
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             <div class="glass-panel rounded-3xl p-6">
               <div class="font-mono text-xs text-cobalt font-bold mb-2">EXPERIENCE 01</div>
-              <div class="font-display text-4xl font-bold text-frost mb-2">46+</div>
+              <div class="font-display text-4xl font-bold text-frost mb-2">47</div>
               <h4 class="font-display text-lg font-bold text-frost mb-1">Featured Productions</h4>
               <p class="text-xs sm:text-sm text-muted">Spanning high-velocity Instagram Reels, branded campaigns, and full-length YouTube productions.</p>
             </div>
@@ -2460,7 +2477,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- SECTION 04: OUR WORK — ANVESH-HOSTED CINEMA REEL PROJECTOR (46)     -->
+    <!-- SECTION 04: OUR WORK — ANVESH-HOSTED CINEMA REEL PROJECTOR (47)     -->
     <!-- =================================================================== -->
     <section id="sec-work" class="border-b border-white/15 py-16 sm:py-24">
       <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -2475,7 +2492,7 @@
 
           <div class="flex flex-wrap items-center gap-2.5">
             <button onclick="setWorkMode('portfolio')" data-workmode="portfolio" class="work-mode-btn glass-btn px-4 py-2 rounded-full bg-cobalt text-white text-xs font-bold">
-              🎞️ Portfolio Projector (46)
+              🎞️ Portfolio Projector (47)
             </button>
             <button onclick="setWorkMode('casestudies')" data-workmode="casestudies" class="work-mode-btn glass-btn px-4 py-2 rounded-full bg-white/10 text-frost text-xs font-bold">
               📊 Studio Case Studies
@@ -2487,17 +2504,17 @@
           <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
             <div class="flex flex-wrap gap-2">
               <button onclick="filterProjector('all')" data-pcat="all" class="proj-cat-btn glass-btn px-4 py-2 rounded-full bg-cobalt text-white text-xs font-bold">
-                All Productions (46)
+                All Productions (47)
               </button>
               <button onclick="filterProjector('instagram')" data-pcat="instagram" class="proj-cat-btn glass-btn px-4 py-2 rounded-full bg-white/10 text-frost text-xs font-bold">
                 Instagram Reels (36)
               </button>
               <button onclick="filterProjector('youtube')" data-pcat="youtube" class="proj-cat-btn glass-btn px-4 py-2 rounded-full bg-white/10 text-frost text-xs font-bold">
-                YouTube Productions (10)
+                YouTube Productions (11)
               </button>
             </div>
             <div class="font-mono text-xs font-bold text-muted">
-              SLIDE <span id="proj-counter" class="text-marigold">01 / 46</span>
+              SLIDE <span id="proj-counter" class="text-marigold">01 / 47</span>
             </div>
           </div>
 
@@ -2610,7 +2627,7 @@
                 </div>
               </div>
               <button onclick="setWorkMode('portfolio'); filterProjector('youtube');" class="glass-btn mt-6 w-full py-2.5 rounded-full bg-white/10 text-frost text-xs font-bold">
-                Inspect YouTube Films (10) →
+                Inspect YouTube Productions (11) →
               </button>
             </div>
 
@@ -2780,7 +2797,7 @@
             <button onclick="jumpToStage('sec-home', '01 · Live Soundstage')" class="hover:text-marigold transition-colors">01. Home</button>
             <button onclick="jumpToStage('sec-who', '02 · Who We Are')" class="hover:text-marigold transition-colors">02. Who We Are</button>
             <button onclick="jumpToStage('sec-what', '03 · What We Do')" class="hover:text-marigold transition-colors">03. What We Do</button>
-            <button onclick="jumpToStage('sec-work', '04 · Our Work')" class="hover:text-marigold transition-colors">04. Our Work (46)</button>
+            <button onclick="jumpToStage('sec-work', '04 · Our Work')" class="hover:text-marigold transition-colors">04. Our Work (47)</button>
             <button onclick="jumpToStage('sec-contact', '05 · Contact')" class="hover:text-marigold transition-colors">05. Contact</button>
           </div>
         </div>
@@ -3228,7 +3245,7 @@
       const callout = document.getElementById('hero-scene-callout');
       if (callout) callout.textContent = `“CLACK! Silence on set... Camera rolling... ACTION! Take ${currentTake}!”`;
 
-      updateAnveshSpeech(`Take ${currentTake} is rolling! Tap any character or explore our 46 reels.`);
+      updateAnveshSpeech(`Take ${currentTake} is rolling! Tap any character or explore our 47 reels.`);
       unlockBadge('clapper', 'Clapperboard Rookie', '🎬');
 
       takeCounter++;
@@ -3313,7 +3330,7 @@
       }
 
       const quips = [
-        'Roll sound! Speed! Action! Have you tried sliding through all 46 reels yet?',
+        'Roll sound! Speed! Action! Have you tried sliding through all 47 reels yet?',
         'Pro tip: click the 3 hidden props on the Home Soundstage (Script, Bulb & Film Reel)!',
         'Meet all 7 Core Crew & 14 Collaborators in the Who We Are section!',
         'Need a viral brand reel, creator engine, or full ad film? Let’s create together!',
@@ -3673,7 +3690,7 @@
       if (studioProgress.labsUsed.size >= 2) unlockBadge('exec', 'Executive Producer', '🏆');
     }
 
-    /* 6. PORTFOLIO DATABASE (36 INSTAGRAM REELS + 10 YOUTUBE FILMS = 46) */
+    /* 6. PORTFOLIO DATABASE (STRICT 47 ITEMS: 36 INSTAGRAM REELS + 11 YOUTUBE PRODUCTIONS) */
     const rawInstagramUrls = [
       'https://www.instagram.com/reel/Da-f49vynlF/?utm_source=ig_web_copy_link&knvt=MzRIODBINWFIZA==&avpt=MzRIODBINWFIZA==',
       'https://www.instagram.com/reel/DbDhL3ohKz4/?utm_source=ig_web_copy_link&dmpr=MzRIODBINWFIZA==&avpt=MzRIODBINWFIZA=',
@@ -3724,6 +3741,7 @@
       'https://youtu.be/nuUHW8JwNI4?si=7NwvgjYS5HXuHecH',
       'https://youtu.be/qPkZjZZpYs?si=1GvO12Az7cCILpeQ',
       'https://youtu.be/b7y9qlq5dR8?si=G9PZVFt7L2X4R6rA',
+      'https://youtu.be/b7y9qlq5dR8?si=G9PZVFt7L2X4R6rA',
     ];
 
     const reelPalette = ['from-cobalt to-blue-950', 'from-vermilion to-red-950', 'from-violet to-purple-950', 'from-emerald to-teal-950', 'from-amber-600 to-stone-900', 'from-sky-600 to-slate-900'];
@@ -3746,7 +3764,7 @@
           type: 'instagram',
           code,
           url,
-          embedUrl: `https://www.instagram.com/reel/${code}/embed/`,
+          embedUrl: `https://www.instagram.com/reel/${code}/embed/captioned/`,
           title: `Instagram Reel #${String(idx + 1).padStart(2, '0')}`,
           subtitle: `Vertical 9:16 Production · Code ${code}`,
           badge: 'INSTAGRAM REEL',
@@ -3763,19 +3781,84 @@
           type: 'youtube',
           code: vid,
           url,
-          thumbUrl: `https://img.youtube.com/vi/${vid}/hqdefault.jpg`,
-          embedUrl: `https://www.youtube.com/embed/${vid}?autoplay=1&rel=0`,
+          thumbUrl: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`,
+          thumbFallbackUrl: `https://i.ytimg.com/vi/${vid}/mqdefault.jpg`,
+          embedUrl: `https://www.youtube.com/embed/${vid}?autoplay=1`,
           title: `YouTube Production #${String(idx + 1).padStart(2, '0')}`,
           subtitle: `Widescreen 16:9 Cinema · ID ${vid}`,
-          badge: 'YOUTUBE FILM',
+          badge: 'YOUTUBE PRODUCTION',
           gradient: 'from-vermilion to-red-950',
-          anveshNote: `Roll the big projector! This YouTube production (${vid}) is ready for full widescreen screening.`,
+          anveshNote: `Roll the big projector! This YouTube production (${vid}) is ready for full 16:9 widescreen screening.`,
         };
       }),
     ];
 
     let filteredPortfolio = [...portfolioDB];
     let currentSlideIdx = 0;
+
+    function handleYtThumbError(img, vid) {
+      if (!img) return;
+      if (!img.dataset.fallbackStep) {
+        img.dataset.fallbackStep = '1';
+        img.src = `https://i.ytimg.com/vi/${vid}/mqdefault.jpg`;
+      } else {
+        img.style.display = 'none';
+      }
+    }
+
+    function onIgFrameLoaded(skelId, iframeEl) {
+      const skel = document.getElementById(skelId);
+      if (skel) {
+        skel.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(() => {
+          if (skel && skel.parentNode) skel.style.display = 'none';
+        }, 420);
+      }
+      if (iframeEl) {
+        iframeEl.classList.remove('opacity-0');
+        iframeEl.classList.add('opacity-100');
+      }
+    }
+
+    function buildIgLiveEmbedHtml(item, skelId, maxWidthClass) {
+      return `
+        <div class="relative w-full ${maxWidthClass} mx-auto aspect-[9/16] min-h-[470px] max-h-[600px] rounded-2xl overflow-hidden border border-white/20 bg-[#080B13] shadow-[0_18px_50px_rgba(0,0,0,0.65)]">
+          <!-- Sleek Dark-Glass Skeleton Loader -->
+          <div id="${skelId}" class="absolute inset-0 z-10 ig-skeleton-shimmer flex flex-col justify-between p-4 transition-opacity duration-500">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-xs">🎞️</span>
+                <div class="space-y-1">
+                  <div class="h-2.5 w-24 rounded-full bg-white/15"></div>
+                  <div class="h-2 w-16 rounded-full bg-white/10"></div>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-black/50 border border-white/15 font-mono text-[9px] text-marigold font-semibold">9:16 LIVE</span>
+            </div>
+            <div class="flex flex-col items-center justify-center gap-3 text-center px-3">
+              <div class="w-12 h-12 rounded-full border-2 border-marigold/40 border-t-marigold animate-spin"></div>
+              <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-frost/90">Loading Instagram Reel</div>
+              <div class="font-mono text-[10px] text-muted">${item.code} · #${String(item.num).padStart(2, '0')} of ${portfolioDB.length}</div>
+            </div>
+            <div class="space-y-2">
+              <div class="h-2.5 w-3/4 rounded-full bg-white/10"></div>
+              <div class="h-2 w-1/2 rounded-full bg-white/10"></div>
+            </div>
+          </div>
+          <!-- Real 9:16 Instagram Live Embed -->
+          <iframe
+            src="${item.embedUrl}"
+            title="${item.title}"
+            class="w-full h-full relative z-0 opacity-0 transition-opacity duration-500 bg-[#080B13]"
+            frameborder="0"
+            scrolling="no"
+            allowtransparency="true"
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            onload="onIgFrameLoaded('${skelId}', this)"
+          ></iframe>
+        </div>
+      `;
+    }
 
     function filterProjector(cat) {
       filteredPortfolio = cat === 'all' ? [...portfolioDB] : portfolioDB.filter((p) => p.type === cat);
@@ -3789,24 +3872,60 @@
         btn.classList.toggle('text-frost', !active);
       });
 
-      renderProjectorSlide(false);
+      renderProjectorSlide(false, false);
       renderPortfolioArchive();
     }
 
     function stepProjector(delta) {
       if (!filteredPortfolio.length) return;
       currentSlideIdx = (currentSlideIdx + delta + filteredPortfolio.length) % filteredPortfolio.length;
-      renderProjectorSlide(true);
+      renderProjectorSlide(true, false);
+      syncActiveArchiveHighlight();
     }
 
-    function selectProjectorItem(index) {
+    function selectProjectorItem(index, autoplayInline = false) {
       currentSlideIdx = index;
-      renderProjectorSlide(true);
+      renderProjectorSlide(true, autoplayInline);
+      syncActiveArchiveHighlight();
       const sec = document.getElementById('projector-active-card');
       if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
-    function renderProjectorSlide(withFX) {
+    function playProjectorYoutubeInline(itemId) {
+      const item = portfolioDB.find((p) => p.id === itemId);
+      if (!item || item.type !== 'youtube') return;
+      playShutter();
+      studioProgress.reelsViewed.add(item.id);
+      if (studioProgress.reelsViewed.size >= 3) unlockBadge('reel', 'Reel Critic', '🎞️');
+
+      const stage = document.getElementById('projector-yt-stage');
+      if (stage) {
+        stage.innerHTML = `
+          <iframe
+            src="${item.embedUrl}"
+            title="${item.title}"
+            class="w-full h-full"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>`;
+      }
+    }
+
+    function syncActiveArchiveHighlight() {
+      const activeItem = filteredPortfolio[currentSlideIdx];
+      const activeId = activeItem ? activeItem.id : null;
+      document.querySelectorAll('[data-archive-id]').forEach((card) => {
+        const isCurrent = card.getAttribute('data-archive-id') === activeId;
+        card.classList.toggle('border-marigold/80', isCurrent);
+        card.classList.toggle('ring-1', isCurrent);
+        card.classList.toggle('ring-marigold/60', isCurrent);
+        const pill = card.querySelector('.archive-now-badge');
+        if (pill) pill.classList.toggle('hidden', !isCurrent);
+      });
+    }
+
+    function renderProjectorSlide(withFX, autoplayInline = false) {
       const item = filteredPortfolio[currentSlideIdx];
       if (!item) return;
 
@@ -3830,53 +3949,94 @@
       const quote = document.getElementById('presenter-quote');
       if (quote) quote.textContent = `“${item.anveshNote}”`;
 
-      const visualBlock =
-        item.type === 'youtube'
-          ? `<div class="relative rounded-2xl overflow-hidden border border-white/20 bg-black aspect-video cursor-pointer group" onclick="openScreeningModal('${item.id}')">
-               <img src="${item.thumbUrl}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'"/>
-               <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
-                 <div class="w-16 h-16 rounded-full bg-vermilion text-white border-2 border-white flex items-center justify-center text-2xl shadow-2xl group-hover:scale-110 transition-transform">▶</div>
+      const container = document.getElementById('projector-active-card');
+      if (!container) return;
+
+      if (item.type === 'youtube') {
+        const ytInner = autoplayInline
+          ? `<iframe
+               src="${item.embedUrl}"
+               title="${item.title}"
+               class="w-full h-full"
+               frameborder="0"
+               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+               allowfullscreen
+             ></iframe>`
+          : `<div class="relative w-full h-full cursor-pointer group" onclick="playProjectorYoutubeInline('${item.id}')">
+               <img
+                 src="${item.thumbUrl}"
+                 alt="${item.title}"
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                 onerror="handleYtThumbError(this, '${item.code}')"
+               />
+               <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/25 flex flex-col items-center justify-center gap-3">
+                 <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-vermilion text-white border-2 border-white flex items-center justify-center text-2xl sm:text-3xl shadow-2xl group-hover:scale-110 transition-transform pl-1">▶</div>
+                 <span class="px-3.5 py-1 rounded-full bg-black/75 border border-white/20 text-frost font-mono text-[11px] font-semibold">Click to Play 16:9 Preview Inline</span>
                </div>
-               <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/80 text-marigold font-mono text-[10px] font-bold">YOUTUBE 16:9 · LIVE EMBED</span>
-             </div>`
-          : `<div class="relative rounded-2xl overflow-hidden border border-white/20 bg-gradient-to-br ${item.gradient} text-white p-6 sm:p-8 flex flex-col justify-between min-h-[240px] cursor-pointer group" onclick="openScreeningModal('${item.id}')">
-               <div class="flex items-center justify-between gap-2">
-                 <span class="px-3 py-1 rounded-full bg-black/40 font-mono text-[10px] font-bold">9:16 VERTICAL REEL</span>
-                 <span class="font-mono text-xs bg-white/15 px-2.5 py-0.5 rounded">${item.code}</span>
-               </div>
-               <div class="my-6 flex items-center gap-4">
-                 <div class="w-16 h-16 rounded-full bg-white text-obsidian flex items-center justify-center text-2xl font-bold shrink-0 group-hover:scale-110 transition-transform shadow-xl">▶</div>
-                 <div>
-                   <div class="font-display text-2xl sm:text-3xl font-bold leading-tight">${item.title}</div>
-                   <div class="text-xs sm:text-sm text-white/85 mt-1">Produced by Anvesh Creations · Tap to preview or launch on Instagram</div>
-                 </div>
-               </div>
-               <div class="flex items-center justify-between text-[11px] font-mono text-white/80">
-                 <span>ANVESH SCREENING ROOM</span>
-                 <span>REEL ${String(item.num).padStart(2, '0')} OF 46</span>
-               </div>
+               <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/80 border border-white/15 text-marigold font-mono text-[10px] font-semibold">YOUTUBE 16:9 · HD PREVIEW</span>
+               <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-vermilion/90 text-white font-mono text-[10px] font-semibold">#${String(item.num).padStart(2, '0')} OF ${portfolioDB.length}</span>
              </div>`;
 
-      const container = document.getElementById('projector-active-card');
-      if (container) {
         container.innerHTML = `
           <div class="anim-card-in space-y-5">
-            ${visualBlock}
+            <div id="projector-yt-stage" class="relative rounded-2xl overflow-hidden border border-white/20 bg-black aspect-video shadow-2xl">
+              ${ytInner}
+            </div>
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
               <div>
-                <div class="flex items-center gap-2 mb-1">
-                  <span class="px-2.5 py-0.5 rounded-full bg-white/15 text-marigold font-mono text-[10px] font-bold">${item.badge}</span>
+                <div class="flex items-center flex-wrap gap-2 mb-1">
+                  <span class="px-2.5 py-0.5 rounded-full bg-vermilion/25 border border-vermilion/40 text-vermilion font-mono text-[10px] font-semibold">${item.badge}</span>
                   <span class="font-mono text-xs text-muted">${item.subtitle}</span>
                 </div>
                 <h3 class="font-display text-xl sm:text-2xl font-bold text-frost">${item.title}</h3>
               </div>
               <div class="flex flex-wrap gap-2.5 shrink-0">
-                <button onclick="openScreeningModal('${item.id}')" class="glass-btn px-4 py-2.5 rounded-full bg-cobalt text-white text-xs font-bold">
-                  ▶ Preview Modal
+                <button onclick="playProjectorYoutubeInline('${item.id}')" class="glass-btn px-4 py-2.5 rounded-full bg-cobalt text-white text-xs font-bold">
+                  ▶ Play Preview
+                </button>
+                <button onclick="openScreeningModal('${item.id}')" class="glass-btn px-4 py-2.5 rounded-full bg-white/10 text-frost text-xs font-bold">
+                  ⤢ Screening Modal
                 </button>
                 <a href="${item.url}" target="_blank" rel="noopener" onclick="playShutter()" class="glass-btn px-4 py-2.5 rounded-full bg-vermilion text-white text-xs font-bold inline-flex items-center gap-1.5">
-                  Open Original Reel / Watch Video ↗
+                  Watch on YouTube ↗
                 </a>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        const skelId = `proj-ig-skel-${item.id}-${Date.now()}`;
+        container.innerHTML = `
+          <div class="anim-card-in grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-6">
+              ${buildIgLiveEmbedHtml(item, skelId, 'max-w-[310px]')}
+            </div>
+            <div class="md:col-span-6 flex flex-col justify-between space-y-5">
+              <div class="space-y-3">
+                <div class="flex items-center flex-wrap gap-2">
+                  <span class="px-2.5 py-1 rounded-full bg-cobalt/25 border border-cobalt/40 text-cobalt font-mono text-[10px] font-semibold">${item.badge}</span>
+                  <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-marigold font-mono text-[10px] font-semibold">REEL #${String(item.num).padStart(2, '0')} OF ${portfolioDB.length}</span>
+                </div>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-frost">${item.title}</h3>
+                <p class="font-mono text-xs text-muted">${item.subtitle}</p>
+                <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-4">
+                  <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-marigold mb-1.5">Director’s Screening Note</div>
+                  <p class="text-xs sm:text-sm text-frost/90 leading-relaxed">${item.anveshNote}</p>
+                </div>
+              </div>
+
+              <div class="space-y-2.5">
+                <button onclick="openScreeningModal('${item.id}')" class="glass-btn w-full px-4 py-3 rounded-full bg-cobalt text-white text-xs font-bold">
+                  ⤢ Expand in Screening Room Modal
+                </button>
+                <a href="${item.url}" target="_blank" rel="noopener" onclick="playShutter()" class="glass-btn w-full px-4 py-3 rounded-full bg-vermilion text-white text-xs font-bold inline-flex items-center justify-center gap-1.5">
+                  Open on Instagram ↗
+                </a>
+              </div>
+
+              <div class="flex items-center justify-between pt-3 border-t border-white/10 font-mono text-[10px] text-muted">
+                <span>LIVE 9:16 EMBED ACTIVE</span>
+                <span>ANVESH CREATIONS</span>
               </div>
             </div>
           </div>
@@ -3888,41 +4048,76 @@
       const grid = document.getElementById('portfolio-archive-grid');
       if (!grid) return;
 
+      const activeId = filteredPortfolio[currentSlideIdx] ? filteredPortfolio[currentSlideIdx].id : null;
+
       grid.innerHTML = filteredPortfolio
         .map((item, idx) => {
+          const isCurrent = item.id === activeId;
+          const numStr = String(item.num).padStart(2, '0');
+
           const thumb =
             item.type === 'youtube'
-              ? `<div class="h-32 bg-black relative overflow-hidden border-b border-white/15">
-                   <img src="${item.thumbUrl}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.style.display='none'"/>
-                   <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-vermilion text-white font-mono text-[9px] font-bold">YOUTUBE</span>
-                   <span class="absolute bottom-2 right-2 w-8 h-8 rounded-full bg-white text-obsidian flex items-center justify-center text-xs font-bold">▶</span>
+              ? `<div class="relative aspect-video bg-[#080B13] overflow-hidden border-b border-white/15">
+                   <img
+                     src="${item.thumbUrl}"
+                     alt="${item.title}"
+                     loading="lazy"
+                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                     onerror="handleYtThumbError(this, '${item.code}')"
+                   />
+                   <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+                   <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-vermilion text-white font-mono text-[9px] font-semibold">YOUTUBE · 16:9</span>
+                   <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-black/75 border border-white/15 text-frost font-mono text-[9px] font-semibold">#${numStr}</span>
+                   <span class="archive-now-badge ${isCurrent ? '' : 'hidden'} absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded bg-marigold text-obsidian font-mono text-[9px] font-bold">ON PROJECTOR</span>
+                   <span class="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-white text-obsidian flex items-center justify-center text-xs font-bold shadow-lg group-hover:scale-110 transition-transform pl-0.5">▶</span>
                  </div>`
-              : `<div class="h-28 bg-gradient-to-br ${item.gradient} text-white p-4 flex flex-col justify-between border-b border-white/15">
-                   <div class="flex items-center justify-between">
-                     <span class="px-2 py-0.5 rounded bg-black/40 font-mono text-[9px] font-bold">IG REEL</span>
-                     <span class="font-mono text-[10px] opacity-85">#${String(item.num).padStart(2, '0')}</span>
-                   </div>
-                   <div class="flex items-center justify-between">
-                     <span class="font-mono text-[11px] truncate max-w-[140px]">${item.code}</span>
-                     <span class="w-8 h-8 rounded-full bg-white text-obsidian flex items-center justify-center text-xs font-bold group-hover:scale-110 transition-transform">▶</span>
+              : `<div class="relative h-56 bg-[#070A12] overflow-hidden border-b border-white/15 flex items-center justify-center p-3">
+                   <div class="absolute inset-0 bg-gradient-to-br ${item.gradient} opacity-25"></div>
+                   <span class="absolute top-2.5 left-2.5 z-10 px-2 py-0.5 rounded bg-black/70 border border-white/15 text-frost font-mono text-[9px] font-semibold">IG REEL · 9:16</span>
+                   <span class="absolute top-2.5 right-2.5 z-10 px-2 py-0.5 rounded bg-black/70 border border-white/15 text-marigold font-mono text-[9px] font-semibold">#${numStr}</span>
+                   <span class="archive-now-badge ${isCurrent ? '' : 'hidden'} absolute bottom-2.5 left-2.5 z-10 px-2 py-0.5 rounded bg-marigold text-obsidian font-mono text-[9px] font-bold">ON PROJECTOR</span>
+                   <!-- Visual 9:16 Vertical Reel Preview Frame -->
+                   <div class="relative z-0 h-full aspect-[9/16] rounded-xl overflow-hidden border border-white/25 bg-gradient-to-br ${item.gradient} shadow-[0_10px_28px_rgba(0,0,0,0.65)] p-2.5 flex flex-col justify-between group-hover:scale-[1.03] transition-transform duration-300">
+                     <div class="flex items-center justify-between text-[8px] font-mono text-white/85">
+                       <span class="w-1.5 h-1.5 rounded-full bg-vermilion animate-pulse"></span>
+                       <span>9:16</span>
+                     </div>
+                     <div class="flex flex-col items-center justify-center gap-1.5">
+                       <span class="w-9 h-9 rounded-full bg-white/95 text-obsidian flex items-center justify-center text-xs font-bold shadow-lg group-hover:scale-110 transition-transform pl-0.5">▶</span>
+                       <span class="font-mono text-[8px] text-white/90 tracking-wider bg-black/35 px-1.5 py-0.5 rounded truncate max-w-full">${item.code}</span>
+                     </div>
+                     <div class="space-y-1">
+                       <div class="h-1 w-full rounded-full bg-white/30 overflow-hidden">
+                         <div class="h-full w-2/3 bg-marigold rounded-full"></div>
+                       </div>
+                       <div class="text-[7px] font-mono text-white/75 text-center tracking-widest">REEL #${numStr}</div>
+                     </div>
                    </div>
                  </div>`;
 
           return `
-          <div class="glass-panel glass-card-hover rounded-2xl overflow-hidden flex flex-col justify-between group">
-            <div onclick="selectProjectorItem(${idx})" class="cursor-pointer">
+          <div data-archive-id="${item.id}" class="glass-panel glass-card-hover rounded-2xl overflow-hidden flex flex-col justify-between group ${isCurrent ? 'border-marigold/80 ring-1 ring-marigold/60' : ''}">
+            <div onclick="selectProjectorItem(${idx}, true)" class="cursor-pointer">
               ${thumb}
               <div class="p-3.5">
-                <div class="font-display text-sm font-bold text-frost leading-snug">${item.title}</div>
-                <div class="text-[11px] text-muted mt-0.5 truncate">${item.subtitle}</div>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="font-display text-sm font-bold text-frost leading-snug truncate">${item.title}</div>
+                  <button
+                    type="button"
+                    onclick="event.stopPropagation(); openScreeningModal('${item.id}')"
+                    title="Open in Screening Room Modal"
+                    class="w-6 h-6 rounded-full bg-white/10 hover:bg-cobalt text-frost text-[10px] font-bold flex items-center justify-center shrink-0 transition-colors"
+                  >⤢</button>
+                </div>
+                <div class="text-[11px] font-mono text-muted mt-0.5 truncate">${item.subtitle}</div>
               </div>
             </div>
             <div class="px-3.5 pb-3.5 flex items-center gap-2">
-              <button onclick="openScreeningModal('${item.id}')" class="flex-1 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold text-frost hover:bg-marigold hover:text-obsidian transition-colors">
-                Preview
+              <button onclick="selectProjectorItem(${idx}, true)" class="flex-1 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold text-frost hover:bg-marigold hover:text-obsidian transition-colors">
+                ▶ Live Preview
               </button>
               <a href="${item.url}" target="_blank" rel="noopener" onclick="playShutter()" class="flex-1 py-1.5 rounded-full bg-cobalt text-white text-center text-[11px] font-bold hover:bg-vermilion transition-colors">
-                Watch ↗
+                Open Link ↗
               </a>
             </div>
           </div>`;
@@ -3959,10 +4154,13 @@
       studioProgress.reelsViewed.add(item.id);
       if (studioProgress.reelsViewed.size >= 3) unlockBadge('reel', 'Reel Critic', '🎞️');
 
-      document.getElementById('sm-badge').textContent = item.badge;
+      document.getElementById('sm-badge').textContent = `${item.badge} · #${String(item.num).padStart(2, '0')} OF ${portfolioDB.length}`;
       document.getElementById('sm-title').textContent = item.title;
       document.getElementById('sm-sub').textContent = `${item.subtitle} — ${item.anveshNote}`;
-      document.getElementById('sm-external-link').href = item.url;
+
+      const extLink = document.getElementById('sm-external-link');
+      extLink.href = item.url;
+      extLink.textContent = item.type === 'instagram' ? 'Open on Instagram ↗' : 'Watch on YouTube ↗';
 
       const wrap = document.getElementById('sm-player-wrap');
       if (item.type === 'youtube') {
@@ -3973,23 +4171,17 @@
               title="${item.title}"
               class="w-full h-full"
               frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowfullscreen
             ></iframe>
           </div>`;
       } else {
+        const skelId = `modal-ig-skel-${item.id}-${Date.now()}`;
         wrap.innerHTML = `
-          <div class="bg-[#0B0E17] p-4 sm:p-6 flex flex-col items-center justify-center gap-4">
-            <iframe
-              src="${item.embedUrl}"
-              title="${item.title}"
-              class="w-full max-w-[340px] h-[440px] rounded-xl border border-white/20 bg-black"
-              frameborder="0"
-              scrolling="no"
-              allowtransparency="true"
-            ></iframe>
+          <div class="bg-[#070A12] p-4 sm:p-6 flex flex-col items-center justify-center gap-3.5">
+            ${buildIgLiveEmbedHtml(item, skelId, 'max-w-[340px]')}
             <p class="text-[11px] text-muted text-center">
-              If Instagram restricts inline preview in your browser, click <strong class="text-frost">“Open Original Video / Reel ↗”</strong> below to view directly.
+              Prefer full-screen native audio? Tap <strong class="text-frost">“Open on Instagram ↗”</strong> below using the original link.
             </p>
           </div>`;
       }
@@ -4156,7 +4348,7 @@
         'sec-home': 'Stage 01 is live! Tap any character, hidden prop, or director control!',
         'sec-who': 'Meet our 7 Core Crew members and 14 specialist associates!',
         'sec-what': 'Try our 9:16 Reel Phone Simulator & Cinema Pipeline Lab!',
-        'sec-work': 'Welcome to the Screening Room! Slide through all 46 reels & YouTube films with me!',
+        'sec-work': 'Welcome to the Screening Room! Slide through all 47 reels & YouTube films with me!',
         'sec-contact': 'Ready to roll cameras on your brand? Fill out our Call Sheet!',
       };
       const secObs = new IntersectionObserver(
