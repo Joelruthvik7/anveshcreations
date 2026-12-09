@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Anvesh Creations — Content. Strategy. Production.</title>
 
-  <!-- Google Fonts: Syne, Fraunces (Italic Editorial Serif), Plus Jakarta Sans, Caveat, Space Mono -->
+  <!-- Google Fonts: Space Grotesk, Instrument Serif, Plus Jakarta Sans, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
 
@@ -31,11 +31,10 @@
             violet: '#8B5CF6',
           },
           fontFamily: {
-            display: ['Syne', 'sans-serif'],
-            serif: ['Fraunces', 'Georgia', 'serif'],
+            display: ['Space Grotesk', 'Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Instrument Serif', 'Georgia', 'serif'],
             sans: ['Plus Jakarta Sans', 'sans-serif'],
-            hand: ['Caveat', 'cursive'],
-            mono: ['Space Mono', 'monospace'],
+            mono: ['JetBrains Mono', 'monospace'],
           },
         },
       },
@@ -122,26 +121,33 @@
       transform: translateY(0px);
     }
 
+    .font-display {
+      font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+    }
+
     /* Stepped Editorial Headlines */
     .stepped-heading {
       display: flex;
       flex-direction: column;
-      gap: 0.14rem;
+      gap: 0.16rem;
     }
     .stepped-top {
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.06;
+      font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
       color: #f8fafc;
     }
     .stepped-sub {
-      font-family: 'Fraunces', Georgia, serif;
+      font-family: 'Instrument Serif', Georgia, serif;
       font-style: italic;
-      font-weight: 500;
-      letter-spacing: -0.015em;
-      line-height: 1.15;
-      padding-left: clamp(0.65rem, 4vw, 4rem);
+      font-weight: 400;
+      letter-spacing: 0.005em;
+      line-height: 1.12;
+      padding-left: clamp(0.65rem, 4vw, 3.5rem);
     }
 
     /* Desktop Dropdown Menus */
@@ -495,8 +501,8 @@
     <div class="wipe-layer layer-2"></div>
     <div class="wipe-layer layer-3"></div>
     <div class="wipe-layer layer-4">
-      <span class="font-hand text-3xl text-vermilion -rotate-2">rolling the next soundstage...</span>
-      <span id="curtain-destination" class="font-display text-2xl sm:text-4xl font-extrabold text-frost tracking-tight">
+      <span class="font-mono text-xs uppercase tracking-[0.22em] text-vermilion font-semibold">Rolling the Next Soundstage...</span>
+      <span id="curtain-destination" class="font-display text-2xl sm:text-4xl font-bold text-frost tracking-tight">
         Anvesh Creations
       </span>
     </div>
@@ -513,7 +519,7 @@
       <span id="toast-icon" class="text-xl">🏆</span>
       <div class="leading-tight">
         <div class="font-mono text-[10px] font-bold uppercase tracking-wider">Studio Badge Unlocked!</div>
-        <div id="toast-title" class="font-display text-sm font-extrabold">Clapperboard Rookie</div>
+        <div id="toast-title" class="font-display text-sm font-bold">Clapperboard Rookie</div>
       </div>
     </div>
   </div>
@@ -529,7 +535,7 @@
       <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-white/15">
         <div>
           <span class="font-mono text-[10px] font-bold text-marigold uppercase tracking-wider">Director's Studio Pass</span>
-          <h4 class="font-display text-base font-extrabold text-frost">Quest Tracker</h4>
+          <h4 class="font-display text-base font-bold text-frost">Quest Tracker</h4>
         </div>
         <button onclick="toggleStudioPass(false)" class="w-7 h-7 rounded-full bg-white/10 border border-white/20 text-xs font-bold">✕</button>
       </div>
@@ -605,8 +611,8 @@
       id="anvesh-bubble"
       class="speech-bubble mb-1.5 max-w-[215px] sm:max-w-[230px] glass-panel text-frost rounded-2xl rounded-br-sm px-3 py-2 text-[11px] font-medium leading-snug"
     >
-      <div class="flex items-center justify-between gap-2 mb-0.5">
-        <span class="font-hand text-base text-marigold font-bold leading-none">Anvesh · Managing Director</span>
+      <div class="flex items-center justify-between gap-2 mb-1">
+        <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-marigold font-semibold leading-none">Anvesh · Managing Director</span>
         <button onclick="toggleAnveshBubble()" class="text-[10px] text-muted hover:text-frost font-mono" title="Hide tip">✕</button>
       </div>
       <span id="anvesh-line">Welcome to our dark-stage cinema studio! Click ACTION or tap me for real film foley!</span>
@@ -674,8 +680,8 @@
         class="text-left focus:outline-none flex flex-col leading-none shrink-0"
         aria-label="Anvesh Creations Home"
       >
-        <span class="font-display text-lg sm:text-2xl font-extrabold tracking-tight text-frost">
-          Anvesh <span class="font-serif italic font-medium text-marigold">Creations</span>
+        <span class="font-display text-lg sm:text-2xl font-bold tracking-tight text-frost">
+          Anvesh <span class="font-serif italic font-normal text-marigold">Creations</span>
         </span>
         <span class="font-mono text-[9px] sm:text-[10px] tracking-[0.18em] text-vermilion font-bold mt-0.5 uppercase">
           Content · Strategy · Production
@@ -792,23 +798,23 @@
     class="fixed inset-0 z-40 bg-obsidian/95 backdrop-blur-2xl pt-24 px-6 pb-10 flex flex-col justify-between translate-x-full transition-transform duration-500 ease-out xl:hidden overflow-y-auto"
   >
     <div class="space-y-4">
-      <div class="font-hand text-2xl text-marigold -rotate-1 pb-2 border-b border-white/15">
-        jump to any soundstage
+      <div class="font-mono text-xs uppercase tracking-[0.2em] text-marigold font-semibold pb-2 border-b border-white/15">
+        Jump to Any Soundstage
       </div>
       <nav class="flex flex-col space-y-3">
-        <button onclick="toggleMobileDrawer(false); jumpToStage('sec-home', '01 · Live Soundstage');" class="text-left font-display text-2xl font-extrabold text-frost flex items-center justify-between py-2 border-b border-white/10">
+        <button onclick="toggleMobileDrawer(false); jumpToStage('sec-home', '01 · Live Soundstage');" class="text-left font-display text-2xl font-bold text-frost flex items-center justify-between py-2 border-b border-white/10">
           <span>01. Home</span><span class="font-mono text-xs text-cobalt">SET</span>
         </button>
-        <button onclick="toggleMobileDrawer(false); jumpToStage('sec-who', '02 · Who We Are');" class="text-left font-display text-2xl font-extrabold text-frost flex items-center justify-between py-2 border-b border-white/10">
+        <button onclick="toggleMobileDrawer(false); jumpToStage('sec-who', '02 · Who We Are');" class="text-left font-display text-2xl font-bold text-frost flex items-center justify-between py-2 border-b border-white/10">
           <span>02. Who We Are</span><span class="font-mono text-xs text-vermilion">CREW</span>
         </button>
-        <button onclick="toggleMobileDrawer(false); jumpToStage('sec-what', '03 · What We Do');" class="text-left font-display text-2xl font-extrabold text-frost flex items-center justify-between py-2 border-b border-white/10">
+        <button onclick="toggleMobileDrawer(false); jumpToStage('sec-what', '03 · What We Do');" class="text-left font-display text-2xl font-bold text-frost flex items-center justify-between py-2 border-b border-white/10">
           <span>03. What We Do</span><span class="font-mono text-xs text-marigold">LAB</span>
         </button>
-        <button onclick="toggleMobileDrawer(false); jumpToStage('sec-work', '04 · Our Work');" class="text-left font-display text-2xl font-extrabold text-frost flex items-center justify-between py-2 border-b border-white/10">
+        <button onclick="toggleMobileDrawer(false); jumpToStage('sec-work', '04 · Our Work');" class="text-left font-display text-2xl font-bold text-frost flex items-center justify-between py-2 border-b border-white/10">
           <span>04. Our Work (46 Reels)</span><span class="font-mono text-xs text-emerald">PROJECTOR</span>
         </button>
-        <button onclick="toggleMobileDrawer(false); jumpToStage('sec-contact', '05 · Contact');" class="text-left font-display text-2xl font-extrabold text-frost flex items-center justify-between py-2 border-b border-white/10">
+        <button onclick="toggleMobileDrawer(false); jumpToStage('sec-contact', '05 · Contact');" class="text-left font-display text-2xl font-bold text-frost flex items-center justify-between py-2 border-b border-white/10">
           <span>05. Contact</span><span class="font-mono text-xs text-violet">SLATE</span>
         </button>
       </nav>
@@ -848,28 +854,28 @@
             <span class="text-xs sm:text-sm font-bold text-frost">
               Playable Dark-Glass Creative Studio &amp; Production Universe
             </span>
-            <span class="hidden md:inline-block font-hand text-xl text-marigold -rotate-1">
-              (tap characters, props &amp; director buttons for real film foley!)
+            <span class="hidden md:inline-block font-serif italic text-[19px] text-marigold tracking-wide">
+              (tap characters, props &amp; director buttons for real film foley)
             </span>
           </div>
           <div class="flex items-center gap-2.5 font-mono text-xs">
             <span class="hidden sm:inline text-muted">24 FPS · HYDERABAD STUDIO</span>
-            <span id="live-tc" class="px-3 py-1 rounded-lg bg-white/10 border border-white/20 text-marigold font-bold">TC 01:00:00:00</span>
+            <span id="live-tc" class="px-3 py-1 rounded-lg bg-white/10 border border-white/20 text-marigold font-semibold">TC 01:00:00:00</span>
           </div>
         </div>
 
         <!-- Stepped Editorial Headline + CTA -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-8">
-          <div class="lg:col-span-8 space-y-2">
-            <div class="font-hand text-2xl sm:text-3xl text-vermilion -rotate-1">
-              lights, camera, playable soundstage
+          <div class="lg:col-span-8 space-y-2.5">
+            <div class="font-mono text-xs uppercase tracking-[0.2em] text-vermilion font-semibold">
+              Lights, Camera, Playable Soundstage
             </div>
             <h1 class="stepped-heading">
-              <span class="stepped-top text-4xl sm:text-5xl xl:text-[62px]">
-                we build brands people love,
+              <span class="stepped-top text-4xl sm:text-5xl xl:text-[60px]">
+                We Build Brands People Love,
               </span>
-              <span class="stepped-sub text-3xl sm:text-5xl xl:text-[54px] text-marigold">
-                and stories they can't stop watching.
+              <span class="stepped-sub text-4xl sm:text-[52px] xl:text-[62px] text-marigold">
+                And Stories They Can’t Stop Watching.
               </span>
             </h1>
           </div>
@@ -903,7 +909,7 @@
           <div class="bg-white/5 border-b border-white/15 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2.5">
               <span class="px-2.5 py-0.5 rounded-full bg-cobalt text-white font-mono text-[11px] font-bold">STAGE 01</span>
-              <span id="hero-scene-callout" class="font-hand text-xl sm:text-2xl text-frost font-bold">
+              <span id="hero-scene-callout" class="font-serif italic text-lg sm:text-[21px] text-frost font-normal tracking-wide">
                 “Click any character or glowing prop on set — even the floating script!”
               </span>
             </div>
@@ -943,7 +949,7 @@
                   <line x1="10" y1="16" x2="42" y2="16" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
                   <line x1="10" y1="28" x2="36" y2="28" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
                   <line x1="10" y1="39" x2="38" y2="39" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
-                  <text x="26" y="56" text-anchor="middle" fill="#FF4D2D" font-family="Caveat" font-size="14" font-weight="700">SCRIPT</text>
+                  <text x="26" y="55" text-anchor="middle" fill="#FF4D2D" font-family="JetBrains Mono" font-size="9.5" font-weight="600" letter-spacing="0.06em">SCRIPT</text>
                 </g>
               </g>
 
@@ -1094,7 +1100,7 @@
               </g>
 
               <!-- STAGE FLOOR CHARACTER LABELS (cleanly anchored in dark floor strip at y=386, below dolly track) -->
-              <g pointer-events="none" font-family="Space Mono" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="0.06em">
+              <g pointer-events="none" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="0.06em">
                 <text x="172" y="386" fill="#F8FAFC">DIRECTOR</text>
                 <text x="415" y="386" fill="#10B981">DOP / CAMERA</text>
                 <text x="640" y="386" fill="#F59E0B">ANVESH</text>
@@ -1131,15 +1137,15 @@
         </div>
       </div>
 
-      <!-- THREE DOORS, ONE PLAYFUL ROOF -->
+      <!-- THREE DOORS, ONE CREATIVE ROOF -->
       <div class="border-t border-white/15 py-16 sm:py-20 bg-black/35">
         <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal-up">
             <div>
-              <div class="font-hand text-2xl text-marigold -rotate-1 mb-1">hover or tap any studio door to peek inside</div>
+              <div class="font-mono text-xs uppercase tracking-[0.2em] text-marigold font-semibold mb-2">Hover or Tap Any Studio Door to Peek Inside</div>
               <h2 class="stepped-heading">
-                <span class="stepped-top text-3xl sm:text-5xl">three doors,</span>
-                <span class="stepped-sub text-3xl sm:text-5xl text-vermilion">one playful roof.</span>
+                <span class="stepped-top text-3xl sm:text-5xl">Three Doors,</span>
+                <span class="stepped-sub text-4xl sm:text-[54px] text-vermilion">One Creative Roof.</span>
               </h2>
             </div>
             <p class="max-w-sm text-sm text-muted">
@@ -1149,7 +1155,7 @@
 
           <div class="bg-white/10 backdrop-blur-md text-frost rounded-t-3xl px-6 py-3 flex items-center justify-between border border-white/15">
             <span class="font-mono text-xs tracking-wider text-marigold">STAGE A · STAGE B · STAGE C</span>
-            <span class="font-hand text-xl text-white">ANVESH CREATIONS SOUNDSTAGE ROOF</span>
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-white font-semibold">Anvesh Creations Soundstage Roof</span>
             <span class="font-mono text-xs text-muted hidden sm:inline">ALL UNDER ONE ROOF</span>
           </div>
 
@@ -1163,8 +1169,8 @@
             >
               <div>
                 <div class="flex items-center justify-between mb-4">
-                  <span class="px-3 py-1 rounded-full bg-cobalt/20 text-cobalt font-mono text-xs font-bold">DOOR 01 · STAGE A</span>
-                  <span class="font-hand text-xl text-cobalt">peek inside →</span>
+                  <span class="px-3 py-1 rounded-full bg-cobalt/20 text-cobalt font-mono text-xs font-semibold">DOOR 01 · STAGE A</span>
+                  <span class="font-serif italic text-lg text-cobalt tracking-wide">Peek Inside →</span>
                 </div>
                 <div class="relative h-52 rounded-2xl bg-black/60 border border-white/20 overflow-hidden mb-5">
                   <svg viewBox="0 0 320 200" class="w-full h-full" fill="none">
@@ -1175,7 +1181,7 @@
                     </g>
                     <g transform="translate(120, 48)">
                       <rect x="14" y="54" width="52" height="52" rx="10" fill="#FF4D2D" stroke="#FFFFFF" stroke-width="2"/>
-                      <text x="40" y="85" text-anchor="middle" fill="#FFFFFF" font-family="Syne" font-weight="800" font-size="13">BRAND</text>
+                      <text x="40" y="85" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk" font-weight="700" font-size="12">BRAND</text>
                       <circle cx="40" cy="30" r="18" fill="#FDE68A"/>
                       <circle cx="34" cy="28" r="2.2" fill="#06080D"/>
                       <circle cx="46" cy="28" r="2.2" fill="#06080D"/>
@@ -1189,13 +1195,13 @@
                       <span class="w-3 h-3 rounded-full bg-marigold"></span>
                     </div>
                     <div class="text-center">
-                      <div class="font-display text-2xl font-extrabold">Brand Solutions</div>
-                      <div class="font-hand text-xl text-amber-200">strategy · ugc · reels</div>
+                      <div class="font-display text-2xl font-bold">Brand Solutions</div>
+                      <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-amber-200 mt-1.5">Strategy · UGC · Reels</div>
                     </div>
                     <div class="flex justify-end"><div class="w-3.5 h-3.5 rounded-full bg-marigold"></div></div>
                   </div>
                 </div>
-                <h3 class="font-display text-2xl font-extrabold text-frost mb-2">Brand Solutions</h3>
+                <h3 class="font-display text-2xl font-bold text-frost mb-2">Brand Solutions</h3>
                 <p class="text-sm text-muted mb-5">Positioning, relatable UGC, scroll-stopping reels, performance creatives, and commercial ad shoots.</p>
               </div>
               <span class="inline-flex items-center gap-2 text-sm font-bold text-cobalt group-hover:translate-x-1 transition-transform">Open Brand Lab →</span>
@@ -1210,8 +1216,8 @@
             >
               <div>
                 <div class="flex items-center justify-between mb-4">
-                  <span class="px-3 py-1 rounded-full bg-marigold/20 text-marigold font-mono text-xs font-bold">DOOR 02 · STAGE B</span>
-                  <span class="font-hand text-xl text-marigold">peek inside →</span>
+                  <span class="px-3 py-1 rounded-full bg-marigold/20 text-marigold font-mono text-xs font-semibold">DOOR 02 · STAGE B</span>
+                  <span class="font-serif italic text-lg text-marigold tracking-wide">Peek Inside →</span>
                 </div>
                 <div class="relative h-52 rounded-2xl bg-black/60 border border-white/20 overflow-hidden mb-5">
                   <svg viewBox="0 0 320 200" class="w-full h-full" fill="none">
@@ -1227,22 +1233,22 @@
                     </g>
                     <g class="anim-float" transform="translate(224, 44)">
                       <rect x="0" y="0" width="60" height="32" rx="16" fill="#10B981"/>
-                      <text x="30" y="21" text-anchor="middle" fill="#FFFFFF" font-family="Space Mono" font-weight="700" font-size="11">▶ LIVE</text>
+                      <text x="30" y="21" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono" font-weight="600" font-size="11">▶ LIVE</text>
                     </g>
                   </svg>
                   <div class="door-leaf absolute inset-0 bg-gradient-to-br from-marigold to-amber-700 text-obsidian p-5 flex flex-col justify-between border-r border-white/25">
                     <div class="flex items-center justify-between">
-                      <span class="font-mono text-xs bg-black/15 px-2.5 py-1 rounded font-bold">02</span>
+                      <span class="font-mono text-xs bg-black/15 px-2.5 py-1 rounded font-semibold">02</span>
                       <span class="w-3 h-3 rounded-full bg-vermilion"></span>
                     </div>
                     <div class="text-center">
-                      <div class="font-display text-2xl font-extrabold">Creator Growth</div>
-                      <div class="font-hand text-xl text-obsidian/85">niche · scripts · scale</div>
+                      <div class="font-display text-2xl font-bold">Creator Growth</div>
+                      <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-obsidian/85 mt-1.5 font-semibold">Niche · Scripts · Scale</div>
                     </div>
                     <div class="flex justify-end"><div class="w-3.5 h-3.5 rounded-full bg-obsidian"></div></div>
                   </div>
                 </div>
-                <h3 class="font-display text-2xl font-extrabold text-frost mb-2">Creator Management</h3>
+                <h3 class="font-display text-2xl font-bold text-frost mb-2">Creator Management</h3>
                 <p class="text-sm text-muted mb-5">Personal branding, niche architecture, scripting, studio shoots, editing, and full Instagram &amp; YouTube growth.</p>
               </div>
               <span class="inline-flex items-center gap-2 text-sm font-bold text-marigold group-hover:translate-x-1 transition-transform">Open Creator Engine →</span>
@@ -1257,8 +1263,8 @@
             >
               <div>
                 <div class="flex items-center justify-between mb-4">
-                  <span class="px-3 py-1 rounded-full bg-vermilion/20 text-vermilion font-mono text-xs font-bold">DOOR 03 · STAGE C</span>
-                  <span class="font-hand text-xl text-vermilion">peek inside →</span>
+                  <span class="px-3 py-1 rounded-full bg-vermilion/20 text-vermilion font-mono text-xs font-semibold">DOOR 03 · STAGE C</span>
+                  <span class="font-serif italic text-lg text-vermilion tracking-wide">Peek Inside →</span>
                 </div>
                 <div class="relative h-52 rounded-2xl bg-black/60 border border-white/20 overflow-hidden mb-5">
                   <svg viewBox="0 0 320 200" class="w-full h-full" fill="none">
@@ -1280,13 +1286,13 @@
                       <span class="w-3 h-3 rounded-full bg-white"></span>
                     </div>
                     <div class="text-center">
-                      <div class="font-display text-2xl font-extrabold">Production House</div>
-                      <div class="font-hand text-xl text-amber-100">ads · shows · cinema</div>
+                      <div class="font-display text-2xl font-bold">Production House</div>
+                      <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-amber-100 mt-1.5">Ads · Shows · Cinema</div>
                     </div>
                     <div class="flex justify-end"><div class="w-3.5 h-3.5 rounded-full bg-marigold"></div></div>
                   </div>
                 </div>
-                <h3 class="font-display text-2xl font-extrabold text-frost mb-2">Production House</h3>
+                <h3 class="font-display text-2xl font-bold text-frost mb-2">Production House</h3>
                 <p class="text-sm text-muted mb-5">Advertisement films, YouTube shows, web series, OTT projects, and seamless pre-to-post cinema execution.</p>
               </div>
               <span class="inline-flex items-center gap-2 text-sm font-bold text-vermilion group-hover:translate-x-1 transition-transform">Open Cinema Pipeline →</span>
@@ -1300,10 +1306,10 @@
         <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 reveal-up">
             <div>
-              <div class="font-hand text-2xl text-emerald -rotate-1 mb-1">scroll or tap any isometric studio stop to drive our cinema van</div>
+              <div class="font-mono text-xs uppercase tracking-[0.2em] text-emerald font-semibold mb-2">Scroll or Tap Any Isometric Studio Stop to Drive Our Cinema Van</div>
               <h2 class="stepped-heading">
-                <span class="stepped-top text-3xl sm:text-5xl">five stops,</span>
-                <span class="stepped-sub text-3xl sm:text-5xl text-marigold">one creative road trip.</span>
+                <span class="stepped-top text-3xl sm:text-5xl">Five Stops,</span>
+                <span class="stepped-sub text-4xl sm:text-[54px] text-marigold">One Creative Road Trip.</span>
               </h2>
             </div>
             <span id="roadmap-live-indicator" class="px-4 py-2 rounded-full bg-white/10 border border-white/20 font-mono text-xs font-bold text-frost inline-flex items-center gap-2 self-start md:self-auto">
@@ -1323,7 +1329,7 @@
                     <span class="w-2 h-2 rounded-full bg-marigold"></span>
                     <span>ANVESH CREATIONS</span>
                   </div>
-                  <h3 class="font-display text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-frost leading-tight">
+                  <h3 class="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-frost leading-tight">
                     THE CREATIVE JOURNEY: <span class="text-transparent bg-clip-text bg-gradient-to-r from-cobalt via-marigold to-emerald">FROM SCRIPT TO SCALE</span>
                   </h3>
                 </div>
@@ -1427,9 +1433,9 @@
 
                   <!-- Subtle Background Film Horizon Lines & Studio Markers -->
                   <line x1="20" y1="538" x2="1180" y2="538" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
-                  <text x="32" y="530" fill="rgba(148,163,184,0.45)" font-family="Space Mono" font-size="9.5" letter-spacing="0.14em">BACKLOT SECTOR A · SCRIPTING</text>
-                  <text x="530" y="530" fill="rgba(148,163,184,0.45)" font-family="Space Mono" font-size="9.5" letter-spacing="0.14em">CENTER STAGE · PRODUCTION</text>
-                  <text x="980" y="530" fill="rgba(148,163,184,0.45)" font-family="Space Mono" font-size="9.5" letter-spacing="0.14em">LAUNCHPAD · SCALE</text>
+                  <text x="32" y="530" fill="rgba(148,163,184,0.45)" font-family="JetBrains Mono" font-size="9.5" letter-spacing="0.14em">BACKLOT SECTOR A · SCRIPTING</text>
+                  <text x="530" y="530" fill="rgba(148,163,184,0.45)" font-family="JetBrains Mono" font-size="9.5" letter-spacing="0.14em">CENTER STAGE · PRODUCTION</text>
+                  <text x="980" y="530" fill="rgba(148,163,184,0.45)" font-family="JetBrains Mono" font-size="9.5" letter-spacing="0.14em">LAUNCHPAD · SCALE</text>
 
                   <!-- ============================================================= -->
                   <!-- WINDING S-CURVE ISOMETRIC ASPHALT STUDIO ROAD                 -->
@@ -1537,7 +1543,7 @@
                   <g transform="translate(232, 224)" opacity="0.9">
                     <line x1="16" y1="12" x2="16" y2="44" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
                     <polygon points="4,8 38,8 45,15 38,22 4,22" fill="#0F172A" stroke="#F59E0B" stroke-width="1.4"/>
-                    <text x="22" y="18" text-anchor="middle" fill="#F59E0B" font-family="Space Mono" font-size="6.8" font-weight="700">STAGE 02</text>
+                    <text x="22" y="18" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono" font-size="6.8" font-weight="700">STAGE 02</text>
                   </g>
 
                   <!-- Roadside Prop 3: Miniature Director's Chair & Camera Tripod (Bottom Center-Left) -->
@@ -1560,7 +1566,7 @@
                   <g transform="translate(756, 462)" opacity="0.92">
                     <ellipse cx="22" cy="34" rx="30" ry="8" fill="rgba(0,0,0,0.5)"/>
                     <rect x="2" y="18" width="24" height="15" rx="2.5" fill="#0F172A" stroke="#8B5CF6" stroke-width="1.4"/>
-                    <text x="14" y="28" text-anchor="middle" fill="#C4B5FD" font-family="Space Mono" font-size="6" font-weight="700">LENS</text>
+                    <text x="14" y="28" text-anchor="middle" fill="#C4B5FD" font-family="JetBrains Mono" font-size="6" font-weight="700">LENS</text>
                     <path d="M34 15 C34 10, 44 10, 44 15 L45 32 L33 32 Z" fill="#10B981" stroke="#F8FAFC" stroke-width="1"/>
                     <circle cx="39" cy="6" r="5" fill="#FED7AA"/>
                     <rect x="34" y="1" width="10" height="3" rx="1.5" fill="#F59E0B"/>
@@ -1570,7 +1576,7 @@
                   <g transform="translate(954, 214)" opacity="0.9">
                     <line x1="20" y1="12" x2="20" y2="42" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
                     <polygon points="4,8 40,8 47,15 40,22 4,22" fill="#0F172A" stroke="#10B981" stroke-width="1.4"/>
-                    <text x="23" y="18" text-anchor="middle" fill="#10B981" font-family="Space Mono" font-size="6.4" font-weight="700">PREMIERE</text>
+                    <text x="23" y="18" text-anchor="middle" fill="#10B981" font-family="JetBrains Mono" font-size="6.4" font-weight="700">PREMIERE</text>
                   </g>
 
                   <!-- ============================================================= -->
@@ -1589,7 +1595,7 @@
                       <g transform="translate(0, -142)">
                         <rect x="-82" y="-15" width="164" height="28" rx="14" fill="rgba(11,15,25,0.92)" stroke="#3B82F6" stroke-width="1.6"/>
                         <circle cx="-68" cy="-1" r="4" fill="#3B82F6"/>
-                        <text x="6" y="3" text-anchor="middle" fill="#F8FAFC" font-family="Space Mono" font-size="10" font-weight="700">01 · BRAND STRATEGY</text>
+                        <text x="6" y="3" text-anchor="middle" fill="#F8FAFC" font-family="JetBrains Mono" font-size="10" font-weight="700">01 · BRAND STRATEGY</text>
                       </g>
 
                       <!-- Active Glow Halo Ring -->
@@ -1613,8 +1619,8 @@
                         <rect x="25" y="6" width="16" height="12" rx="2" fill="#F59E0B" opacity="0.85"/>
                         <rect x="44" y="6" width="16" height="12" rx="2" fill="#FF4D2D" opacity="0.8"/>
                         <line x1="7" y1="26" x2="58" y2="26" stroke="#60A5FA" stroke-width="1.6"/>
-                        <text x="33" y="38" text-anchor="middle" fill="#F8FAFC" font-family="Space Mono" font-size="5.8" font-weight="700">IDEATION</text>
-                        <text x="33" y="46" text-anchor="middle" fill="#F59E0B" font-family="Space Mono" font-size="5.8" font-weight="700">&amp; HOOKS</text>
+                        <text x="33" y="38" text-anchor="middle" fill="#F8FAFC" font-family="JetBrains Mono" font-size="5.8" font-weight="700">IDEATION</text>
+                        <text x="33" y="46" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono" font-size="5.8" font-weight="700">&amp; HOOKS</text>
                       </g>
 
                       <!-- Isometric Writer's Desk & Open Script Notebook -->
@@ -1640,7 +1646,7 @@
                         <g class="anim-float" style="transform-origin: 18px 12px;">
                           <rect x="0" y="0" width="42" height="22" rx="8" fill="#1D4ED8" stroke="#93C5FD" stroke-width="1.4"/>
                           <polygon points="8,22 14,22 6,28" fill="#1D4ED8"/>
-                          <text x="21" y="14" text-anchor="middle" fill="#FFFFFF" font-family="Space Mono" font-size="7.5" font-weight="700">HOOK!</text>
+                          <text x="21" y="14" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono" font-size="7.5" font-weight="700">HOOK!</text>
                         </g>
                       </g>
 
@@ -1674,7 +1680,7 @@
                       <g transform="translate(0, -118)">
                         <rect x="-82" y="-15" width="164" height="28" rx="14" fill="rgba(11,15,25,0.92)" stroke="#F59E0B" stroke-width="1.6"/>
                         <circle cx="-68" cy="-1" r="4" fill="#F59E0B"/>
-                        <text x="6" y="3" text-anchor="middle" fill="#F8FAFC" font-family="Space Mono" font-size="10" font-weight="700">02 · CREATOR GROWTH</text>
+                        <text x="6" y="3" text-anchor="middle" fill="#F8FAFC" font-family="JetBrains Mono" font-size="10" font-weight="700">02 · CREATOR GROWTH</text>
                       </g>
 
                       <!-- Active Glow Halo Ring -->
@@ -1701,7 +1707,7 @@
                         <g class="anim-neon">
                           <rect x="0" y="0" width="44" height="18" rx="4" fill="#450A0A" stroke="#FF4D2D" stroke-width="1.6"/>
                           <circle cx="8" cy="9" r="2.6" fill="#FF4D2D"/>
-                          <text x="26" y="12" text-anchor="middle" fill="#FEF08A" font-family="Space Mono" font-size="7.2" font-weight="700">ON AIR</text>
+                          <text x="26" y="12" text-anchor="middle" fill="#FEF08A" font-family="JetBrains Mono" font-size="7.2" font-weight="700">ON AIR</text>
                         </g>
                       </g>
 
@@ -1757,7 +1763,7 @@
                       <g transform="translate(0, -148)">
                         <rect x="-82" y="-15" width="164" height="28" rx="14" fill="rgba(11,15,25,0.92)" stroke="#FF4D2D" stroke-width="1.6"/>
                         <circle cx="-68" cy="-1" r="4" fill="#FF4D2D"/>
-                        <text x="6" y="3" text-anchor="middle" fill="#F8FAFC" font-family="Space Mono" font-size="10" font-weight="700">03 · CONTENT &amp; REELS</text>
+                        <text x="6" y="3" text-anchor="middle" fill="#F8FAFC" font-family="JetBrains Mono" font-size="10" font-weight="700">03 · CONTENT &amp; REELS</text>
                       </g>
 
                       <!-- Active Glow Halo Ring -->
@@ -1848,7 +1854,7 @@
                       <g transform="translate(0, -118)">
                         <rect x="-82" y="-15" width="164" height="28" rx="14" fill="rgba(11,15,25,0.92)" stroke="#8B5CF6" stroke-width="1.6"/>
                         <circle cx="-68" cy="-1" r="4" fill="#8B5CF6"/>
-                        <text x="6" y="3" text-anchor="middle" fill="#F8FAFC" font-family="Space Mono" font-size="10" font-weight="700">04 · FILM PRODUCTION</text>
+                        <text x="6" y="3" text-anchor="middle" fill="#F8FAFC" font-family="JetBrains Mono" font-size="10" font-weight="700">04 · FILM PRODUCTION</text>
                       </g>
 
                       <!-- Active Glow Halo Ring -->
@@ -1933,7 +1939,7 @@
                       <g transform="translate(0, -158)">
                         <rect x="-82" y="-15" width="164" height="28" rx="14" fill="rgba(11,15,25,0.92)" stroke="#10B981" stroke-width="1.6"/>
                         <circle cx="-68" cy="-1" r="4" fill="#10B981"/>
-                        <text x="6" y="3" text-anchor="middle" fill="#F8FAFC" font-family="Space Mono" font-size="10" font-weight="700">05 · LAUNCH &amp; SCALE</text>
+                        <text x="6" y="3" text-anchor="middle" fill="#F8FAFC" font-family="JetBrains Mono" font-size="10" font-weight="700">05 · LAUNCH &amp; SCALE</text>
                       </g>
 
                       <!-- Active Glow Halo Ring -->
@@ -1964,8 +1970,8 @@
                         <line x1="46" y1="30" x2="46" y2="54" stroke="#64748B" stroke-width="2.4"/>
                         <rect x="0" y="0" width="54" height="32" rx="5" fill="#0F172A" stroke="#F59E0B" stroke-width="1.8"/>
                         <rect x="4" y="4" width="46" height="24" rx="3" fill="#1E293B"/>
-                        <text x="27" y="15" text-anchor="middle" fill="#FEF08A" font-family="Space Mono" font-size="6.4" font-weight="700">PREMIERE</text>
-                        <text x="27" y="24" text-anchor="middle" fill="#10B981" font-family="Space Mono" font-size="6" font-weight="700">10X ROI</text>
+                        <text x="27" y="15" text-anchor="middle" fill="#FEF08A" font-family="JetBrains Mono" font-size="6.4" font-weight="700">PREMIERE</text>
+                        <text x="27" y="24" text-anchor="middle" fill="#10B981" font-family="JetBrains Mono" font-size="6" font-weight="700">10X ROI</text>
                         <!-- Marquee Bulbs -->
                         <circle cx="7" cy="2" r="1.5" fill="#FDE68A"/>
                         <circle cx="17" cy="2" r="1.5" fill="#FDE68A"/>
@@ -2007,35 +2013,35 @@
                   <g transform="translate(135, 424)" onclick="selectRoadmapStop(0, true)" onmouseenter="previewRoadmapStop(0)" class="cursor-pointer" data-cursor="Drive Van → Stop 01">
                     <g class="anim-pin-bob">
                       <path d="M 0 18 C -12 4, -18 -5, -18 -14 A 18 18 0 1 1 18 -14 C 18 -5, 12 4, 0 18 Z" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2.2" filter="url(#softGlow)"/>
-                      <text x="0" y="-9" text-anchor="middle" fill="#FFFFFF" font-family="Space Mono" font-size="11" font-weight="700">01</text>
+                      <text x="0" y="-9" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono" font-size="11" font-weight="700">01</text>
                     </g>
                   </g>
 
                   <g transform="translate(375, 252)" onclick="selectRoadmapStop(1, true)" onmouseenter="previewRoadmapStop(1)" class="cursor-pointer" data-cursor="Drive Van → Stop 02">
                     <g class="anim-pin-bob">
                       <path d="M 0 18 C -12 4, -18 -5, -18 -14 A 18 18 0 1 1 18 -14 C 18 -5, 12 4, 0 18 Z" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2.2" filter="url(#softGlow)"/>
-                      <text x="0" y="-9" text-anchor="middle" fill="#06080D" font-family="Space Mono" font-size="11" font-weight="700">02</text>
+                      <text x="0" y="-9" text-anchor="middle" fill="#06080D" font-family="JetBrains Mono" font-size="11" font-weight="700">02</text>
                     </g>
                   </g>
 
                   <g transform="translate(610, 400)" onclick="selectRoadmapStop(2, true)" onmouseenter="previewRoadmapStop(2)" class="cursor-pointer" data-cursor="Drive Van → Stop 03">
                     <g class="anim-pin-bob">
                       <path d="M 0 18 C -12 4, -18 -5, -18 -14 A 18 18 0 1 1 18 -14 C 18 -5, 12 4, 0 18 Z" fill="#FF4D2D" stroke="#FFFFFF" stroke-width="2.2" filter="url(#softGlow)"/>
-                      <text x="0" y="-9" text-anchor="middle" fill="#FFFFFF" font-family="Space Mono" font-size="11" font-weight="700">03</text>
+                      <text x="0" y="-9" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono" font-size="11" font-weight="700">03</text>
                     </g>
                   </g>
 
                   <g transform="translate(855, 246)" onclick="selectRoadmapStop(3, true)" onmouseenter="previewRoadmapStop(3)" class="cursor-pointer" data-cursor="Drive Van → Stop 04">
                     <g class="anim-pin-bob">
                       <path d="M 0 18 C -12 4, -18 -5, -18 -14 A 18 18 0 1 1 18 -14 C 18 -5, 12 4, 0 18 Z" fill="#8B5CF6" stroke="#FFFFFF" stroke-width="2.2" filter="url(#softGlow)"/>
-                      <text x="0" y="-9" text-anchor="middle" fill="#FFFFFF" font-family="Space Mono" font-size="11" font-weight="700">04</text>
+                      <text x="0" y="-9" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono" font-size="11" font-weight="700">04</text>
                     </g>
                   </g>
 
                   <g transform="translate(1065, 434)" onclick="selectRoadmapStop(4, true)" onmouseenter="previewRoadmapStop(4)" class="cursor-pointer" data-cursor="Drive Van → Stop 05">
                     <g class="anim-pin-bob">
                       <path d="M 0 18 C -12 4, -18 -5, -18 -14 A 18 18 0 1 1 18 -14 C 18 -5, 12 4, 0 18 Z" fill="#10B981" stroke="#FFFFFF" stroke-width="2.2" filter="url(#softGlow)"/>
-                      <text x="0" y="-9" text-anchor="middle" fill="#06080D" font-family="Space Mono" font-size="11" font-weight="700">05</text>
+                      <text x="0" y="-9" text-anchor="middle" fill="#06080D" font-family="JetBrains Mono" font-size="11" font-weight="700">05</text>
                     </g>
                   </g>
 
@@ -2056,7 +2062,7 @@
                       <path d="M -29 -6 L 29 -6 L 29 -10 C 29 -14, 26 -16, 22 -16 L -22 -16 C -26 -16, -29 -14, -29 -10 Z" fill="#FF4D2D"/>
                       <rect x="-28" y="-3" width="38" height="4" rx="1.5" fill="#F59E0B"/>
                       <!-- Side Brand Badge -->
-                      <text x="-10" y="5" text-anchor="middle" fill="#FFFFFF" font-family="Space Mono" font-size="7" font-weight="700">AC FILM</text>
+                      <text x="-10" y="5" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono" font-size="7" font-weight="700">AC FILM</text>
                       <!-- Windshield & Headlight -->
                       <path d="M 10 -13 L 23 -13 L 26 -4 L 10 -4 Z" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1"/>
                       <circle cx="29" cy="1" r="3.4" fill="#FEF08A" filter="url(#softGlow)"/>
@@ -2116,7 +2122,7 @@
                     <span class="px-2.5 py-0.5 rounded-full bg-cobalt text-white font-mono text-xs font-bold">01</span>
                     <span class="text-xl">💡</span>
                   </div>
-                  <h3 class="font-display text-base font-extrabold text-frost">Brand Strategy</h3>
+                  <h3 class="font-display text-base font-bold text-frost">Brand Strategy</h3>
                   <p class="text-xs text-muted mt-1">Audience mapping, positioning &amp; sharp creative hooks.</p>
                   <div class="mt-2.5 font-mono text-[10px] font-bold text-cobalt uppercase tracking-wider">Open Lab →</div>
                 </div>
@@ -2132,7 +2138,7 @@
                     <span class="px-2.5 py-0.5 rounded-full bg-marigold text-obsidian font-mono text-xs font-bold">02</span>
                     <span class="text-xl">🎙️</span>
                   </div>
-                  <h3 class="font-display text-base font-extrabold text-frost">Creator Growth</h3>
+                  <h3 class="font-display text-base font-bold text-frost">Creator Growth</h3>
                   <p class="text-xs text-muted mt-1">Niche discovery, scripts &amp; channel scaling engines.</p>
                   <div class="mt-2.5 font-mono text-[10px] font-bold text-marigold uppercase tracking-wider">Open Lab →</div>
                 </div>
@@ -2148,7 +2154,7 @@
                     <span class="px-2.5 py-0.5 rounded-full bg-vermilion text-white font-mono text-xs font-bold">03</span>
                     <span class="text-xl">📱</span>
                   </div>
-                  <h3 class="font-display text-base font-extrabold text-frost">Content &amp; Reels</h3>
+                  <h3 class="font-display text-base font-bold text-frost">Content &amp; Reels</h3>
                   <p class="text-xs text-muted mt-1">UGC campaigns, vertical reels &amp; high-retention edits.</p>
                   <div class="mt-2.5 font-mono text-[10px] font-bold text-vermilion uppercase tracking-wider">Open Lab →</div>
                 </div>
@@ -2164,7 +2170,7 @@
                     <span class="px-2.5 py-0.5 rounded-full bg-violet text-white font-mono text-xs font-bold">04</span>
                     <span class="text-xl">🎬</span>
                   </div>
-                  <h3 class="font-display text-base font-extrabold text-frost">Film Production</h3>
+                  <h3 class="font-display text-base font-bold text-frost">Film Production</h3>
                   <p class="text-xs text-muted mt-1">Direction, lighting, cinema sets, DI &amp; sound design.</p>
                   <div class="mt-2.5 font-mono text-[10px] font-bold text-violet uppercase tracking-wider">Open Lab →</div>
                 </div>
@@ -2180,7 +2186,7 @@
                     <span class="px-2.5 py-0.5 rounded-full bg-emerald text-obsidian font-mono text-xs font-bold">05</span>
                     <span class="text-xl">🚀</span>
                   </div>
-                  <h3 class="font-display text-base font-extrabold text-frost">Launch &amp; Scale</h3>
+                  <h3 class="font-display text-base font-bold text-frost">Launch &amp; Scale</h3>
                   <p class="text-xs text-muted mt-1">Performance distribution, websites &amp; measurable growth.</p>
                   <div class="mt-2.5 font-mono text-[10px] font-bold text-emerald uppercase tracking-wider">Open Lab →</div>
                 </div>
@@ -2198,10 +2204,10 @@
       <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal-up">
           <div>
-            <div class="font-hand text-2xl text-vermilion -rotate-1 mb-1">02 · meet the storytellers behind the camera</div>
+            <div class="font-mono text-xs uppercase tracking-[0.2em] text-vermilion font-semibold mb-2">02 · Meet the Storytellers Behind the Camera</div>
             <h2 class="stepped-heading">
-              <span class="stepped-top text-3xl sm:text-5xl">one studio roof,</span>
-              <span class="stepped-sub text-3xl sm:text-5xl text-marigold">twenty-one creative minds.</span>
+              <span class="stepped-top text-3xl sm:text-5xl">One Studio Roof,</span>
+              <span class="stepped-sub text-4xl sm:text-[54px] text-marigold">Twenty-One Creative Minds.</span>
             </h2>
           </div>
 
@@ -2224,9 +2230,9 @@
             <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-white/15">
               <div>
                 <span class="font-mono text-xs font-bold text-marigold uppercase">STUDIO CREDITS WALL · 14 SPECIALISTS &amp; PARTNERS</span>
-                <h3 class="font-display text-2xl font-extrabold text-frost mt-0.5">Associates &amp; Collaborators</h3>
+                <h3 class="font-display text-2xl font-bold text-frost mt-0.5">Associates &amp; Collaborators</h3>
               </div>
-              <span class="font-hand text-xl text-vermilion">our extended production &amp; growth network</span>
+              <span class="font-serif italic text-lg sm:text-xl text-vermilion tracking-wide">Our extended production &amp; growth network</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" id="associates-grid"></div>
           </div>
@@ -2238,7 +2244,7 @@
             <div class="lg:col-span-7 glass-panel rounded-3xl p-7 sm:p-10 flex flex-col justify-between">
               <div class="space-y-4">
                 <span class="px-3 py-1 rounded-full bg-cobalt text-white font-mono text-xs font-bold">THE COMPANY</span>
-                <h3 class="font-display text-2xl sm:text-4xl font-extrabold text-frost">
+                <h3 class="font-display text-2xl sm:text-4xl font-bold text-frost">
                   Built at the intersection of cinema craft and internet culture.
                 </h3>
                 <p class="text-sm sm:text-base text-muted leading-relaxed">
@@ -2247,29 +2253,29 @@
               </div>
               <div class="grid grid-cols-3 gap-3 pt-6 mt-6 border-t border-white/15">
                 <div class="p-3 rounded-2xl bg-white/5 border border-white/15">
-                  <div class="font-display text-2xl font-extrabold text-cobalt">01</div>
+                  <div class="font-display text-2xl font-bold text-cobalt">01</div>
                   <div class="text-xs font-bold text-frost mt-1">Strategy First</div>
                 </div>
                 <div class="p-3 rounded-2xl bg-white/5 border border-white/15">
-                  <div class="font-display text-2xl font-extrabold text-vermilion">02</div>
+                  <div class="font-display text-2xl font-bold text-vermilion">02</div>
                   <div class="text-xs font-bold text-frost mt-1">Cinema Craft</div>
                 </div>
                 <div class="p-3 rounded-2xl bg-white/5 border border-white/15">
-                  <div class="font-display text-2xl font-extrabold text-emerald">03</div>
+                  <div class="font-display text-2xl font-bold text-emerald">03</div>
                   <div class="text-xs font-bold text-frost mt-1">Real Growth</div>
                 </div>
               </div>
             </div>
             <div class="lg:col-span-5 glass-panel bg-cobalt/15 border-cobalt/35 rounded-3xl p-7 sm:p-10 flex flex-col justify-between">
               <div>
-                <div class="font-hand text-3xl text-marigold -rotate-1 mb-3">our studio manifesto</div>
-                <blockquote class="font-serif italic text-xl sm:text-2xl leading-relaxed text-frost">
+                <div class="font-mono text-xs uppercase tracking-[0.2em] text-marigold font-semibold mb-3">Our Studio Manifesto</div>
+                <blockquote class="font-serif italic text-2xl sm:text-[28px] leading-snug text-frost font-normal">
                   “People don’t skip great stories. Whether it’s a 15-second reel or a flagship commercial, craft and clarity always win attention.”
                 </blockquote>
               </div>
               <div class="pt-6 mt-6 border-t border-white/15 flex items-center justify-between">
                 <div>
-                  <div class="font-display font-extrabold text-base text-frost">Pogakula Anvesh</div>
+                  <div class="font-display font-bold text-base text-frost">Pogakula Anvesh</div>
                   <div class="font-mono text-xs text-marigold">Managing Director · Anvesh Creations</div>
                 </div>
                 <span class="text-3xl">🎬</span>
@@ -2283,27 +2289,27 @@
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             <div class="glass-panel rounded-3xl p-6">
               <div class="font-mono text-xs text-cobalt font-bold mb-2">EXPERIENCE 01</div>
-              <div class="font-display text-4xl font-extrabold text-frost mb-2">46+</div>
-              <h4 class="font-display text-lg font-extrabold text-frost mb-1">Featured Productions</h4>
+              <div class="font-display text-4xl font-bold text-frost mb-2">46+</div>
+              <h4 class="font-display text-lg font-bold text-frost mb-1">Featured Productions</h4>
               <p class="text-xs sm:text-sm text-muted">Spanning high-velocity Instagram Reels, branded campaigns, and full-length YouTube productions.</p>
             </div>
             <div class="glass-panel rounded-3xl p-6">
               <div class="font-mono text-xs text-vermilion font-bold mb-2">EXPERIENCE 02</div>
-              <div class="font-display text-4xl font-extrabold text-frost mb-2">360°</div>
-              <h4 class="font-display text-lg font-extrabold text-frost mb-1">Pre-to-Post Execution</h4>
+              <div class="font-display text-4xl font-bold text-frost mb-2">360°</div>
+              <h4 class="font-display text-lg font-bold text-frost mb-1">Pre-to-Post Execution</h4>
               <p class="text-xs sm:text-sm text-muted">In-house writing, direction, cinematography, DI grading, motion design, and performance distribution.</p>
             </div>
             <div class="glass-panel rounded-3xl p-6">
               <div class="font-mono text-xs text-marigold font-bold mb-2">EXPERIENCE 03</div>
-              <div class="font-display text-4xl font-extrabold text-frost mb-2">21+</div>
-              <h4 class="font-display text-lg font-extrabold text-frost mb-1">Core &amp; Specialist Crew</h4>
+              <div class="font-display text-4xl font-bold text-frost mb-2">21+</div>
+              <h4 class="font-display text-lg font-bold text-frost mb-1">Core &amp; Specialist Crew</h4>
               <p class="text-xs sm:text-sm text-muted">Dedicated core directors, creators, editors, plus an elite network of cinematographers and marketers.</p>
             </div>
             <div class="glass-panel bg-cobalt/25 border-cobalt/40 rounded-3xl p-6 flex flex-col justify-between">
               <div>
                 <div class="font-mono text-xs text-marigold font-bold mb-2">EXPERIENCE 04</div>
-                <div class="font-display text-4xl font-extrabold text-frost mb-2">6</div>
-                <h4 class="font-display text-lg font-extrabold text-frost mb-1">Integrated Verticals</h4>
+                <div class="font-display text-4xl font-bold text-frost mb-2">6</div>
+                <h4 class="font-display text-lg font-bold text-frost mb-1">Integrated Verticals</h4>
                 <p class="text-xs sm:text-sm text-frost/85">Branding, Media Production, Strategy, Performance Marketing, Websites, and Creator Growth.</p>
               </div>
             </div>
@@ -2319,10 +2325,10 @@
       <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal-up">
           <div>
-            <div class="font-hand text-2xl text-marigold -rotate-1 mb-1">03 · click any capability to test it live in our studio lab</div>
+            <div class="font-mono text-xs uppercase tracking-[0.2em] text-marigold font-semibold mb-2">03 · Click Any Capability to Test It Live in Our Studio Lab</div>
             <h2 class="stepped-heading">
-              <span class="stepped-top text-3xl sm:text-5xl">six superpowers,</span>
-              <span class="stepped-sub text-3xl sm:text-5xl text-vermilion">built for real impact.</span>
+              <span class="stepped-top text-3xl sm:text-5xl">Six Superpowers,</span>
+              <span class="stepped-sub text-4xl sm:text-[54px] text-vermilion">Built for Real Impact.</span>
             </h2>
           </div>
           <span class="font-mono text-xs font-bold text-muted">INTERACTIVE CAPABILITY PLAYGROUND</span>
@@ -2333,42 +2339,42 @@
             <button onclick="setCapability('branding')" data-cap="branding" class="cap-btn glass-btn text-left p-4 rounded-2xl bg-cobalt/25 border-cobalt text-frost flex items-center gap-3.5">
               <span class="w-10 h-10 rounded-xl bg-cobalt text-white flex items-center justify-center text-lg shrink-0">🎯</span>
               <div>
-                <div class="font-display font-extrabold text-sm sm:text-base">01 · Branding &amp; Personal Branding</div>
+                <div class="font-display font-bold text-sm sm:text-base">01 · Branding &amp; Personal Branding</div>
                 <div class="text-xs text-muted">Identity, voice &amp; standout positioning</div>
               </div>
             </button>
             <button onclick="setCapability('media')" data-cap="media" class="cap-btn glass-btn text-left p-4 rounded-2xl bg-white/5 text-frost flex items-center gap-3.5">
               <span class="w-10 h-10 rounded-xl bg-vermilion text-white flex items-center justify-center text-lg shrink-0">🎬</span>
               <div>
-                <div class="font-display font-extrabold text-sm sm:text-base">02 · Media Production</div>
+                <div class="font-display font-bold text-sm sm:text-base">02 · Media Production</div>
                 <div class="text-xs text-muted">Ad films, shows, cinema &amp; post-production</div>
               </div>
             </button>
             <button onclick="setCapability('strategy')" data-cap="strategy" class="cap-btn glass-btn text-left p-4 rounded-2xl bg-white/5 text-frost flex items-center gap-3.5">
               <span class="w-10 h-10 rounded-xl bg-marigold text-obsidian flex items-center justify-center text-lg shrink-0">🧭</span>
               <div>
-                <div class="font-display font-extrabold text-sm sm:text-base">03 · Content Strategy &amp; Management</div>
+                <div class="font-display font-bold text-sm sm:text-base">03 · Content Strategy &amp; Management</div>
                 <div class="text-xs text-muted">Calendars, hooks, reels &amp; channel ops</div>
               </div>
             </button>
             <button onclick="setCapability('marketing')" data-cap="marketing" class="cap-btn glass-btn text-left p-4 rounded-2xl bg-white/5 text-frost flex items-center gap-3.5">
               <span class="w-10 h-10 rounded-xl bg-emerald text-white flex items-center justify-center text-lg shrink-0">📈</span>
               <div>
-                <div class="font-display font-extrabold text-sm sm:text-base">04 · Digital &amp; Performance Marketing</div>
+                <div class="font-display font-bold text-sm sm:text-base">04 · Digital &amp; Performance Marketing</div>
                 <div class="text-xs text-muted">High-converting ads &amp; influencer scale</div>
               </div>
             </button>
             <button onclick="setCapability('website')" data-cap="website" class="cap-btn glass-btn text-left p-4 rounded-2xl bg-white/5 text-frost flex items-center gap-3.5">
               <span class="w-10 h-10 rounded-xl bg-violet text-white flex items-center justify-center text-lg shrink-0">💻</span>
               <div>
-                <div class="font-display font-extrabold text-sm sm:text-base">05 · Website Design &amp; Development</div>
+                <div class="font-display font-bold text-sm sm:text-base">05 · Website Design &amp; Development</div>
                 <div class="text-xs text-muted">Fast, modern &amp; conversion-ready web</div>
               </div>
             </button>
             <button onclick="setCapability('creator')" data-cap="creator" class="cap-btn glass-btn text-left p-4 rounded-2xl bg-white/5 text-frost flex items-center gap-3.5">
               <span class="w-10 h-10 rounded-xl bg-white/15 text-marigold flex items-center justify-center text-lg shrink-0">🌟</span>
               <div>
-                <div class="font-display font-extrabold text-sm sm:text-base">06 · Creator Growth</div>
+                <div class="font-display font-bold text-sm sm:text-base">06 · Creator Growth</div>
                 <div class="text-xs text-muted">Niche blueprints, shoots &amp; YouTube growth</div>
               </div>
             </button>
@@ -2377,14 +2383,14 @@
           <div class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/15">
               <span id="cap-badge" class="px-3 py-1 rounded-full bg-cobalt text-white font-mono text-xs font-bold">CAPABILITY 01 · BRANDING</span>
-              <span class="font-hand text-xl text-marigold">live dark-stage lab preview</span>
+              <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-marigold font-semibold">Live Dark-Stage Lab Preview</span>
             </div>
 
             <div id="cap-svg-stage" class="my-6 min-h-[210px] flex items-center justify-center bg-black/50 rounded-2xl border border-white/15 p-4"></div>
 
             <div class="space-y-4">
               <div>
-                <h3 id="cap-title" class="font-display text-2xl sm:text-3xl font-extrabold text-frost">Branding &amp; Personal Branding</h3>
+                <h3 id="cap-title" class="font-display text-2xl sm:text-3xl font-bold text-frost">Branding &amp; Personal Branding</h3>
                 <p id="cap-desc" class="text-sm sm:text-base text-muted mt-1.5"></p>
               </div>
               <div id="cap-bullets" class="flex flex-wrap gap-2"></div>
@@ -2403,9 +2409,9 @@
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
                 <span class="px-3 py-1 rounded-full bg-vermilion text-white font-mono text-[11px] font-bold">INTERACTIVE LAB A</span>
-                <span class="font-hand text-xl text-marigold">9:16 reel simulator</span>
+                <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-marigold font-semibold">9:16 Reel Simulator</span>
               </div>
-              <h3 class="font-display text-2xl font-extrabold text-frost mb-2">Vertical Reel Phone Studio</h3>
+              <h3 class="font-display text-2xl font-bold text-frost mb-2">Vertical Reel Phone Studio</h3>
               <p class="text-xs sm:text-sm text-muted mb-4">Tap a reel blueprint to watch how hook, pacing, and CTA work together.</p>
               <div class="flex flex-wrap gap-2 mb-5">
                 <button onclick="setReelSim('ugc')" class="reel-sim-btn glass-btn px-3 py-1.5 rounded-full bg-cobalt text-white text-xs font-bold">UGC Demo</button>
@@ -2460,10 +2466,10 @@
       <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal-up">
           <div>
-            <div class="font-hand text-2xl text-vermilion -rotate-1 mb-1">04 · anvesh's interactive cinema screening room</div>
+            <div class="font-mono text-xs uppercase tracking-[0.2em] text-vermilion font-semibold mb-2">04 · Anvesh’s Interactive Cinema Screening Room</div>
             <h2 class="stepped-heading">
-              <span class="stepped-top text-3xl sm:text-5xl">ideas in motion,</span>
-              <span class="stepped-sub text-3xl sm:text-5xl text-marigold">stories in action.</span>
+              <span class="stepped-top text-3xl sm:text-5xl">Ideas in Motion,</span>
+              <span class="stepped-sub text-4xl sm:text-[54px] text-marigold">Stories in Action.</span>
             </h2>
           </div>
 
@@ -2502,7 +2508,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 p-6 sm:p-8 items-center">
               <div class="lg:col-span-4 flex flex-col items-center text-center bg-black/45 rounded-2xl border border-white/15 p-5">
                 <div id="presenter-bubble" class="speech-bubble bg-white/10 border border-white/20 rounded-2xl px-4 py-2.5 text-xs font-semibold text-frost mb-4 w-full">
-                  <span class="font-hand text-lg text-marigold font-bold block leading-none mb-1">Anvesh · Reel Host</span>
+                  <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-marigold font-semibold block leading-none mb-1.5">Anvesh · Reel Host</span>
                   <span id="presenter-quote">Hit Next or click any reel below — I'll slide the next production onto the projector!</span>
                 </div>
 
@@ -2527,7 +2533,7 @@
                     <circle cx="158" cy="74" r="8" fill="#F5C496"/>
                     <path d="M56 98 L30 112" stroke="#F8FAFC" stroke-width="6.5" stroke-linecap="round"/>
                     <rect x="8" y="96" width="28" height="34" rx="5" fill="#0F172A" stroke="#F59E0B" stroke-width="2"/>
-                    <text x="22" y="117" text-anchor="middle" fill="#F59E0B" font-family="Space Mono" font-size="8" font-weight="700">REEL</text>
+                    <text x="22" y="117" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono" font-size="8" font-weight="700">REEL</text>
                     <circle cx="85" cy="52" r="24" fill="#F5C496"/>
                     <path d="M60 47 C58 24, 82 16, 98 22 C108 26, 112 36, 109 47 C101 37, 84 34, 60 47 Z" fill="#0F172A"/>
                     <g class="anim-blink">
@@ -2561,10 +2567,10 @@
 
           <!-- COMPLETE ARCHIVE GRID -->
           <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-frost">
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-frost">
               Complete Studio Filmstrip Archive
             </h3>
-            <span class="font-hand text-xl text-marigold">click any tile to load onto Anvesh's projector or open directly</span>
+            <span class="font-serif italic text-lg sm:text-xl text-marigold tracking-wide">Click any tile to load onto Anvesh’s projector or open directly</span>
           </div>
           <div id="portfolio-archive-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
         </div>
@@ -2575,7 +2581,7 @@
             <div class="glass-panel rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
               <div>
                 <span class="px-3 py-1 rounded-full bg-cobalt text-white font-mono text-[11px] font-bold">CASE STUDY 01 · BRAND REELS</span>
-                <h3 class="font-display text-2xl font-extrabold text-frost mt-4 mb-2">High-Velocity UGC &amp; Reel Engine</h3>
+                <h3 class="font-display text-2xl font-bold text-frost mt-4 mb-2">High-Velocity UGC &amp; Reel Engine</h3>
                 <p class="text-sm text-muted mb-4">
                   Replacing traditional studio ads with relatable creator-led sketches and crisp 3-second visual hooks tailored for Instagram Reels.
                 </p>
@@ -2593,7 +2599,7 @@
             <div class="glass-panel rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
               <div>
                 <span class="px-3 py-1 rounded-full bg-vermilion text-white font-mono text-[11px] font-bold">CASE STUDY 02 · YOUTUBE PRODUCTIONS</span>
-                <h3 class="font-display text-2xl font-extrabold text-frost mt-4 mb-2">Original Shows &amp; Long-Form Craft</h3>
+                <h3 class="font-display text-2xl font-bold text-frost mt-4 mb-2">Original Shows &amp; Long-Form Craft</h3>
                 <p class="text-sm text-muted mb-4">
                   Multi-camera studio lighting, screenplay structure, custom DI color grading, and narrative pacing designed for long-form retention.
                 </p>
@@ -2611,7 +2617,7 @@
             <div class="glass-panel rounded-3xl p-6 sm:p-7 bg-cobalt/20 border-cobalt/40 flex flex-col justify-between">
               <div>
                 <span class="px-3 py-1 rounded-full bg-marigold text-obsidian font-mono text-[11px] font-bold">CASE STUDY 03 · 360° ECOSYSTEM</span>
-                <h3 class="font-display text-2xl font-extrabold text-frost mt-4 mb-2">Content + Performance + Web</h3>
+                <h3 class="font-display text-2xl font-bold text-frost mt-4 mb-2">Content + Performance + Web</h3>
                 <p class="text-sm text-frost/85 mb-4">
                   Pairing viral content production with influencer partnerships, targeted performance ads, and conversion-focused web destinations.
                 </p>
@@ -2637,7 +2643,7 @@
       <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Collaborations Marquee -->
         <div class="overflow-hidden py-4 border-y border-white/15 mb-14 glass-panel rounded-2xl">
-          <div class="marquee-track flex items-center gap-10 font-display text-lg sm:text-2xl font-extrabold text-frost">
+          <div class="marquee-track flex items-center gap-10 font-display text-lg sm:text-2xl font-bold text-frost">
             <span>BRANDING &amp; PERSONAL BRANDING</span><span class="text-vermilion">✦</span>
             <span>MEDIA PRODUCTION</span><span class="text-cobalt">✦</span>
             <span>CONTENT STRATEGY</span><span class="text-marigold">✦</span>
@@ -2656,10 +2662,10 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           <div class="lg:col-span-5 glass-panel rounded-3xl p-7 sm:p-9 flex flex-col justify-between">
             <div>
-              <div class="font-hand text-3xl text-vermilion -rotate-1 mb-1">05 · quiet on set — let's talk!</div>
+              <div class="font-mono text-xs uppercase tracking-[0.2em] text-vermilion font-semibold mb-2">05 · Quiet on Set — Let’s Talk</div>
               <h2 class="stepped-heading mb-4">
-                <span class="stepped-top text-3xl sm:text-4xl">have an idea?</span>
-                <span class="stepped-sub text-3xl sm:text-4xl text-marigold">let's create together.</span>
+                <span class="stepped-top text-3xl sm:text-4xl">Have an Idea?</span>
+                <span class="stepped-sub text-4xl sm:text-[44px] text-marigold">Let’s Create Together.</span>
               </h2>
               <p class="text-sm sm:text-base text-muted mb-6">
                 Whether you're launching a brand campaign, scaling as a creator, or producing a flagship film—drop your call sheet and our crew will roll immediately.
@@ -2669,7 +2675,7 @@
                 <a href="https://wa.me/918522012220" target="_blank" rel="noopener" class="glass-btn flex items-center justify-between p-4 rounded-2xl bg-emerald/90 text-white">
                   <div>
                     <div class="font-mono text-[10px] uppercase tracking-wider text-emerald-100">WhatsApp &amp; Direct Call</div>
-                    <div class="font-display text-lg font-extrabold">+91 8522012220</div>
+                    <div class="font-display text-lg font-bold">+91 8522012220</div>
                   </div>
                   <span class="text-xl">💬</span>
                 </a>
@@ -2677,7 +2683,7 @@
                 <a href="mailto:anveshcreations.connect@gmail.com" class="glass-btn flex items-center justify-between p-4 rounded-2xl bg-white/10 text-frost">
                   <div class="min-w-0 pr-2">
                     <div class="font-mono text-[10px] uppercase tracking-wider text-marigold font-bold">Studio Desk Email</div>
-                    <div class="font-display text-sm sm:text-base font-extrabold truncate">anveshcreations.connect@gmail.com</div>
+                    <div class="font-display text-sm sm:text-base font-bold truncate">anveshcreations.connect@gmail.com</div>
                   </div>
                   <span class="text-xl shrink-0">✉️</span>
                 </a>
@@ -2685,7 +2691,7 @@
                 <a href="https://instagram.com/anveshcreations_" target="_blank" rel="noopener" class="glass-btn flex items-center justify-between p-4 rounded-2xl bg-white/10 text-frost">
                   <div>
                     <div class="font-mono text-[10px] uppercase tracking-wider text-vermilion font-bold">Instagram Studio</div>
-                    <div class="font-display text-base font-extrabold">@anveshcreations_</div>
+                    <div class="font-display text-base font-bold">@anveshcreations_</div>
                   </div>
                   <span class="text-xl">📸</span>
                 </a>
@@ -2759,7 +2765,7 @@
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-white/15">
         <div class="lg:col-span-5 space-y-3">
-          <div class="font-display text-2xl sm:text-3xl font-extrabold">
+          <div class="font-display text-2xl sm:text-3xl font-bold">
             Anvesh <span class="font-serif italic font-normal text-marigold">Creations</span>
           </div>
           <div class="font-mono text-xs tracking-widest text-marigold">CONTENT. STRATEGY. PRODUCTION.</div>
@@ -2791,7 +2797,7 @@
 
       <div class="pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-muted">
         <span>© Anvesh Creations. All rights reserved.</span>
-        <span class="font-hand text-xl text-marigold">Lights. Camera. Let's Create Something Unforgettable.</span>
+        <span class="font-serif italic text-lg sm:text-[21px] text-marigold tracking-wide">Lights. Camera. Let’s Create Something Unforgettable.</span>
       </div>
     </div>
   </footer>
@@ -2804,7 +2810,7 @@
       <button onclick="closeScreeningModal()" class="glass-btn absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 font-bold text-sm">✕</button>
       <div class="pr-12 mb-4">
         <span id="sm-badge" class="px-3 py-1 rounded-full bg-cobalt text-white font-mono text-[11px] font-bold">PRODUCTION</span>
-        <h3 id="sm-title" class="font-display text-xl sm:text-2xl font-extrabold mt-2">Screening Room</h3>
+        <h3 id="sm-title" class="font-display text-xl sm:text-2xl font-bold mt-2">Screening Room</h3>
         <p id="sm-sub" class="text-xs sm:text-sm text-muted mt-0.5"></p>
       </div>
 
@@ -2836,8 +2842,8 @@
   <div id="enquiry-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
     <div class="glass-panel text-frost rounded-3xl max-w-lg w-full p-6 sm:p-8 relative">
       <button onclick="closeEnquiryModal()" class="glass-btn absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 font-bold text-sm">✕</button>
-      <div class="font-hand text-2xl text-vermilion -rotate-1">let's roll cameras together</div>
-      <h3 id="enquiry-heading" class="font-display text-2xl font-extrabold mb-4 pr-10">Let's Create Together</h3>
+      <div class="font-mono text-xs uppercase tracking-[0.2em] text-vermilion font-semibold mb-1.5">Let’s Roll Cameras Together</div>
+      <h3 id="enquiry-heading" class="font-display text-2xl font-bold mb-4 pr-10">Let’s Create Together</h3>
 
       <form onsubmit="submitModalEnquiry(event)" class="space-y-3.5">
         <div>
@@ -3388,11 +3394,11 @@
                   <span class="px-2.5 py-1 rounded-full ${m.accent} font-mono text-[10px] font-bold">${m.tag}</span>
                   <span class="font-mono text-xs text-muted font-bold">0${idx + 1}</span>
                 </div>
-                <div class="w-16 h-16 rounded-2xl ${m.accent} border border-white/25 shadow-lg flex items-center justify-center font-display text-xl font-extrabold mb-4 group-hover:rotate-[-4deg] transition-transform">
+                <div class="w-16 h-16 rounded-2xl ${m.accent} border border-white/25 shadow-lg flex items-center justify-center font-display text-xl font-bold mb-4 group-hover:rotate-[-4deg] transition-transform">
                   ${initials}
                 </div>
-                <h3 class="font-display text-xl font-extrabold text-frost leading-tight">${m.name}</h3>
-                <div class="font-serif italic text-sm text-marigold font-semibold mt-0.5 mb-3">${m.role}</div>
+                <h3 class="font-display text-xl font-bold text-frost leading-tight">${m.name}</h3>
+                <div class="font-serif italic text-base text-marigold font-normal tracking-[0.01em] mt-0.5 mb-3">${m.role}</div>
                 <p class="text-xs text-muted leading-relaxed">${m.bio}</p>
               </div>
               <div class="mt-4 pt-3 border-t border-white/15 flex items-center justify-between font-mono text-[10px] font-bold text-frost">
@@ -3417,7 +3423,7 @@
               <span class="px-2 py-0.5 rounded bg-cobalt/20 border border-cobalt/40 font-mono text-[10px] font-bold text-cobalt">${a.badge}</span>
               <span class="font-mono text-[10px] text-muted">#${String(i + 1).padStart(2, '0')}</span>
             </div>
-            <div class="font-display text-base font-extrabold text-frost">${a.name}</div>
+            <div class="font-display text-base font-bold text-frost">${a.name}</div>
             <div class="text-xs text-muted mt-0.5">${a.role}</div>
           </div>`
           )
@@ -3455,14 +3461,14 @@
         svg: `<svg viewBox="0 0 360 175" class="w-full max-w-md h-auto" fill="none">
           <rect x="26" y="24" width="118" height="126" rx="16" fill="#0F172A" stroke="#3B82F6" stroke-width="2.2"/>
           <circle cx="85" cy="68" r="24" fill="#1E3A8A" stroke="#60A5FA" stroke-width="2"/>
-          <text x="85" y="73" text-anchor="middle" fill="#FFFFFF" font-family="Syne" font-weight="800" font-size="13">VOICE</text>
+          <text x="85" y="73" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk" font-weight="700" font-size="13">VOICE</text>
           <line x1="48" y1="108" x2="122" y2="108" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round"/>
           <line x1="48" y1="124" x2="104" y2="124" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
           <path d="M162 88 L212 88" stroke="#FF4D2D" stroke-width="4" stroke-linecap="round"/>
           <polygon points="208,80 226,88 208,96" fill="#FF4D2D"/>
           <g class="anim-bulb" transform="translate(242, 42)">
             <circle cx="44" cy="44" r="38" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2"/>
-            <text x="44" y="49" text-anchor="middle" fill="#06080D" font-family="Syne" font-weight="800" font-size="13">ICONIC</text>
+            <text x="44" y="49" text-anchor="middle" fill="#06080D" font-family="Space Grotesk" font-weight="700" font-size="13">ICONIC</text>
           </g>
         </svg>`,
       },
@@ -3490,9 +3496,9 @@
         bullets: ['Monthly Content Calendars', '3-Second Hook Scripting', 'Instagram & YouTube Ops', 'Retention & Analytics'],
         svg: `<svg viewBox="0 0 360 175" class="w-full max-w-md h-auto" fill="none">
           <rect x="44" y="24" width="272" height="128" rx="18" fill="#0F172A" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>
-          <rect x="64" y="48" width="68" height="36" rx="8" fill="#3B82F6"/><text x="98" y="70" text-anchor="middle" fill="#FFF" font-family="Space Mono" font-size="10" font-weight="700">HOOK</text>
-          <rect x="146" y="48" width="68" height="36" rx="8" fill="#F59E0B"/><text x="180" y="70" text-anchor="middle" fill="#06080D" font-family="Space Mono" font-size="10" font-weight="700">STORY</text>
-          <rect x="228" y="48" width="68" height="36" rx="8" fill="#10B981"/><text x="262" y="70" text-anchor="middle" fill="#FFF" font-family="Space Mono" font-size="10" font-weight="700">SCALE</text>
+          <rect x="64" y="48" width="68" height="36" rx="8" fill="#3B82F6"/><text x="98" y="70" text-anchor="middle" fill="#FFF" font-family="JetBrains Mono" font-size="10" font-weight="700">HOOK</text>
+          <rect x="146" y="48" width="68" height="36" rx="8" fill="#F59E0B"/><text x="180" y="70" text-anchor="middle" fill="#06080D" font-family="JetBrains Mono" font-size="10" font-weight="700">STORY</text>
+          <rect x="228" y="48" width="68" height="36" rx="8" fill="#10B981"/><text x="262" y="70" text-anchor="middle" fill="#FFF" font-family="JetBrains Mono" font-size="10" font-weight="700">SCALE</text>
           <path d="M68 124 Q145 92 288 108" stroke="#FF4D2D" stroke-width="4" stroke-linecap="round"/>
         </svg>`,
       },
@@ -3506,7 +3512,7 @@
           <rect x="116" y="78" width="44" height="70" rx="8" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.5"/>
           <rect x="180" y="52" width="44" height="96" rx="8" fill="#FF4D2D" stroke="#FFFFFF" stroke-width="1.5"/>
           <rect x="244" y="24" width="44" height="124" rx="8" fill="#10B981" stroke="#FFFFFF" stroke-width="1.5"/>
-          <text x="266" y="18" text-anchor="middle" fill="#10B981" font-family="Space Mono" font-size="11" font-weight="700">ROAS ↑</text>
+          <text x="266" y="18" text-anchor="middle" fill="#10B981" font-family="JetBrains Mono" font-size="11" font-weight="700">ROAS ↑</text>
         </svg>`,
       },
       website: {
@@ -3537,7 +3543,7 @@
           </g>
           <g class="anim-float" transform="translate(236, 42)">
             <rect x="0" y="0" width="82" height="34" rx="17" fill="#10B981"/>
-            <text x="41" y="21" text-anchor="middle" fill="#FFFFFF" font-family="Space Mono" font-weight="700" font-size="10">GROWTH ↑</text>
+            <text x="41" y="21" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono" font-weight="700" font-size="10">GROWTH ↑</text>
           </g>
         </svg>`,
       },
@@ -3595,7 +3601,7 @@
         </div>
         <div class="my-auto text-center space-y-2.5 px-1 anim-card-in">
           <div class="text-5xl anim-actor">🎬</div>
-          <div class="font-display text-base font-extrabold text-frost leading-snug">${r.hook}</div>
+          <div class="font-display text-base font-bold text-frost leading-snug">${r.hook}</div>
           <p class="text-[11px] text-muted leading-relaxed">${r.beat}</p>
         </div>
         <div class="w-full py-2.5 rounded-full ${r.color} text-white text-center font-bold text-xs">${r.cta}</div>
@@ -3628,7 +3634,7 @@
       document.getElementById('niche-lab-output').innerHTML = `
         <div class="w-20 h-20 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-4xl shrink-0">${n.emoji}</div>
         <div>
-          <h4 class="font-display text-xl font-extrabold text-frost">${n.title} Blueprint</h4>
+          <h4 class="font-display text-xl font-bold text-frost">${n.title} Blueprint</h4>
           <p class="text-xs sm:text-sm text-muted mt-1">${n.desc}</p>
         </div>
       `;
@@ -3657,7 +3663,7 @@
       document.getElementById('pipeline-lab-output').innerHTML = `
         <div class="w-20 h-20 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-4xl shrink-0">${p.emoji}</div>
         <div>
-          <h4 class="font-display text-xl font-extrabold text-frost">${p.title}</h4>
+          <h4 class="font-display text-xl font-bold text-frost">${p.title}</h4>
           <p class="text-xs sm:text-sm text-muted mt-1">${p.desc}</p>
         </div>
       `;
@@ -3841,7 +3847,7 @@
                <div class="my-6 flex items-center gap-4">
                  <div class="w-16 h-16 rounded-full bg-white text-obsidian flex items-center justify-center text-2xl font-bold shrink-0 group-hover:scale-110 transition-transform shadow-xl">▶</div>
                  <div>
-                   <div class="font-display text-2xl sm:text-3xl font-extrabold leading-tight">${item.title}</div>
+                   <div class="font-display text-2xl sm:text-3xl font-bold leading-tight">${item.title}</div>
                    <div class="text-xs sm:text-sm text-white/85 mt-1">Produced by Anvesh Creations · Tap to preview or launch on Instagram</div>
                  </div>
                </div>
@@ -3862,7 +3868,7 @@
                   <span class="px-2.5 py-0.5 rounded-full bg-white/15 text-marigold font-mono text-[10px] font-bold">${item.badge}</span>
                   <span class="font-mono text-xs text-muted">${item.subtitle}</span>
                 </div>
-                <h3 class="font-display text-xl sm:text-2xl font-extrabold text-frost">${item.title}</h3>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-frost">${item.title}</h3>
               </div>
               <div class="flex flex-wrap gap-2.5 shrink-0">
                 <button onclick="openScreeningModal('${item.id}')" class="glass-btn px-4 py-2.5 rounded-full bg-cobalt text-white text-xs font-bold">
@@ -3907,7 +3913,7 @@
             <div onclick="selectProjectorItem(${idx})" class="cursor-pointer">
               ${thumb}
               <div class="p-3.5">
-                <div class="font-display text-sm font-extrabold text-frost leading-snug">${item.title}</div>
+                <div class="font-display text-sm font-bold text-frost leading-snug">${item.title}</div>
                 <div class="text-[11px] text-muted mt-0.5 truncate">${item.subtitle}</div>
               </div>
             </div>
