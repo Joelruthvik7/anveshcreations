@@ -3457,7 +3457,21 @@
 
     const associatesData = [
       { name: 'Inficonnect', role: 'Influencer Marketing Company', badge: 'PARTNER', photo: null, icon: '🤝' },
-      { name: 'TJR', role: 'Website Design and Management', badge: 'WEB TECH', photo: null, icon: '💻' },
+      {
+        name: 'TJR TECH',
+        role: 'Website Design, Development & Digital Technology Partner',
+        badge: 'WEB & TECH PARTNER',
+        photo: null,
+        brandLogo: [
+          './images/tjr-logo.png',
+          'https://raw.githubusercontent.com/Joelruthvik7/anveshcreations/main/images/tjr-logo.png',
+          'https://tjrtech.in/images/logo.png',
+        ],
+        description: 'Technology and digital services partner powering custom web architecture, scalable platforms, and end-to-end digital management for Anvesh Creations.',
+        website: 'https://tjrtech.in/',
+        websiteLabel: 'Visit Official Website ↗',
+        icon: '💻',
+      },
       { name: 'Sathwik', role: 'Performance Marketer', badge: 'GROWTH', photo: null, icon: '📈' },
       { name: 'Shoban', role: 'Writer / Director', badge: 'DIRECTION', photo: 'Shoban Chittuprolu.jpg', icon: '🎬' },
       { name: 'Sai Somayajulu', role: 'Writer / Director', badge: 'DIRECTION', photo: 'Sai Somayajulu.jpg', icon: '✍️' },
@@ -3483,6 +3497,26 @@
         if (fallback) {
           fallback.classList.remove('hidden');
           fallback.classList.add('flex');
+        }
+      }
+    }
+
+    function handleBrandLogoError(img) {
+      if (!img) return;
+      let fallbacks = [];
+      try {
+        fallbacks = JSON.parse(img.dataset.fallbacks || '[]');
+      } catch (_) {}
+      const nextStep = Number(img.dataset.step || '0') + 1;
+      if (nextStep < fallbacks.length) {
+        img.dataset.step = String(nextStep);
+        img.src = fallbacks[nextStep];
+      } else {
+        img.classList.add('hidden');
+        const svgFallback = img.nextElementSibling;
+        if (svgFallback) {
+          svgFallback.classList.remove('hidden');
+          svgFallback.classList.add('flex');
         }
       }
     }
@@ -3543,25 +3577,74 @@
           .map((a, i) => {
             const initials = a.name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
             const safeFile = a.photo ? a.photo.replace(/'/g, "\\'") : '';
-            const assocAvatarHtml = a.photo
-              ? `<div class="w-20 h-20 rounded-2xl overflow-hidden border-2 border-white/25 shadow-lg bg-black/50 mb-3 relative">
-                   <img
-                     src="./images/${a.photo}"
-                     alt="${a.name} — ${a.role}"
-                     loading="lazy"
-                     referrerpolicy="no-referrer"
-                     onerror="handleMemberPhotoError(this, '${safeFile}')"
-                     class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                   />
-                   <div class="hidden w-full h-full bg-gradient-to-br from-cobalt/30 to-white/5 flex-col items-center justify-center gap-0.5">
-                     <span class="text-lg leading-none">${a.icon}</span>
-                     <span class="font-display text-xs font-bold text-frost">${initials}</span>
-                   </div>
+            let assocAvatarHtml = '';
+            if (a.brandLogo && a.brandLogo.length) {
+              const fallbacksAttr = JSON.stringify(a.brandLogo).replace(/"/g, '&quot;');
+              assocAvatarHtml = `
+                <div class="w-20 h-20 rounded-2xl border border-blue-400/35 bg-gradient-to-br from-[#0B1628] to-[#06080D] shadow-lg mb-3 overflow-hidden relative flex items-center justify-center p-2 group-hover:border-blue-400/70 group-hover:scale-105 transition-all duration-300">
+                  <img
+                    src="${a.brandLogo[0]}"
+                    alt="${a.name} Logo"
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                    data-step="0"
+                    data-fallbacks="${fallbacksAttr}"
+                    onerror="handleBrandLogoError(this)"
+                    class="w-full h-full object-contain"
+                  />
+                  <div class="hidden w-full h-full items-center justify-center">
+                    <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" aria-label="TJR TECH Emblem">
+                      <path d="M8 16V10H14" stroke="#60A5FA" stroke-width="1.6" stroke-linecap="round" opacity="0.75"/>
+                      <path d="M56 16V10H50" stroke="#60A5FA" stroke-width="1.6" stroke-linecap="round" opacity="0.75"/>
+                      <path d="M8 48V54H14" stroke="#60A5FA" stroke-width="1.6" stroke-linecap="round" opacity="0.75"/>
+                      <path d="M56 48V54H50" stroke="#60A5FA" stroke-width="1.6" stroke-linecap="round" opacity="0.75"/>
+                      <text x="32" y="34" text-anchor="middle" fill="#F8FAFC" font-family="Space Grotesk, sans-serif" font-size="19" font-weight="700" letter-spacing="1.2">TJR</text>
+                      <line x1="16" y1="40" x2="48" y2="40" stroke="#3B82F6" stroke-width="1.4" opacity="0.8"/>
+                      <text x="32" y="50" text-anchor="middle" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" letter-spacing="2.4">TECH</text>
+                    </svg>
+                  </div>
+                </div>`;
+            } else if (a.photo) {
+              assocAvatarHtml = `
+                <div class="w-20 h-20 rounded-2xl overflow-hidden border-2 border-white/25 shadow-lg bg-black/50 mb-3 relative">
+                  <img
+                    src="./images/${a.photo}"
+                    alt="${a.name} — ${a.role}"
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                    onerror="handleMemberPhotoError(this, '${safeFile}')"
+                    class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div class="hidden w-full h-full bg-gradient-to-br from-cobalt/30 to-white/5 flex-col items-center justify-center gap-0.5">
+                    <span class="text-lg leading-none">${a.icon}</span>
+                    <span class="font-display text-xs font-bold text-frost">${initials}</span>
+                  </div>
+                </div>`;
+            } else {
+              assocAvatarHtml = `
+                <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-white/10 to-black/50 border-2 border-white/15 shadow-lg mb-3 flex flex-col items-center justify-center gap-1 group-hover:border-marigold/40 group-hover:scale-105 transition-all duration-300">
+                  <span class="text-xl leading-none">${a.icon}</span>
+                  <span class="font-mono text-[10px] font-bold text-frost/90 tracking-wider">${initials}</span>
+                </div>`;
+            }
+
+            const descHtml = a.description
+              ? `<p class="text-[11px] text-frost/80 leading-relaxed mt-2.5">${a.description}</p>`
+              : '';
+
+            const websiteHtml = a.website
+              ? `<div class="mt-3.5 pt-3 border-t border-white/10">
+                   <a
+                     href="${a.website}"
+                     target="_blank"
+                     rel="noopener noreferrer"
+                     onclick="event.stopPropagation(); playShutter();"
+                     class="inline-flex items-center justify-center gap-1.5 bg-cobalt/20 hover:bg-cobalt text-white border border-cobalt/50 text-xs font-bold px-3.5 py-2 rounded-full transition-colors duration-200 w-full"
+                   >
+                     ${a.websiteLabel || 'Visit Official Website ↗'}
+                   </a>
                  </div>`
-              : `<div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-white/10 to-black/50 border-2 border-white/15 shadow-lg mb-3 flex flex-col items-center justify-center gap-1 group-hover:border-marigold/40 group-hover:scale-105 transition-all duration-300">
-                   <span class="text-xl leading-none">${a.icon}</span>
-                   <span class="font-mono text-[10px] font-bold text-frost/90 tracking-wider">${initials}</span>
-                 </div>`;
+              : '';
 
             return `
           <div
@@ -3576,7 +3659,9 @@
               ${assocAvatarHtml}
               <div class="font-display text-base font-bold text-frost">${a.name}</div>
               <div class="text-xs text-muted mt-0.5">${a.role}</div>
+              ${descHtml}
             </div>
+            ${websiteHtml}
           </div>`;
           })
           .join('');
